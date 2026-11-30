@@ -338,7 +338,7 @@
   .viewmode button.on { background: var(--accent-grad); border-color: var(--accent); color: #FFFBF2; }
   .viewmode button.on small { color: rgba(247,243,236,.7); }
   .sv-more { display: none; }
-  #out.simple section.system:not(.expanded):not(#summary) > *:not(.sys-head):not(.focus):not(.fb):not(.deep-row):not(.blog-link):not(.sv-more):not(.notice) { display: none; }
+  #out.simple section.system:not(.expanded):not(#summary) > *:not(.sys-head):not(.focus):not(.fb):not(.deep-row):not(.blog-link):not(.sys-copy):not(.sv-more):not(.notice) { display: none; }
   #out.simple section.system .sv-more { display: block; margin: 16px auto 0; font: inherit; font-size: 13.5px; padding: 7px 18px; border: 1px solid var(--gold-soft); border-radius: 999px; background: transparent; color: #8A6A3A; cursor: pointer; }
   #out.simple .portrait .pcombo, #out.simple .portrait .pnots, #out.simple .portrait .plines, #out.simple .portrait .ev-toggle, #out.simple .portrait .ev { display: none; }
   @media print { #out.simple section.system > * , #out.simple .portrait * { display: revert !important; } .sv-more { display: none !important; } }
@@ -930,6 +930,24 @@
   .cart-add.dl-add { margin: 0; flex: none; align-self: stretch; width: auto; padding: 0 14px; border-radius: 8px; border-style: solid; background: #FFFDF8; white-space: nowrap; }
   .cart-add.dl-add.on { background: var(--pc); }
   @media (max-width: 520px) { .deep-row .deep-link em { display: none; } .deep-row { flex-direction: column; gap: 8px; } .cart-add.dl-add { padding: 9px 14px; } }
+  .sys-copy { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; width: 100%; margin: 10px 0 0; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--gold-soft); background: #FFFDF8; font: inherit; font-size: 14px; color: var(--ink); cursor: pointer; text-align: left; }
+  .sys-copy small { color: var(--muted); font-size: 12.5px; }
+  .sc-modal { position: fixed; inset: 0; z-index: 80; background: rgba(20,18,30,.45); display: none; align-items: flex-end; justify-content: center; padding: 12px; }
+  .sc-modal.show { display: flex; }
+  @media (min-width: 640px) { .sc-modal { align-items: center; } }
+  .scm-box { position: relative; width: min(520px, 100%); max-height: 92vh; overflow: auto; background: #FFFDF8; border-radius: 16px; padding: 18px 18px 14px; box-shadow: 0 12px 40px rgba(0,0,0,.3); }
+  .scm-x { position: absolute; top: 6px; right: 10px; border: 0; background: none; font-size: 22px; color: var(--muted); cursor: pointer; }
+  .scm-k { font-weight: 600; margin-bottom: 8px; }
+  .scm-text { width: 100%; height: 150px; font: inherit; font-size: 12.5px; line-height: 1.6; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; resize: vertical; }
+  .scm-lead { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .scm-lead b { font-size: 15px; }
+  .scm-lead span { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+  .scm-email { font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
+  .scm-ok { font-size: 12px; color: var(--muted); }
+  .scm-err { font-size: 12.5px; color: #B54A3A; min-height: 0; }
+  .scm-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+  .scm-tip { font-size: 12px; color: var(--muted); margin: 10px 0 0; line-height: 1.6; }
+  body.scm-on .nudge, body.scm-on .demo-bar, body.scm-on .cart-bar { visibility: hidden; }
   .blog-link { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 12px 0 0; padding: 10px 14px; border-radius: 8px; border: 1px dashed var(--line); text-decoration: none; color: inherit; font-size: 13.5px; }
   .blog-link span { color: var(--muted); font-size: 12.5px; }
   .blog-link b { color: var(--accent); font-weight: 600; }
@@ -1703,7 +1721,7 @@
     no = chapterNo++;
     var sd = SYSTEMS.filter(function (x) { return x.id === id; })[0], sst = sd ? SYS_STYLE[sd.key] : null;
     return '<section class="system" id="' + id + '"' + (sst ? ' style="--sc:' + sst[1] + '" data-ic="' + sst[0] + '"' : '') + '><div class="sys-head"><div class="no">第' + NUMS[no] + '章</div><h2>' + title + '</h2>' +
-      '<p class="lead">' + lead + '</p></div>' + body + '<button type="button" class="sv-more no-print">看這一章的完整內容 ▾</button>' + fbBar(id, '這一章準嗎？') + deepLink(id) + blogLink(id) + '</section>';
+      '<p class="lead">' + lead + '</p></div>' + body + '<button type="button" class="sv-more no-print">看這一章的完整內容 ▾</button>' + fbBar(id, '這一章準嗎？') + deepLink(id) + blogLink(id) + sysCopyBtn(id) + '</section>';
   }
   function table(head, rows, nowFlags) {
     var h = '<div class="table-wrap"><table><thead><tr>' + head.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>';
@@ -2572,12 +2590,70 @@
       track('generate_lead', { method: SHOP.kitFormId ? 'kit' : 'local', minor: !!(LAST && LAST.age < 18) });
       toast('完成！下面可以複製指令了，也請到信箱收信');
     };
+    kitSubscribe(em, ($('leadName') && $('leadName').value || ''), done);
+  });
+  function kitSubscribe(em, nm, done) {   // 只送 Email 和稱呼，不送生日
     if (!SHOP.kitFormId) { done(); return; }
     var body = new URLSearchParams(); body.append('email_address', em);
-    var nm = ($('leadName') && $('leadName').value || '').trim().slice(0, 40);   // 之後寄信可以叫名字
-    if (nm) body.append('fields[first_name]', nm);
+    nm = (nm || '').trim().slice(0, 40); if (nm) body.append('fields[first_name]', nm);
     fetch('https://app.kit.com/forms/' + SHOP.kitFormId + '/subscriptions', { method: 'POST', headers: { 'Accept': 'application/json' }, body: body })
       .then(function () { done(); }, function () { done(); });   // 就算 Kit 連不上，也不要擋住使用者
+  }
+  // ===== 複製單一系統的命盤資料（貼給 AI 或存起來）；第一次要留 Email，和免費指令共用同一份名單 =====
+  var SYS_NAME = { numerology: '生命靈數', bazi: '八字', ziwei: '紫微斗數', western: '星盤', vedic: '印度占星', hd: '人類圖' };
+  function sysCopyBtn(id) {
+    if (!SYS_NAME[id]) return '';
+    return '<button type="button" class="sys-copy no-print" data-syscopy="' + id + '">📋 複製我的' + SYS_NAME[id] + '資料<small>貼給 AI 解讀，或存起來</small></button>';
+  }
+  function sysDataText(id) {
+    var keep = LAST.picked; LAST.picked = [id];
+    var data; try { data = buildAiData(LAST.nowYear, false); } finally { LAST.picked = keep; }
+    return '請根據下面的' + SYS_NAME[id] + '資料，用白話說明我是怎樣的人、我的優勢和容易卡住的地方，每一點都附上依據。\n\n' + data + '\n\n（資料來自 chart.jas-soul.com 東西方命盤大亂鬥）';
+  }
+  function sysCopyOpen(id) {
+    var txt = sysDataText(id), nm = SYS_NAME[id], m = $('sysCopyModal');
+    if (!m) { m = document.createElement('div'); m.id = 'sysCopyModal'; m.className = 'sc-modal no-print'; m.setAttribute('role', 'dialog'); document.body.appendChild(m); }
+    var locked = !leadOk();
+    m.innerHTML = '<div class="scm-box"><button type="button" class="scm-x" aria-label="關閉">×</button>' +
+      '<div class="scm-k">📋 我的' + nm + '資料</div><textarea class="scm-text" readonly>' + esc(txt) + '</textarea>' +
+      (locked ? '<form class="scm-lead" novalidate><b>留下 Email，就能複製你的' + nm + '資料</b><span>也會收到一封「讓 AI 越聊越懂你」的追問句小禮物；生日不會寄出或存起來</span>' +
+          '<input type="email" class="scm-email" placeholder="你的 Email" autocomplete="email" required>' +
+          '<label class="scm-ok"><input type="checkbox" class="scm-agree" checked> 我同意收到 Jasmine 寄來的命盤相關 Email，隨時可以取消</label>' +
+          '<div class="scm-err"></div><button type="submit" class="btn">複製我的' + nm + '資料</button></form>' : '') +
+      '<div class="scm-actions"' + (locked ? ' hidden' : '') + '><button type="button" class="btn scm-copy">複製' + nm + '資料</button><button type="button" class="btn line scm-save">存到我的信箱／LINE Keep</button></div>' +
+      '<p class="scm-tip">貼到 ChatGPT、Claude 或 Gemini 就能請它解讀；想一次看六個系統，到「AI 懶人包」複製免費指令。</p></div>';
+    m.setAttribute('data-sys', id); m.classList.add('show'); document.body.classList.add('scm-on');
+    track('sys_copy_open', { system: id, locked: locked });
+  }
+  function sysCopyClose() { var m = $('sysCopyModal'); if (m) m.classList.remove('show'); document.body.classList.remove('scm-on'); }
+  function sysCopyDo(btn) {
+    var m = $('sysCopyModal'), id = m.getAttribute('data-sys'), txt = m.querySelector('.scm-text').value;
+    copyText(txt, btn, '複製' + SYS_NAME[id] + '資料', '已複製' + SYS_NAME[id] + '資料，可以貼到 AI 了');
+    track('copy_system', { system: id });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-syscopy]'); if (b) { sysCopyOpen(b.getAttribute('data-syscopy')); return; }
+    var m = $('sysCopyModal'); if (!m || !m.classList.contains('show')) return;
+    if (e.target === m || e.target.closest('.scm-x')) { sysCopyClose(); return; }
+    if (e.target.closest('.scm-copy')) { sysCopyDo(e.target.closest('.scm-copy')); return; }
+    if (e.target.closest('.scm-save')) { var t = m.querySelector('.scm-text').value; if (navigator.share) navigator.share({ title: '我的' + SYS_NAME[m.getAttribute('data-sys')] + '資料', text: t }).catch(function () {}); else location.href = 'mailto:?subject=' + encodeURIComponent('我的' + SYS_NAME[m.getAttribute('data-sys')] + '資料') + '&body=' + encodeURIComponent(t); track('save_prompt', { method: navigator.share ? 'share' : 'mailto', system: m.getAttribute('data-sys') }); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') sysCopyClose(); });
+  document.addEventListener('submit', function (e) {
+    if (!e.target.classList || !e.target.classList.contains('scm-lead')) return;
+    e.preventDefault();
+    var f = e.target, em = (f.querySelector('.scm-email').value || '').trim(), err = f.querySelector('.scm-err'), btn = f.querySelector('button');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) { err.textContent = '請填正確的 Email'; return; }
+    if (!f.querySelector('.scm-agree').checked) { err.textContent = '要勾選同意收信，才能複製喔'; return; }
+    err.textContent = ''; btn.disabled = true; btn.textContent = '處理中…';
+    kitSubscribe(em, LAST && LAST.name, function () {
+      try { localStorage.setItem('chart-lead', '1'); } catch (x) {}
+      unlockLead();   // 免費指令也一起解鎖
+      var m = $('sysCopyModal'), id = m.getAttribute('data-sys');
+      track('generate_lead', { method: SHOP.kitFormId ? 'kit' : 'local', source: 'sys_copy', system: id, minor: !!(LAST && LAST.age < 18) });
+      f.remove(); m.querySelector('.scm-actions').hidden = false;
+      sysCopyDo(m.querySelector('.scm-copy'));
+    });
   });
   function afterCopyCard(H, Y) {
     var L = ladder(), rec = (H && H.rec) || [];
