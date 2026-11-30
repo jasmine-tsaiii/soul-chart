@@ -2160,6 +2160,7 @@
     }
     return { total: total, parts: parts, full: (others + (hasFaq ? 1 : 0)) * unit, tip: tip, n: n, gift: gift };
   }
+  var IS_PHONE = /iPhone|iPod|Android.*Mobile|Android/i.test(navigator.userAgent);   // 預填訊息只有手機的 LINE 開得起來
   function lineMsgUrl(text) { return 'https://line.me/R/oaMessage/' + encodeURIComponent(SHOP.lineId) + '/?' + encodeURIComponent(text); }
   function cartText() {
     var pr = cartPrice();
@@ -2220,9 +2221,12 @@
       '<div class="cart-sum"><div class="cart-parts">' + pr.parts.join('<br>') + '</div><div class="cart-total">' +
         (pr.full > pr.total ? '<s>NT$' + pr.full + '</s>' : '') + '<b>NT$' + pr.total + '</b>' + (pr.full > pr.total ? '<small>已幫你套用最划算的組合，省 NT$' + (pr.full - pr.total) + '</small>' : '') + '</div></div>' +
       (pr.tip ? '<div class="cart-tip">💡 ' + pr.tip + cartSuggest(pr) + '</div>' : '') +
+      (!(SHOP.lineId && IS_PHONE) ? '<div class="cart-actions"><button type="button" class="btn cart-copy">複製購買清單</button>' +
+      (SHOP.lineUrl ? '<a class="btn line" href="' + SHOP.lineUrl + '" target="_blank" rel="noopener">打開官方 LINE</a>' : '') + '</div>' +
+      '<p class="cart-note">複製後貼到官方 LINE 傳給我（電腦版 LINE 或手機都可以），我確認後會告訴你付款方式。</p>' :
       '<div class="cart-actions">' + (SHOP.lineId ? '<a class="btn cart-send" href="' + lineMsgUrl(cartText()) + '" target="_blank" rel="noopener">把清單傳到官方 LINE</a>' : '') +
       '<button type="button" class="btn line cart-copy">複製購買清單</button></div>' +
-      '<p class="cart-note">按「把清單傳到官方 LINE」會打開 LINE、清單已經幫你填好，按送出就可以；我確認後會告訴你付款方式。打不開的話，先複製清單，再<a class="line-link" href="' + SHOP.lineUrl + '" target="_blank" rel="noopener">打開官方 LINE</a> 貼上。</p>';
+      '<p class="cart-note">按「把清單傳到官方 LINE」會打開 LINE、清單已經幫你填好，按送出就可以；我確認後會告訴你付款方式。打不開的話，先複製清單，再<a class="line-link" href="' + SHOP.lineUrl + '" target="_blank" rel="noopener">打開官方 LINE</a> 貼上。</p>');
     if (!bar) {
       bar = document.createElement('a'); bar.className = 'cart-bar'; bar.href = '#cart';
       document.body.appendChild(bar);
