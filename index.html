@@ -607,6 +607,8 @@
   .cart-total b { font-size: 24px; color: var(--ink); }
   .cart-total small { display: block; font-size: 12px; color: #6C8F74; }
   .cart-tip { margin: 10px 0 0; font-size: 13.5px; background: color-mix(in srgb, var(--gold) 10%, transparent); padding: 8px 10px; border-radius: 6px; }
+  .flow-more { float: right; font-size: 12.5px; font-weight: 400; color: var(--accent); }
+  .cart-terms { font-size: 12px; color: var(--muted); margin: 10px 0 0; line-height: 1.6; }
   .cart-swap { margin: 8px 0 0; text-align: right; }
   .cart-clear { background: none; border: 0; font: inherit; font-size: 13px; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 0; }
   .cart-tip .cs-add { margin-left: 6px; font: inherit; font-size: 12.5px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
@@ -2336,6 +2338,7 @@
       packUpsell() +
       '<p class="cart-swap"><button type="button" class="cart-clear">換一個方案</button></p>' +
       couponRow() +
+      '<p class="cart-terms">送出訂單即表示同意<a href="buy/#refund" target="_blank" rel="noopener">購買說明與退款政策</a>（數位內容傳送後不適用 7 天鑑賞期）。</p>' +
       (!(SHOP.lineId && IS_PHONE) ? '<div class="cart-actions"><button type="button" class="btn cart-copy">複製購買清單</button>' +
       (SHOP.lineUrl ? '<a class="btn line" href="' + SHOP.lineUrl + '" target="_blank" rel="noopener">打開官方 LINE</a>' : '') + '</div>' +
       '<p class="cart-note">複製後貼到官方 LINE 傳給我（電腦版 LINE 或手機都可以），我確認後會告訴你付款方式。</p>' :
@@ -2622,7 +2625,7 @@
             '<li>你的盤專屬名詞小辭典＋10 個延伸提問</li></ul><span class="pc-in">包含在：全選 12 份</span></div>';
         }).join('') + '</div><p class="deep-note">這 6 份包含在「全選 12 份」方案裡。</p></details>' +
       '<div class="cart" id="cart"><div class="cart-title">🛒 我的購買清單</div><div class="cart-body"></div></div>' +
-      '<div class="flow"><div class="flow-title">購買流程</div><ol>' +
+      '<div class="flow"><div class="flow-title">購買流程<a class="flow-more" href="buy/" target="_blank" rel="noopener">完整購買說明・退款政策 ↗</a></div><ol>' +
         '<li>' + (SHOP.lineUrl ? '<a class="line-link" href="' + SHOP.lineUrl + '" target="_blank" rel="noopener">' : '') + '<b>加官方 LINE</b>' + (SHOP.lineId ? '（' + SHOP.lineId + '）' : '') + (SHOP.lineUrl ? '</a>' : '') + '，把選好的方案傳給我</li>' +
         '<li><b>完成付款</b>：推薦 3 份 NT$' + ladder()[3] + '、主題全套 NT$' + ladder()[6] + '、全選 NT$' + SHOP.allPrice + '</li>' +
         '<li><b>收到完整版指令</b>，我會透過 LINE 傳給你</li>' +
