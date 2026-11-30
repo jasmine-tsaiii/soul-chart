@@ -338,7 +338,7 @@
   .viewmode button.on { background: var(--accent-grad); border-color: var(--accent); color: #FFFBF2; }
   .viewmode button.on small { color: rgba(247,243,236,.7); }
   .sv-more { display: none; }
-  #out.simple section.system:not(.expanded):not(#summary) > *:not(.sys-head):not(.focus):not(.fb):not(.deep-row):not(.sv-more):not(.notice) { display: none; }
+  #out.simple section.system:not(.expanded):not(#summary) > *:not(.sys-head):not(.focus):not(.fb):not(.deep-row):not(.blog-link):not(.sv-more):not(.notice) { display: none; }
   #out.simple section.system .sv-more { display: block; margin: 16px auto 0; font: inherit; font-size: 13.5px; padding: 7px 18px; border: 1px solid var(--gold-soft); border-radius: 999px; background: transparent; color: #8A6A3A; cursor: pointer; }
   #out.simple .portrait .pcombo, #out.simple .portrait .pnots, #out.simple .portrait .plines, #out.simple .portrait .ev-toggle, #out.simple .portrait .ev { display: none; }
   @media print { #out.simple section.system > * , #out.simple .portrait * { display: revert !important; } .sv-more { display: none !important; } }
@@ -927,6 +927,10 @@
   .cart-add.dl-add { margin: 0; flex: none; align-self: stretch; width: auto; padding: 0 14px; border-radius: 8px; border-style: solid; background: #FFFDF8; white-space: nowrap; }
   .cart-add.dl-add.on { background: var(--pc); }
   @media (max-width: 520px) { .deep-row .deep-link em { display: none; } .deep-row { flex-direction: column; gap: 8px; } .cart-add.dl-add { padding: 9px 14px; } }
+  .blog-link { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 12px 0 0; padding: 10px 14px; border-radius: 8px; border: 1px dashed var(--line); text-decoration: none; color: inherit; font-size: 13.5px; }
+  .blog-link span { color: var(--muted); font-size: 12.5px; }
+  .blog-link b { color: var(--accent); font-weight: 600; }
+  .blog-link em { font-style: normal; font-size: 12px; color: var(--muted); margin-left: auto; }
   .deep-link b { display: block; font-family: var(--serif); font-size: 16px; }
   .deep-link small { font-size: 12.5px; color: var(--muted); }
   .deep-link em { font-style: normal; font-size: 13px; color: var(--pc); white-space: nowrap; font-weight: 600; }
@@ -1174,6 +1178,14 @@
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
+  // 部落格延伸閱讀（文章發布後在這裡加一行；新分頁打開，命盤結果不會不見）
+  var BLOG = {
+    hd: { url: 'https://jas-soul.com/2026/11/30/human-design-beginners-guide/', title: '人類圖是什麼？5 種類型、策略、內在權威白話入門' }
+  };
+  function blogLink(id) {
+    var b = BLOG[id]; if (!b) return '';
+    return '<a class="blog-link no-print" href="' + b.url + '?utm_source=chart&utm_medium=result&utm_campaign=' + id + '" target="_blank" rel="noopener" data-blog="' + id + '"><span>📖 延伸閱讀</span><b>' + b.title + '</b><em>新分頁打開 ↗</em></a>';
+  }
   function deepLink(id) {
     var d = DEEP.filter(function (x) { return x.id === id; })[0]; if (!d) return '';
     var st = SYS_STYLE[d.key];
@@ -1280,7 +1292,7 @@
   // ===== GA4 事件（不送生日、稱呼；只記按了什麼）=====
   function track(name, params) { try { if (window.gtag) gtag('event', name, params || {}); } catch (e) {} }
   document.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('.cart-add, .cart-copy, a[href*="lin.ee"], .cart-send, #aiCopy, #scDownload, #scShare, #scCopy, .sc-fold > summary, .viewmode button, .sv-more, .fb button, .deep-link, #toReport, #unlockBtn, .cart-bar');
+    var t = e.target.closest && e.target.closest('.cart-add, .cart-copy, a[href*="lin.ee"], .cart-send, #aiCopy, #scDownload, #scShare, #scCopy, .sc-fold > summary, .viewmode button, .sv-more, .fb button, .deep-link, #toReport, #unlockBtn, .cart-bar, .blog-link');
     if (!t) return;
     if (t.classList.contains('cart-add')) {
       var nm = t.getAttribute('data-name'), had = CART.some(function (c) { return c.name === nm; });
@@ -1298,6 +1310,7 @@
     else if (t.matches('.viewmode button')) track('view_mode', { mode: t.getAttribute('data-view') });
     else if (t.classList.contains('sv-more')) track('expand_chapter', { section: t.closest('section').id });
     else if (t.matches('.fb button')) track('feedback_vote', { section: t.closest('.fb').getAttribute('data-sec').split(':')[0], vote: +t.getAttribute('data-v') });
+    else if (t.classList.contains('blog-link')) track('blog_click', { system: t.getAttribute('data-blog'), where: 'result' });
     else if (t.classList.contains('deep-link')) track('deep_link', { section: (t.closest('section') || {}).id });
     else if (t.id === 'toReport') track('open_numerology_report');
     else if (t.id === 'unlockBtn') track('unlock_attempt');
@@ -1472,7 +1485,7 @@
   function sysOffer(id) {
     var i = SYS_OFFER[id], H = LAST && LAST.hints; if (i === undefined || !H) return '';
     var x = PAID[i], Y = LAST.nowYear + 1, nm = x.name.replace('{Y}', Y), L = ladder();
-    return '<div class="offer offer-sys no-print" data-pane="' + id + '" style="--pc:' + x.color + '"><div class="of-k">延伸閱讀・完整版懶人包</div>' +
+    return '<div class="offer offer-sys no-print" data-pane="' + id + '" style="--pc:' + x.color + '"><div class="of-k">想看更多・完整版懶人包</div>' +
       '<div class="of-t"><span class="pc-ic">' + x.icon + '︎</span>' + nm + '</div><p class="of-hook">' + x.hook + '</p>' +
       (H.teasers[i] ? '<div class="pc-tease"><span>你的盤</span>' + H.teasers[i] + '<b>這代表什麼？完整版告訴你</b></div>' : '') +
       '<div class="of-foot"><div class="of-price"><b>NT$' + L[3] + ' 起</b><small>' + (H.rec.some(function (r) { return r.i === i; }) ? '在你的推薦 3 份裡' : '包含在主題全套') + '</small></div>' +
@@ -1685,7 +1698,7 @@
     no = chapterNo++;
     var sd = SYSTEMS.filter(function (x) { return x.id === id; })[0], sst = sd ? SYS_STYLE[sd.key] : null;
     return '<section class="system" id="' + id + '"' + (sst ? ' style="--sc:' + sst[1] + '" data-ic="' + sst[0] + '"' : '') + '><div class="sys-head"><div class="no">第' + NUMS[no] + '章</div><h2>' + title + '</h2>' +
-      '<p class="lead">' + lead + '</p></div>' + body + '<button type="button" class="sv-more no-print">看這一章的完整內容 ▾</button>' + fbBar(id, '這一章準嗎？') + deepLink(id) + '</section>';
+      '<p class="lead">' + lead + '</p></div>' + body + '<button type="button" class="sv-more no-print">看這一章的完整內容 ▾</button>' + fbBar(id, '這一章準嗎？') + deepLink(id) + blogLink(id) + '</section>';
   }
   function table(head, rows, nowFlags) {
     var h = '<div class="table-wrap"><table><thead><tr>' + head.map(function (x) { return '<th>' + x + '</th>'; }).join('') + '</tr></thead><tbody>';
