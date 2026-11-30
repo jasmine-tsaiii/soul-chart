@@ -945,6 +945,8 @@
   .scm-email { font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; }
   .scm-ok { font-size: 12px; color: var(--muted); }
   .scm-err { font-size: 12.5px; color: #B54A3A; min-height: 0; }
+  .scm-actions[hidden] { display: none; }
+  .scm-text.locked { user-select: none; -webkit-user-select: none; color: var(--muted); resize: none; }
   .scm-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
   .scm-tip { font-size: 12px; color: var(--muted); margin: 10px 0 0; line-height: 1.6; }
   body.scm-on .nudge, body.scm-on .demo-bar, body.scm-on .cart-bar { visibility: hidden; }
@@ -2614,8 +2616,16 @@
     var txt = sysDataText(id), nm = SYS_NAME[id], m = $('sysCopyModal');
     if (!m) { m = document.createElement('div'); m.id = 'sysCopyModal'; m.className = 'sc-modal no-print'; m.setAttribute('role', 'dialog'); document.body.appendChild(m); }
     var locked = !leadOk();
+    m.__full = txt;
+    if (locked) {   // 還沒留 Email：只預覽開頭幾行，完整資料解鎖後才放進來
+      var lines = txt.split('\n'), hi = -1;
+      lines.forEach(function (l, i) { if (hi < 0 && /^【/.test(l) && l !== '【基本資料】') hi = i; });
+      var first = hi >= 0 && lines[hi + 1] ? lines[hi + 1].slice(0, 16) + '…' : '';
+      var cut = lines.slice(0, hi >= 0 ? hi + 1 : 6).join('\n') + (first ? '\n' + first : '');
+      txt = cut + '\n……\n\n🔒 留下 Email 後會顯示完整資料，就能複製了';
+    }
     m.innerHTML = '<div class="scm-box"><button type="button" class="scm-x" aria-label="關閉">×</button>' +
-      '<div class="scm-k">📋 我的' + nm + '資料</div><textarea class="scm-text" readonly>' + esc(txt) + '</textarea>' +
+      '<div class="scm-k">📋 我的' + nm + '資料</div><textarea class="scm-text' + (locked ? ' locked' : '') + '" readonly>' + esc(txt) + '</textarea>' +
       (locked ? '<form class="scm-lead" novalidate><b>🔓 留下 Email，免費解鎖你的' + nm + '資料</b><span>也會收到一封「讓 AI 越聊越懂你」的追問句小禮物；生日不會寄出或存起來</span>' +
           '<input type="email" class="scm-email" placeholder="你的 Email" autocomplete="email" required>' +
           '<label class="scm-ok"><input type="checkbox" class="scm-agree" checked> 我同意收到 Jasmine 寄來的命盤相關 Email，隨時可以取消</label>' +
@@ -2627,7 +2637,7 @@
   }
   function sysCopyClose() { var m = $('sysCopyModal'); if (m) m.classList.remove('show'); document.body.classList.remove('scm-on'); }
   function sysCopyDo(btn) {
-    var m = $('sysCopyModal'), id = m.getAttribute('data-sys'), txt = m.querySelector('.scm-text').value;
+    var m = $('sysCopyModal'), id = m.getAttribute('data-sys'), txt = m.__full || m.querySelector('.scm-text').value;
     copyText(txt, btn, '複製' + SYS_NAME[id] + '資料', '已複製' + SYS_NAME[id] + '資料，可以貼到 AI 了');
     track('copy_system', { system: id });
   }
@@ -2636,7 +2646,7 @@
     var m = $('sysCopyModal'); if (!m || !m.classList.contains('show')) return;
     if (e.target === m || e.target.closest('.scm-x')) { sysCopyClose(); return; }
     if (e.target.closest('.scm-copy')) { sysCopyDo(e.target.closest('.scm-copy')); return; }
-    if (e.target.closest('.scm-save')) { var t = m.querySelector('.scm-text').value; if (navigator.share) navigator.share({ title: '我的' + SYS_NAME[m.getAttribute('data-sys')] + '資料', text: t }).catch(function () {}); else location.href = 'mailto:?subject=' + encodeURIComponent('我的' + SYS_NAME[m.getAttribute('data-sys')] + '資料') + '&body=' + encodeURIComponent(t); track('save_prompt', { method: navigator.share ? 'share' : 'mailto', system: m.getAttribute('data-sys') }); }
+    if (e.target.closest('.scm-save')) { var t = m.__full || m.querySelector('.scm-text').value; if (navigator.share) navigator.share({ title: '我的' + SYS_NAME[m.getAttribute('data-sys')] + '資料', text: t }).catch(function () {}); else location.href = 'mailto:?subject=' + encodeURIComponent('我的' + SYS_NAME[m.getAttribute('data-sys')] + '資料') + '&body=' + encodeURIComponent(t); track('save_prompt', { method: navigator.share ? 'share' : 'mailto', system: m.getAttribute('data-sys') }); }
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') sysCopyClose(); });
   document.addEventListener('submit', function (e) {
@@ -2651,6 +2661,7 @@
       unlockLead();   // 免費指令也一起解鎖
       var m = $('sysCopyModal'), id = m.getAttribute('data-sys');
       track('generate_lead', { method: SHOP.kitFormId ? 'kit' : 'local', source: 'sys_copy', system: id, minor: !!(LAST && LAST.age < 18) });
+      var ta = m.querySelector('.scm-text'); ta.value = m.__full; ta.classList.remove('locked');
       f.remove(); m.querySelector('.scm-actions').hidden = false;
       document.querySelectorAll('.sys-copy small').forEach(function (x) { x.textContent = '貼給 AI 解讀，或存起來'; });
       sysCopyDo(m.querySelector('.scm-copy'));
