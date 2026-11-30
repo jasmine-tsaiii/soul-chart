@@ -632,6 +632,7 @@
   .nudge .ng-no { background: none; border: 0; font: inherit; font-size: 13px; color: var(--ink-2); cursor: pointer; padding: 8px 4px; }
   .nudge .ng-x { position: absolute; top: 6px; right: 10px; background: none; border: 0; font-size: 18px; color: var(--ink-2); cursor: pointer; padding: 4px; }
   /* 複製免費指令之後：下一步 */
+  .ai-save-note { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; line-height: 1.6; }
   .after-copy { margin: 16px 0 6px; padding: 16px 18px; border: 1px solid var(--gold-soft); border-radius: 16px; background: linear-gradient(180deg, #FFF8EA, #FFFDF8); }
   .after-copy .ac-k { font-size: 12px; letter-spacing: .12em; color: var(--accent); }
   .after-copy .ac-t { font-size: 16px; font-weight: 600; margin: 4px 0 8px; color: var(--ink); }
@@ -2551,6 +2552,7 @@
   function unlockLead() {
     var box = $('aiBox'), f = $('leadForm'), a = $('aiActions');
     if (box) box.classList.remove('locked'); if (f) f.hidden = true; if (a) a.hidden = false;
+    var sn = $('aiSaveNote'); if (sn) sn.hidden = false;
   }
   document.addEventListener('submit', function (e) {
     if (!e.target || e.target.id !== 'leadForm') return;
@@ -2589,12 +2591,13 @@
       '<p class="lead">下面已經幫你準備好「免費體驗版指令＋你的命盤資料」。按複製，貼到 ChatGPT、Claude 或 Gemini，就能看到 AI 的分析。</p>' +
       '<div class="ai-free"><span class="badge">免費體驗版</span><span>' + (LAST.age < 18 ? '一句話形容你・興趣和天賦・未來方向和科系參考・感情與人際（學生版）' : '一句話形容你・三個特質・兩個盲點・對照過去的轉折點') + '</span></div>' +
       '<div class="ai-box' + (leadOk() ? '' : ' locked') + '" id="aiBox"><textarea class="ai-text" id="aiText" readonly></textarea><div class="ai-veil"></div></div>' +
-      '<form class="lead" id="leadForm"' + (leadOk() ? ' hidden' : '') + ' novalidate><div class="ld-h"><b>留下 Email，免費取得完整指令</b><span>指令會直接顯示在這裡讓你複製，也會寄一份到信箱，之後還有每月流年小提醒</span></div>' +
+      '<form class="lead" id="leadForm"' + (leadOk() ? ' hidden' : '') + ' novalidate><div class="ld-h"><b>留下 Email，免費取得完整指令</b><span>指令會直接在這裡解鎖讓你複製，也可以一鍵存到自己的信箱或 LINE Keep；之後還會收到每月流年小提醒</span></div>' +
         '<div class="ld-row"><input type="text" id="leadName" class="ld-name" placeholder="怎麼稱呼你（選填）" autocomplete="given-name" value="' + esc(LAST && LAST.name || '') + '">' +
         '<input type="email" id="leadEmail" placeholder="你的 Email" autocomplete="email" required><button type="submit" class="btn">取得免費指令</button></div>' +
         '<label class="ld-ok"><input type="checkbox" id="leadAgree" checked> 我同意收到 Jasmine 寄來的命盤相關 Email，隨時可以取消訂閱</label>' +
         '<div class="ld-err" id="leadErr"></div></form>' +
-      '<div class="ai-actions"' + (leadOk() ? '' : ' hidden') + ' id="aiActions"><button type="button" class="btn" id="aiCopy">複製免費版指令與資料</button><span class="meta" id="aiMeta"></span></div>' +
+      '<div class="ai-actions"' + (leadOk() ? '' : ' hidden') + ' id="aiActions"><button type="button" class="btn" id="aiCopy">複製免費版指令與資料</button><button type="button" class="btn line" id="aiSave">存到我的信箱／LINE Keep</button><span class="meta" id="aiMeta"></span></div>' +
+      '<p class="ai-save-note" id="aiSaveNote"' + (leadOk() ? '' : ' hidden') + '>為了保護隱私，你的生日不會存在我們這裡；想留一份之後再用，就按「存到我的信箱／LINE Keep」，用你自己的手機寄給自己。</p>' +
       afterCopyCard(H, Y) +
       '<ol class="ai-steps"><li>按「複製免費版指令與資料」。</li><li>打開你常用的 AI，開一個新對話，貼上送出。</li><li>看看準不準，覺得有共鳴的話，往下看完整版。</li></ol>' +
 
@@ -2873,6 +2876,17 @@
       (LAST.age < 18 ? FREE_PROMPT_MINOR : FREE_PROMPT) + '\n\n' + AI_RULES + '\n===== 我的命盤資料（體驗版）=====\n' + buildAiData(LAST.nowYear, false);
     $('aiMeta').textContent = '約 ' + ta.value.length + ' 字';
   }
+  // 存一份給自己：手機用系統分享（可選 Gmail、LINE Keep、備忘錄），電腦用 mailto 打開自己的郵件程式。資料不經過我們的伺服器
+  function savePrompt() {
+    var text = ($('aiText') || {}).value || ''; if (!text) return;
+    var title = '我的命盤 AI 指令（東西方命盤大亂鬥）';
+    if (navigator.share) {
+      navigator.share({ title: title, text: text }).then(function () { track('save_prompt', { method: 'share' }); }, function () {});
+    } else {
+      track('save_prompt', { method: 'mailto' });
+      location.href = 'mailto:?subject=' + encodeURIComponent(title) + '&body=' + encodeURIComponent('把下面整段複製，貼到 ChatGPT、Claude 或 Gemini：\n\n' + text + '\n\n回到我的命盤：https://chart.jas-soul.com/');
+    }
+  }
   function copyText(text, btn, label, msg) {
     var done = function () { btn.textContent = '已複製 ✓'; toast(msg); setTimeout(function () { btn.textContent = label; }, 2000); };
     var fallback = function () { var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); };
@@ -2891,6 +2905,7 @@
   document.addEventListener('keydown', function (e) { if (e.target.id === 'unlockCode' && e.key === 'Enter') tryUnlock(); });
   document.addEventListener('click', function (e) {
     var t = e.target;
+    if (t.id === 'aiSave') { savePrompt(); return; }
     if (t.id === 'aiCopy') { copyText($('aiText').value, t, '複製免費版指令與資料', '已複製，可以貼到 AI 了'); NUDGE_COPIED = true; nudgeOff(); var ac = $('afterCopy'); if (ac) ac.hidden = false; }
     else if (t.id === 'aiCopyData') { if (!isUnlocked()) return; copyText('===== 我的命盤資料（完整版）=====\n' + buildAiData(aiYear(), true), t, '複製完整命盤資料', '已複製完整資料，和完整版指令一起貼給 AI'); }
     else if (t.id === 'unlockBtn') tryUnlock();
