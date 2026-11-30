@@ -43,3 +43,11 @@ h2::before { content: ""; width: 4px; height: 20px; border-radius: 2px; backgrou
 .others a { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px; background: #FFFDF8; border: 1px solid var(--line); text-decoration: none; color: var(--ink); font-size: 14px; }
 .others a i { font-style: normal; width: 24px; height: 24px; flex: none; border-radius: 50%; background: var(--oc); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; }
 footer { margin-top: 40px; font-size: 12px; color: var(--muted); text-align: center; line-height: 1.8; }
+
+.read-card { display: grid; grid-template-columns: 200px 1fr; gap: 4px 18px; align-items: center; padding: 14px; border-radius: 14px; background: #FFFDF8; border: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.read-card:hover { border-color: var(--gold-soft); }
+.read-card img { grid-row: 1 / 4; width: 100%; height: auto; border-radius: 10px; display: block; }
+.read-card .rc-t { font-family: var(--serif); font-weight: 700; font-size: 17px; line-height: 1.5; }
+.read-card .rc-d { font-size: 14px; color: var(--ink-2); line-height: 1.7; }
+.read-card .rc-go { font-size: 14px; color: var(--accent); font-weight: 600; }
+@media (max-width: 560px) { .read-card { grid-template-columns: 1fr; } .read-card img { grid-row: auto; } }
