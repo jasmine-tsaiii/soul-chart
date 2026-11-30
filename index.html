@@ -183,6 +183,7 @@
   .early-bar { height: 8px; border-radius: 4px; background: #F0DCD4; margin: 10px 0 4px; overflow: hidden; }
   .early-bar i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #D9826E, var(--red)); }
   .early-sub { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+  .pc-in { font-size: 12px; color: var(--muted); }
   .faq-pack { margin: 0 0 20px; padding: 16px 18px; background: #FFFDF8; border: 1px solid var(--line); border-top: 3px solid #7A5A9C; }
   .faq-head { display: flex; align-items: center; gap: 10px; }
   .faq-head { flex-wrap: wrap; }
@@ -340,6 +341,9 @@
   .invite .btn.line { background: transparent; color: #F3E6C8; border-color: rgba(243,230,200,.55); }
   .packs { margin: 0 0 22px; }
   .pk-title { font-weight: 700; font-size: 17px; margin-bottom: 12px; }
+  .pack.picked { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 35%, transparent); }
+  .pk-add.on { background: var(--accent) !important; color: #FFFBF2 !important; }
+  .pk-price small { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
   .pk-title span { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
   .pk-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 12px; }
   @media (max-width: 760px) { .pk-grid { grid-template-columns: 1fr; } }
@@ -588,6 +592,9 @@
   .cart-total b { font-size: 24px; color: var(--ink); }
   .cart-total small { display: block; font-size: 12px; color: #6C8F74; }
   .cart-tip { margin: 10px 0 0; font-size: 13.5px; background: color-mix(in srgb, var(--gold) 10%, transparent); padding: 8px 10px; border-radius: 6px; }
+  .cart-swap { margin: 8px 0 0; text-align: right; }
+  .cart-clear { background: none; border: 0; font: inherit; font-size: 13px; color: var(--muted); text-decoration: underline; cursor: pointer; padding: 0; }
+  .cart-tip .cs-add { margin-left: 6px; font: inherit; font-size: 12.5px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
   .cart-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
   .coupon-row { display: flex; gap: 8px; align-items: center; margin-top: 12px; flex-wrap: wrap; font-size: 13.5px; }
   .coupon-row input { flex: 1; min-width: 120px; max-width: 200px; font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; text-transform: uppercase; }
@@ -1438,8 +1445,8 @@
     var Y = LAST.nowYear + 1, L = ladder();
     return '<div class="offer offer-rec no-print" data-pane="summary"><div class="of-k">✦ 依你的盤推薦</div><div class="of-t">想看懂更多？這 3 份最適合你</div>' +
       '<ul class="of-list">' + H.rec.map(function (r) { return '<li><b>' + PAID[r.i].name.replace('{Y}', Y) + '</b><small>' + r.why + '</small></li>'; }).join('') + '</ul>' +
-      '<div class="of-foot"><div class="of-price"><s>NT$' + (L[1] * 3) + '</s><b>NT$' + L[3] + '</b><small>3 份組合價</small></div>' +
-      '<div class="of-btns"><button type="button" class="btn pk-add" data-pack="rec">加入這 3 份</button><button type="button" class="btn line" data-go="aipack">看全部方案</button></div></div>' +
+      '<div class="of-foot"><div class="of-price"><b>NT$' + L[3] + '</b><small>3 份方案</small></div>' +
+      '<div class="of-btns"><button type="button" class="btn pk-add" data-pack="rec" data-label="選這 3 份">選這 3 份</button><button type="button" class="btn line" data-go="aipack">看 3 個方案</button></div></div>' +
       '<p class="of-free">還在猶豫？<a href="#aipack">先免費試試看 AI 怎麼讀你的盤 →</a></p></div>';
   }
   // 每個系統頁：一份最相關的懶人包＋「你的盤」預告
@@ -1450,8 +1457,8 @@
     return '<div class="offer offer-sys no-print" data-pane="' + id + '" style="--pc:' + x.color + '"><div class="of-k">延伸閱讀・完整版懶人包</div>' +
       '<div class="of-t"><span class="pc-ic">' + x.icon + '︎</span>' + nm + '</div><p class="of-hook">' + x.hook + '</p>' +
       (H.teasers[i] ? '<div class="pc-tease"><span>你的盤</span>' + H.teasers[i] + '<b>這代表什麼？完整版告訴你</b></div>' : '') +
-      '<div class="of-foot"><div class="of-price"><b>NT$' + L[1] + '</b><small>任選 3 份 NT$' + L[3] + '</small></div>' +
-      '<div class="of-btns">' + cartBtn('main', nm).replace('cart-add', 'cart-add of-add') + '<button type="button" class="btn line" data-go="aipack">看全部方案</button></div></div></div>';
+      '<div class="of-foot"><div class="of-price"><b>NT$' + L[3] + ' 起</b><small>' + (H.rec.some(function (r) { return r.i === i; }) ? '在你的推薦 3 份裡' : '包含在主題全套') + '</small></div>' +
+      '<div class="of-btns"><button type="button" class="btn line" data-go="aipack">看 3 個方案</button></div></div></div>';
   }
   // 「哪個系統最懂你？」一鍵選一個，後台就知道大家覺得哪個最準
   function bestPick() {
@@ -1510,7 +1517,7 @@
   }
   function lensProduct(d) {
     var x = PAID[d.product], nm = x.name.replace('{Y}', LAST.nowYear + 1);
-    return '<div class="lc-buy"><span>想更深入看你的' + d.label + '？<b>' + nm + '</b> NT$' + ladder()[1] + '</span>' + cartBtn('main', nm).replace('cart-add', 'cart-add lc-add') + '</div>';
+    return '<div class="lc-buy"><span>想更深入看你的' + d.label + '？<b>' + nm + '</b> 包含在完整版方案裡</span><button type="button" class="btn line lc-go" data-go="aipack">看方案</button></div>';
   }
   function applyLens(k) {
     document.querySelectorAll('#out .lens-card').forEach(function (el) { el.remove(); });
@@ -1807,7 +1814,7 @@
     $('out').innerHTML = html;
     buildSecNav();
     if ($('shareCanvas')) drawShareCard($('shareCanvas'), LAST.card);
-    renderCart();
+    renderCart(); markPacks();
     fbRestore();
     applyView(getView());
     setupTabs();
@@ -2044,6 +2051,7 @@
     feedbackUrl: 'https://script.google.com/macros/s/AKfycbyuV8bRPV4Pw4No6BCrpvH9vftI-7fbFrZ9TGiLJ8wWtJY69rCrM2AXszfEHtcHcAzlFw/exec',
     // Kit（ConvertKit）表單 ID：免費指令要先留 Email 才能複製。空白＝先不送 Kit，只在本機解鎖
     kitFormId: '10251516',
+    singles: false,   // true＝恢復可以單份加入購物車
     giftAt: 6,
     // 折扣碼：信件裡給的碼。min＝至少幾份才能用、off＝折多少、until＝最後一天（過了自動失效，要換新碼就加一行）
     coupons: {
@@ -2148,6 +2156,7 @@
     try { localStorage.setItem('chart-last', JSON.stringify({ v: v, cart: CART, t: Date.now() })); } catch (e) {}
   }
   function cartBtn(kind, name) {
+    if (!SHOP.singles) return '';   // 2026-11-30 起只賣 3 個方案，不能單份加入
     var on = CART.some(function (c) { return c.name === name; });
     return '<button type="button" class="cart-add' + (on ? ' on' : '') + '" data-kind="' + kind + '" data-name="' + name + '">' + (on ? '✓ 已加入' : '＋ 加入清單') + '</button>';
   }
@@ -2223,14 +2232,26 @@
   function lineMsgUrl(text) { return 'https://line.me/R/oaMessage/' + encodeURIComponent(SHOP.lineId) + '/?' + encodeURIComponent(text); }
   function cartText() {
     var pr = cartPrice();
-    return '你好！我想購買命盤 AI 懶人包：\n' + CART.map(function (c, i) { return (i + 1) + '. ' + c.name; }).join('\n') +
-      '\n\n共 ' + CART.length + ' 份\n' + pr.parts.join('＋') + '\n合計 NT$' + pr.total + (earlyOn() ? '（早鳥價）' : '') + (LAST && LAST.age < 18 ? '\n\n※ 我未滿 18 歲，會請家長陪同購買' : '') + '\n\n（從 chart.jas-soul.com 送出）';
+    var pk = PACK || packOf();
+    return '你好！我想購買命盤 AI 懶人包' + (pk ? '「' + PACK_NAME[pk] + '」' : '') + '：\n' + CART.map(function (c, i) { return (i + 1) + '. ' + c.name; }).join('\n') +
+      '\n\n共 ' + CART.length + ' 份\n' + pr.parts.join('＋') + '\n合計 NT$' + pr.total + (LAST && LAST.age < 18 ? '\n\n※ 我未滿 18 歲，會請家長陪同購買' : '') + '\n\n（從 chart.jas-soul.com 送出）';
   }
   function ladderMark(n) {
     var lb = document.querySelector('.la-btn'); if (lb) lb.textContent = n >= SHOP.allCount ? '✓ 已全選' : '一鍵全選';
     document.querySelectorAll('.ld-cell').forEach(function (el) { var k = n >= SHOP.allCount ? SHOP.allCount : Math.min(n, 6); el.classList.toggle('cur', +el.getAttribute('data-n') === k && n > 0 && (n <= 6 || n >= SHOP.allCount)); });
   }
   // 推薦「再加哪幾份」可以湊滿 3 份或 6 份
+  function packUpsell() {
+    var pk = PACK || packOf(), L = ladder();
+    if (pk === 'rec') return '<div class="cart-tip">💡 多 NT$' + (L[6] - L[3]) + ' 就能升級「主題全套 6 份」，還送常見問題懶人包 <button type="button" class="cs-add pk-add" data-pack="six" data-label="升級">升級</button></div>';
+    if (pk === 'six') return '<div class="cart-tip">💡 多 NT$' + (SHOP.allPrice - L[6]) + ' 就能升級「全選 12 份」，6 個系統的深度解讀一次拿到 <button type="button" class="cs-add pk-add" data-pack="all" data-label="升級">升級</button></div>';
+    return '';
+  }
+  document.addEventListener('click', function (e) {
+    if (!(e.target.closest && e.target.closest('.cart-clear'))) return;
+    CART = []; PACK = null; renderCart(); markPacks();
+    var pk = $('packs'); if (pk) pk.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
   function cartSuggest(pr) {
     var others = CART.filter(function (c) { return c.kind !== 'faq'; }).length, freeOne = !pr.gift && others === SHOP.giftAt - 1 && CART.length > others;
     var target = freeOne ? 6 : pr.n < 3 ? 3 : pr.n < 6 ? 6 : pr.n < SHOP.allCount ? SHOP.allCount : 0; if (!target) return '';
@@ -2269,17 +2290,18 @@
     ladderMark(CART.length ? cartPrice().n : 0);
     var bar = document.querySelector('.cart-bar');
     if (!CART.length) {
-      box.innerHTML = '<p class="cart-empty">在上面點「＋ 加入清單」，選好之後在這裡一鍵複製，貼到官方 LINE 就完成了。</p>';
+      box.innerHTML = '<p class="cart-empty">在上面「選一個方案」，選好之後在這裡一鍵傳到官方 LINE 就完成了。</p>';
       if (bar) bar.classList.remove('show');
       return;
     }
     var pr = cartPrice();
     box.innerHTML = '<ol class="cart-list">' + CART.map(function (c) {
-        return '<li><span>' + c.name + (pr.gift && c.kind === 'faq' ? ' <em class="cart-free">免費贈送</em>' : '') + '</span><button type="button" class="cart-del" data-name="' + c.name + '" aria-label="移除">✕</button></li>';
+        return '<li><span>' + c.name + (pr.gift && c.kind === 'faq' ? ' <em class="cart-free">免費贈送</em>' : '') + '</span></li>';
       }).join('') + '</ol>' +
       '<div class="cart-sum"><div class="cart-parts">' + pr.parts.join('<br>') + '</div><div class="cart-total">' +
         (pr.full > pr.total ? '<s>NT$' + pr.full + '</s>' : '') + '<b>NT$' + pr.total + '</b>' + (pr.full > pr.total ? '<small>已幫你套用最划算的組合，省 NT$' + (pr.full - pr.total) + '</small>' : '') + '</div></div>' +
-      (pr.tip ? '<div class="cart-tip">💡 ' + pr.tip + cartSuggest(pr) + '</div>' : '') +
+      packUpsell() +
+      '<p class="cart-swap"><button type="button" class="cart-clear">換一個方案</button></p>' +
       couponRow() +
       (!(SHOP.lineId && IS_PHONE) ? '<div class="cart-actions"><button type="button" class="btn cart-copy">複製購買清單</button>' +
       (SHOP.lineUrl ? '<a class="btn line" href="' + SHOP.lineUrl + '" target="_blank" rel="noopener">打開官方 LINE</a>' : '') + '</div>' +
@@ -2381,7 +2403,7 @@
     var cell = function (v, paid) { return v === null ? '<span class="cmp-no" aria-label="沒有">—</span>' : (paid ? '<span class="cmp-yes">✓</span>' : '<span class="cmp-part">◐</span>') + '<span class="cmp-v">' + v + '</span>'; };
     return '<div class="compare"><div class="cmp-row cmp-head"><span></span><span>免費</span><span>完整版</span></div>' + rows.map(function (r) {
       return '<div class="cmp-row"><span class="cmp-k">' + r[0] + '</span><span class="cmp-free">' + cell(r[1]) + '</span><span class="cmp-paid">' + cell(r[2], true) + '</span></div>';
-    }).join('') + '<div class="cmp-row cmp-price"><span class="cmp-k">價格</span><span class="cmp-free"><b>免費</b></span><span class="cmp-paid"><b>NT$' + ladder()[1] + ' 起</b><small>3 份 ' + ladder()[3] + '</small></span></div></div>';
+    }).join('') + '<div class="cmp-row cmp-price"><span class="cmp-k">價格</span><span class="cmp-free"><b>免費</b></span><span class="cmp-paid"><b>NT$' + ladder()[3] + ' 起</b><small>3 份方案</small></span></div></div>';
   }
   // ===== 依使用者自己的命盤：每份懶人包的「你的盤」預告＋推薦組合 =====
   function chartHints(Y) {
@@ -2456,24 +2478,41 @@
     renderCart(); toast(msg);
     if (!TAB.on || paneOf($('cart')) === TAB.pane) $('cart').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+  var PACK = null, PACK_NAME = { rec: '依你的盤推薦 3 份', six: '主題全套 6 份＋常見問題', all: '全選 12 份＋常見問題' };
+  function packOf() {   // 從清單內容判斷目前是哪個方案（還原資料時用）
+    if (!CART.length) return null;
+    var n = CART.filter(function (c) { return c.kind !== 'faq'; }).length, deep = CART.some(function (c) { return c.kind === 'deep'; });
+    return deep ? 'all' : n >= 6 ? 'six' : 'rec';
+  }
+  function markPacks() {
+    var cur = PACK || packOf();
+    document.querySelectorAll('.pk-add').forEach(function (b) {
+      var on = b.getAttribute('data-pack') === cur && CART.length;
+      b.classList.toggle('on', !!on); b.textContent = on ? '✓ 已選擇' : (b.getAttribute('data-label') || b.textContent);
+      var card = b.closest('.pack'); if (card) card.classList.toggle('picked', !!on);
+    });
+  }
   function packsBlock(H, Y) {
     var L = ladder();
     var recNames = H.rec.map(function (r) { return PAID[r.i].name.replace('{Y}', Y); });
-    return '<div class="packs"><div class="pk-title">幫你挑好的組合<span>不知道選哪個？從這裡開始</span></div><div class="pk-grid">' +
+    var minor = LAST && LAST.age < 18;
+    return '<div class="packs" id="packs"><div class="pk-title">選一個方案就好<span>三選一，選好直接傳到 LINE 就完成了</span></div><div class="pk-grid">' +
       '<div class="pack pack-rec"><i class="pk-badge">依你的盤推薦</i><div class="pk-name">你的專屬 3 份</div>' +
         '<ul class="pk-list">' + H.rec.map(function (r, k) { return '<li><b>' + recNames[k] + '</b><small>' + r.why + '</small></li>'; }).join('') + '</ul>' +
-        '<div class="pk-price"><s>NT$' + (L[1] * 3) + '</s><b>NT$' + L[3] + '</b></div><button type="button" class="btn pk-add" data-pack="rec">加入這 3 份</button></div>' +
-      '<div class="pack"><div class="pk-name">主題全套 6 份</div><p class="pk-desc">性格、' + Y + ' 流年、事業、金錢、感情、能量一次看完，再送常見問題懶人包</p>' +
-        '<div class="pk-price"><s>NT$' + (L[1] * 7) + '</s><b>NT$' + L[6] + '</b></div><button type="button" class="btn line pk-add" data-pack="six">加入 6 份＋贈品</button></div>' +
-      '<div class="pack pack-all"><i class="pk-badge">最划算</i><div class="pk-name">全選 12 份</div><p class="pk-desc">6 份主題＋6 份單一系統深度解讀，再送常見問題懶人包，每份只要 ' + Math.round(SHOP.allPrice / SHOP.allCount) + '</p>' +
-        '<div class="pk-price"><s>NT$' + (L[1] * 13) + '</s><b>NT$' + SHOP.allPrice + '</b></div><button type="button" class="btn line pk-add" data-pack="all">一鍵全選</button></div>' +
-      '</div><p class="pk-or">或往下自己挑，加入清單會自動幫你算最優惠的價格 ↓</p></div>';
+        '<div class="pk-price"><b>NT$' + L[3] + '</b><small>平均每份 ' + Math.round(L[3] / 3) + '</small></div><button type="button" class="btn pk-add" data-pack="rec" data-label="選這個方案">選這個方案</button></div>' +
+      '<div class="pack"><div class="pk-name">主題全套 6 份</div><p class="pk-desc">性格、' + Y + ' 流年、事業、' + (minor ? '' : '金錢、') + '感情、能量一次看完，再送「常見問題懶人包」（10 題）</p>' +
+        '<div class="pk-price"><b>NT$' + L[6] + '</b><small>平均每份 ' + Math.round(L[6] / 7) + '</small></div><button type="button" class="btn line pk-add" data-pack="six" data-label="選這個方案">選這個方案</button></div>' +
+      '<div class="pack pack-all"><i class="pk-badge">最完整</i><div class="pk-name">全選 12 份</div><p class="pk-desc">6 份主題＋6 份單一系統深度解讀，再送常見問題懶人包</p>' +
+        '<div class="pk-price"><b>NT$' + SHOP.allPrice + '</b><small>平均每份 ' + Math.round(SHOP.allPrice / 13) + '</small></div><button type="button" class="btn line pk-add" data-pack="all" data-label="選這個方案">選這個方案</button></div>' +
+      '</div><p class="pk-or">每一份裡面有什麼，往下看 ↓</p></div>';
   }
   document.addEventListener('click', function (e) {
     var bt = e.target.closest && e.target.closest('.pk-add'); if (!bt) return;
     var w = bt.getAttribute('data-pack');
     track('add_pack', { pack: w });
-    addItems(packItems(w), w === 'rec' ? '已加入推薦的 3 份' : w === 'six' ? '已加入主題全套 6 份＋常見問題懶人包' : '已全選 12 份＋常見問題懶人包');
+    CART = []; PACK = w;
+    addItems(packItems(w), '已選擇「' + PACK_NAME[w] + '」');
+    markPacks();
   });
   // ===== 免費指令：留 Email 才能複製（收名單，送到 Kit）=====
   function leadOk() { try { return !!localStorage.getItem('chart-lead'); } catch (e) { return false; } }
@@ -2507,7 +2546,7 @@
       '<div class="ac-t">貼給 AI 看完之後，覺得準嗎？</div>' +
       (rec.length ? '<p style="margin:0 0 6px;font-size:14px">免費版只寫「你是怎樣的人」。依你的盤，最值得再深入看的是：</p><ul>' +
         rec.map(function (r) { return '<li><b>' + PAID[r.i].name.replace('{Y}', Y) + '</b><small>' + r.why + '</small></li>'; }).join('') + '</ul>' +
-        '<div class="ac-foot"><span class="ac-price">3 份組合<b>NT$' + L[3] + '</b><s>NT$' + (L[1] * 3) + '</s></span><button type="button" class="btn pk-add" data-pack="rec">加入這 3 份</button></div>' : '') +
+        '<div class="ac-foot"><span class="ac-price">3 份方案<b>NT$' + L[3] + '</b></span><button type="button" class="btn pk-add" data-pack="rec" data-label="選這 3 份">選這 3 份</button></div>' : '') +
       (SHOP.lineUrl ? '<p class="ac-ask">不確定要買哪一份？<a class="line-link" href="' + SHOP.lineUrl + '" target="_blank" rel="noopener">加官方 LINE 直接問我</a>，把 AI 寫的結果貼給我也可以。</p>' : '') + '</div>';
   }
   function aiPackSection() {
@@ -2529,40 +2568,28 @@
 
       '<div class="paid"><div class="eyebrow">覺得準嗎？</div><h3 class="paid-title">完整版懶人包</h3>' + couponBanner() +
       '<p class="lead">完整版是更深入的專屬指令，AI 會整合你勾選的系統，寫出一份完整的分析。</p>' + compareTable() + sampleBlock() +
-      earlyBanner() +
       packsBlock(H, Y) +
       (LAST.age < 18 ? '<div class="minor-note"><b>未滿 18 歲想購買？</b>請先跟爸爸媽媽或監護人討論，由他們陪你一起購買。如果想多了解自己，推薦「個人性格深度解析」「事業與天賦」（可以當選科系的參考）、「感情與關係」和「單一系統深度解讀」；「金錢與財運」比較適合成年以後再看。</div>' : '') +
-      '<p class="pg-hint">← 左右滑動看 6 份主題懶人包 →</p><div class="paid-grid">' + PAID.map(function (x) {
+      '<div class="pk-title" style="margin-top:26px">每一份裡面有什麼<span>不用單選，上面的方案都已經幫你組好了</span></div><p class="pg-hint">← 左右滑動看 6 份主題懶人包 →</p><div class="paid-grid">' + PAID.map(function (x) {
         return '<div class="paid-card" style="--pc:' + x.color + '"><div class="pc-head"><span class="pc-ic">' + x.icon + '\uFE0E</span><b>' + x.name.replace('{Y}', Y) + '</b></div>' +
           '<p class="pc-hook">' + x.hook + '</p>' +
           (H.teasers[PAID.indexOf(x)] ? '<div class="pc-tease"><span>你的盤</span>' + H.teasers[PAID.indexOf(x)] + '<b>這代表什麼？完整版告訴你</b></div>' : '') +
-          '<details class="pc-more"><summary>看完整內容</summary><ul>' + x.points.map(function (pt) { return '<li>' + pt + '</li>'; }).join('') + '</ul></details><div class="pc-foot">' + priceTag(SHOP.price) + '<span class="lock" title="購買後提供完整指令">🔒</span></div>' + cartBtn('main', x.name.replace('{Y}', Y)) + '</div>';
+          '<details class="pc-more"><summary>看完整內容</summary><ul>' + x.points.map(function (pt) { return '<li>' + pt + '</li>'; }).join('') + '</ul></details><div class="pc-foot"><span class="pc-in">包含在：' + (H.rec.some(function (r) { return PAID[r.i] === x; }) ? '推薦 3 份・' : '') + '主題全套・全選</span></div></div>';
       }).join('') + '</div>' +
-      '<div class="faq-pack"><div class="faq-head"><span class="pc-ic" style="--pc:#7A5A9C">問</span><b>常見問題懶人包</b>' + priceTag(SHOP.price) + '</div>' +
+      '<div class="faq-pack"><div class="faq-head"><span class="pc-ic" style="--pc:#7A5A9C">問</span><b>常見問題懶人包</b><span class="pc-in">主題全套、全選方案免費送</span></div>' +
         '<p class="faq-desc">10 個大家最常問的問題，每一題都根據你的命盤來回答：</p>' +
         '<details class="faq-more"><summary>看這 10 個問題</summary><ol class="faq-list">' + FAQ.map(function (qq) { return '<li>' + qq + '</li>'; }).join('') + '</ol></details>' +
-        '<p class="faq-note">每一題是一段獨立的指令，想問哪題就複製哪題，和完整命盤資料一起貼給 AI。任選滿 6 份就免費加贈。</p>' + cartBtn('faq', '常見問題懶人包') + '</div>' +
+        '<p class="faq-note">每一題是一段獨立的指令，想問哪題就複製哪題，和完整命盤資料一起貼給 AI。選「主題全套」或「全選」方案就免費送。</p>' + cartBtn('faq', '常見問題懶人包') + '</div>' +
       '<details class="deep deep-fold" id="deep"><summary class="deep-head"><b>單一系統深度解讀・6 份</b><span>想真正看懂其中一個系統？AI 會像老師一樣，帶你一項一項讀懂自己的盤。</span><em>展開 ▾</em></summary>' +
         '<div class="deep-grid">' + DEEP.map(function (x) {
           var st = SYS_STYLE[x.key];
           return '<div class="deep-card" id="deep-' + x.id + '" style="--pc:' + st[1] + '"><div class="dc-head"><i>' + st[0] + '\uFE0E</i><b>' + x.name + '</b></div><ul>' + x.points.map(function (pt) { return '<li>' + pt + '</li>'; }).join('') +
-            '<li>你的盤專屬名詞小辭典＋10 個延伸提問</li></ul>' + priceTag(SHOP.price) + cartBtn('deep', x.name) + '</div>';
-        }).join('') + '</div><p class="deep-note">可以和上面的主題懶人包混搭，一起算進下面的組合價。</p></details>' +
-      '<div class="ladder"><div class="ld-title">買越多越划算<span>主題懶人包、深度解讀、常見問題懶人包都可以任意混搭</span></div><div class="ld-row">' +
-        [1, 2, 3, 4, 5, 6].map(function (n) {
-          var L = ladder(), t = L[n];
-          return '<div class="ld-cell' + (n === 3 || n === 6 ? ' hot' : '') + '" data-n="' + n + '"><div class="ld-n">' + n + ' 份</div><div class="ld-p">NT$' + t + '</div>' +
-            '<div class="ld-avg">' + (n > 1 ? '每份 ' + Math.round(t / n) : '單份') + '</div>' + (n === 6 ? '<i>🎁 送常見問題</i>' : '') + '</div>';
-        }).join('') + '</div>' +
-        '<div class="ld-all ld-cell" data-n="12"><i class="ld-badge">最划算</i><div class="la-t"><b>全選 12 份一口價</b><span>6 份主題懶人包＋6 份深度解讀，再送常見問題懶人包</span></div>' +
-          '<div class="la-p"><s>NT$' + (ladder()[1] * 13) + '</s><b>NT$' + SHOP.allPrice + '</b><small>每份 ' + Math.round(SHOP.allPrice / SHOP.allCount) + '</small></div>' +
-          '<button type="button" class="btn la-btn">一鍵全選</button></div>' +
-        '<p class="ld-more">7～11 份：6 份價之後，每多 1 份只要 NT$' + SHOP.extra + '。</p>' +
-        (earlyOn() ? '<p class="ld-note">早鳥價。早鳥結束後：單份 NT$' + SHOP.ladder.regular[1] + '、2 份 NT$' + SHOP.ladder.regular[2] + '，3 份以上不變。</p>' : '') + '</div>' +
+            '<li>你的盤專屬名詞小辭典＋10 個延伸提問</li></ul><span class="pc-in">包含在：全選 12 份</span></div>';
+        }).join('') + '</div><p class="deep-note">這 6 份包含在「全選 12 份」方案裡。</p></details>' +
       '<div class="cart" id="cart"><div class="cart-title">🛒 我的購買清單</div><div class="cart-body"></div></div>' +
       '<div class="flow"><div class="flow-title">購買流程</div><ol>' +
-        '<li>' + (SHOP.lineUrl ? '<a class="line-link" href="' + SHOP.lineUrl + '" target="_blank" rel="noopener">' : '') + '<b>加官方 LINE</b>' + (SHOP.lineId ? '（' + SHOP.lineId + '）' : '') + (SHOP.lineUrl ? '</a>' : '') + '，告訴我你想要哪一份</li>' +
-        '<li><b>完成付款</b>，' + (earlyOn() ? '早鳥價單份 NT$' + ladder()[1] + '，滿 3 份、滿 6 份更划算' : '單份 NT$' + ladder()[1] + '，滿 3 份、滿 6 份更划算') + '</li>' +
+        '<li>' + (SHOP.lineUrl ? '<a class="line-link" href="' + SHOP.lineUrl + '" target="_blank" rel="noopener">' : '') + '<b>加官方 LINE</b>' + (SHOP.lineId ? '（' + SHOP.lineId + '）' : '') + (SHOP.lineUrl ? '</a>' : '') + '，把選好的方案傳給我</li>' +
+        '<li><b>完成付款</b>：推薦 3 份 NT$' + ladder()[3] + '、主題全套 NT$' + ladder()[6] + '、全選 NT$' + SHOP.allPrice + '</li>' +
         '<li><b>收到完整版指令</b>，我會透過 LINE 傳給你</li>' +
         '<li><b>輸入解鎖碼</b>，選好年份，按「複製完整命盤資料」，和完整版指令一起貼給 AI</li></ol>' +
         '<div class="unlock" id="unlockBox"><div class="unlock-row"><input type="text" id="unlockCode" placeholder="輸入解鎖碼" autocomplete="off" spellcheck="false"><button type="button" class="btn line" id="unlockBtn">解鎖</button></div><p class="unlock-msg" id="unlockMsg"></p></div>' +
