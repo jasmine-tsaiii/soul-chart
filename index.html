@@ -2603,7 +2603,7 @@
   var SYS_NAME = { numerology: '生命靈數', bazi: '八字', ziwei: '紫微斗數', western: '星盤', vedic: '印度占星', hd: '人類圖' };
   function sysCopyBtn(id) {
     if (!SYS_NAME[id]) return '';
-    return '<button type="button" class="sys-copy no-print" data-syscopy="' + id + '">📋 複製我的' + SYS_NAME[id] + '資料<small>貼給 AI 解讀，或存起來</small></button>';
+    return '<button type="button" class="sys-copy no-print" data-syscopy="' + id + '">📋 複製我的' + SYS_NAME[id] + '資料<small>' + (leadOk() ? '貼給 AI 解讀，或存起來' : '🔓 留 Email 免費解鎖・貼給 AI 解讀') + '</small></button>';
   }
   function sysDataText(id) {
     var keep = LAST.picked; LAST.picked = [id];
@@ -2616,10 +2616,10 @@
     var locked = !leadOk();
     m.innerHTML = '<div class="scm-box"><button type="button" class="scm-x" aria-label="關閉">×</button>' +
       '<div class="scm-k">📋 我的' + nm + '資料</div><textarea class="scm-text" readonly>' + esc(txt) + '</textarea>' +
-      (locked ? '<form class="scm-lead" novalidate><b>留下 Email，就能複製你的' + nm + '資料</b><span>也會收到一封「讓 AI 越聊越懂你」的追問句小禮物；生日不會寄出或存起來</span>' +
+      (locked ? '<form class="scm-lead" novalidate><b>🔓 留下 Email，免費解鎖你的' + nm + '資料</b><span>也會收到一封「讓 AI 越聊越懂你」的追問句小禮物；生日不會寄出或存起來</span>' +
           '<input type="email" class="scm-email" placeholder="你的 Email" autocomplete="email" required>' +
           '<label class="scm-ok"><input type="checkbox" class="scm-agree" checked> 我同意收到 Jasmine 寄來的命盤相關 Email，隨時可以取消</label>' +
-          '<div class="scm-err"></div><button type="submit" class="btn">複製我的' + nm + '資料</button></form>' : '') +
+          '<div class="scm-err"></div><button type="submit" class="btn">免費解鎖並複製</button></form>' : '') +
       '<div class="scm-actions"' + (locked ? ' hidden' : '') + '><button type="button" class="btn scm-copy">複製' + nm + '資料</button><button type="button" class="btn line scm-save">存到我的信箱／LINE Keep</button></div>' +
       '<p class="scm-tip">貼到 ChatGPT、Claude 或 Gemini 就能請它解讀；想一次看六個系統，到「AI 懶人包」複製免費指令。</p></div>';
     m.setAttribute('data-sys', id); m.classList.add('show'); document.body.classList.add('scm-on');
@@ -2652,6 +2652,7 @@
       var m = $('sysCopyModal'), id = m.getAttribute('data-sys');
       track('generate_lead', { method: SHOP.kitFormId ? 'kit' : 'local', source: 'sys_copy', system: id, minor: !!(LAST && LAST.age < 18) });
       f.remove(); m.querySelector('.scm-actions').hidden = false;
+      document.querySelectorAll('.sys-copy small').forEach(function (x) { x.textContent = '貼給 AI 解讀，或存起來'; });
       sysCopyDo(m.querySelector('.scm-copy'));
     });
   });
