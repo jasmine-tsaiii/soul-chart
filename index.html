@@ -589,6 +589,12 @@
   .cart-total small { display: block; font-size: 12px; color: #6C8F74; }
   .cart-tip { margin: 10px 0 0; font-size: 13.5px; background: color-mix(in srgb, var(--gold) 10%, transparent); padding: 8px 10px; border-radius: 6px; }
   .cart-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  .coupon-row { display: flex; gap: 8px; align-items: center; margin-top: 12px; flex-wrap: wrap; font-size: 13.5px; }
+  .coupon-row input { flex: 1; min-width: 120px; max-width: 200px; font: inherit; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; text-transform: uppercase; }
+  .coupon-row button { font: inherit; font-size: 13px; padding: 7px 12px; border: 1px solid var(--gold-soft); border-radius: 8px; background: transparent; color: var(--accent); cursor: pointer; }
+  .coupon-msg { width: 100%; font-size: 12.5px; color: var(--ink-2); }
+  .coupon-msg.ok { color: #3F7A4A; }
+  .coupon-banner { margin: 14px 0; padding: 10px 14px; border-radius: 12px; background: #EEF5EC; border: 1px solid #BFD8C2; color: #2F5E38; font-size: 14px; line-height: 1.6; }
   .cart-note { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
   .cart-bar { position: fixed; left: 50%; bottom: 16px; transform: translate(-50%, 140%); z-index: 50; display: flex; gap: 10px; align-items: center; padding: 10px 18px; border-radius: 999px; background: #1E2148; color: #F4E6C8; text-decoration: none; font-size: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.25); transition: transform .25s; white-space: nowrap; }
   .cart-bar.show { transform: translate(-50%, 0); }
@@ -2039,6 +2045,10 @@
     // Kit（ConvertKit）表單 ID：免費指令要先留 Email 才能複製。空白＝先不送 Kit，只在本機解鎖
     kitFormId: '10251516',
     giftAt: 6,
+    // 折扣碼：信件裡給的碼。min＝至少幾份才能用、off＝折多少、until＝最後一天（過了自動失效，要換新碼就加一行）
+    coupons: {
+      MAIL100: { off: 100, min: 3, until: '2027-06-30', label: '信箱讀者' }
+    },
     extra: 250,   // 超過 6 份，之後每多 1 份 NT$250
     allCount: 12, allPrice: 2999,   // 全選 12 份一口價
     // 解鎖碼：只放 SHA-256 雜湊，不放原本的碼。用「付費版懶人包/產生解鎖碼.html」產生新的，貼一行到這裡
@@ -2143,6 +2153,50 @@
   }
   function ladder() { return earlyOn() ? SHOP.ladder.early : SHOP.ladder.regular; }
   function ladderTotal(n) { var L = ladder(); if (n >= SHOP.allCount) return SHOP.allPrice + (n - SHOP.allCount) * SHOP.extra; return n <= 6 ? L[n] : L[6] + (n - 6) * SHOP.extra; }
+  // ===== 折扣碼（例如歡迎信裡的 MAIL100：滿 3 份折 100）=====
+  function couponGet() { try { return localStorage.getItem('chart-coupon') || ''; } catch (e) { return ''; } }
+  function couponInfo(code) {
+    code = (code || '').trim().toUpperCase(); var c = SHOP.coupons && SHOP.coupons[code];
+    if (!c) return null;
+    var today = new Date(), y = today.getFullYear(), m = ('0' + (today.getMonth() + 1)).slice(-2), d = ('0' + today.getDate()).slice(-2);
+    if (c.until && (y + '-' + m + '-' + d) > c.until) return { code: code, expired: true, off: c.off, min: c.min, label: c.label };
+    return { code: code, off: c.off, min: c.min, label: c.label };
+  }
+  function couponSet(code, src) {
+    var ci = couponInfo(code);
+    if (!ci || ci.expired) return ci;
+    try { localStorage.setItem('chart-coupon', ci.code); } catch (e) {}
+    track('coupon_apply', { code: ci.code, source: src || 'input' });
+    return ci;
+  }
+  (function () {   // 從信裡的連結帶入：?code=MAIL100（網址只有折扣碼，沒有個人資料）
+    var m = location.search.match(/[?&]code=([A-Za-z0-9_-]+)/); if (!m) return;
+    var ci = couponSet(m[1], 'url');
+    try { history.replaceState(history.state, '', location.pathname + location.search.replace(/([?&])code=[^&]*&?/, '$1').replace(/[?&]$/, '') + location.hash); } catch (e) {}
+    if (ci && !ci.expired && location.hash === '#aipack' && !FIRST_SYS) FIRST_SYS = 'aipack';   // 從信裡點進來：排完盤直接打開 AI 懶人包
+    if (ci && !ci.expired) setTimeout(function () { toast('🎁 已帶入折扣碼 ' + ci.code + '：滿 ' + ci.min + ' 份折 NT$' + ci.off); }, 900);
+    else if (ci && ci.expired) setTimeout(function () { toast('這組折扣碼已經過期了'); }, 900);
+  })();
+  function couponRow() {
+    var cur = couponInfo(couponGet()), ok = cur && !cur.expired;
+    return '<div class="coupon-row"><span>折扣碼</span><input type="text" id="couponInput" placeholder="有折扣碼嗎？" value="' + (ok ? cur.code : '') + '" autocomplete="off" spellcheck="false"><button type="button" id="couponBtn">套用</button>' +
+      '<div class="coupon-msg' + (ok ? ' ok' : '') + '" id="couponMsg">' + (ok ? '✓ 已套用 ' + cur.code + '（滿 ' + cur.min + ' 份折 NT$' + cur.off + '）' : '') + '</div></div>';
+  }
+  document.addEventListener('click', function (e) {
+    if (!(e.target.closest && e.target.closest('#couponBtn'))) return;
+    var v = ($('couponInput').value || '').trim(), msg = $('couponMsg');
+    if (!v) { try { localStorage.removeItem('chart-coupon'); } catch (err) {} renderCart(); return; }
+    var ci = couponSet(v, 'input');
+    if (!ci) { msg.className = 'coupon-msg'; msg.textContent = '找不到這組折扣碼，再確認一下拼字'; return; }
+    if (ci.expired) { msg.className = 'coupon-msg'; msg.textContent = '這組折扣碼已經過期了'; return; }
+    renderCart(); var bn = $('couponBanner'); if (!bn) { var eb = document.querySelector('#aipack .paid-title'); if (eb) eb.insertAdjacentHTML('afterend', couponBanner()); }
+    toast('已套用折扣碼 ' + ci.code);
+  });
+  document.addEventListener('keydown', function (e) { if (e.target.id === 'couponInput' && e.key === 'Enter') { var b = $('couponBtn'); if (b) b.click(); } });
+  function couponBanner() {
+    var ci = couponInfo(couponGet()); if (!ci || ci.expired) return '';
+    return '<div class="coupon-banner" id="couponBanner">🎁 已套用' + (ci.label ? '「' + ci.label + '」' : '') + '折扣碼 <b>' + ci.code + '</b>：選滿 ' + ci.min + ' 份，結帳自動折 NT$' + ci.off + '</div>';
+  }
   function cartPrice() {
     var L = ladder(), unit = L[1];
     var others = CART.filter(function (c) { return c.kind !== 'faq'; }).length;
@@ -2158,7 +2212,12 @@
       tip = '再加 1 份只要多 NT$' + add;
       if (others + 1 === SHOP.giftAt) tip = hasFaq ? '再加 1 份不用多付錢：選滿 6 份，常見問題懶人包會變成免費贈送' : tip + '，而且選滿 6 份就加贈「常見問題懶人包」';
     }
-    return { total: total, parts: parts, full: (others + (hasFaq ? 1 : 0)) * unit, tip: tip, n: n, gift: gift };
+    var ci = couponInfo(couponGet()), cp = null;
+    if (ci && !ci.expired) {
+      if (n >= ci.min) { total -= ci.off; cp = ci; parts.push('折扣碼 ' + ci.code + ' −NT$' + ci.off); }
+      else if (n > 0) tip = '再選 ' + (ci.min - n) + ' 份就能用折扣碼 ' + ci.code + '，折 NT$' + ci.off + (tip ? '；' + tip : '');
+    }
+    return { total: total, parts: parts, full: (others + (hasFaq ? 1 : 0)) * unit, tip: tip, n: n, gift: gift, coupon: cp };
   }
   var IS_PHONE = /iPhone|iPod|Android.*Mobile|Android/i.test(navigator.userAgent);   // 預填訊息只有手機的 LINE 開得起來
   function lineMsgUrl(text) { return 'https://line.me/R/oaMessage/' + encodeURIComponent(SHOP.lineId) + '/?' + encodeURIComponent(text); }
@@ -2221,6 +2280,7 @@
       '<div class="cart-sum"><div class="cart-parts">' + pr.parts.join('<br>') + '</div><div class="cart-total">' +
         (pr.full > pr.total ? '<s>NT$' + pr.full + '</s>' : '') + '<b>NT$' + pr.total + '</b>' + (pr.full > pr.total ? '<small>已幫你套用最划算的組合，省 NT$' + (pr.full - pr.total) + '</small>' : '') + '</div></div>' +
       (pr.tip ? '<div class="cart-tip">💡 ' + pr.tip + cartSuggest(pr) + '</div>' : '') +
+      couponRow() +
       (!(SHOP.lineId && IS_PHONE) ? '<div class="cart-actions"><button type="button" class="btn cart-copy">複製購買清單</button>' +
       (SHOP.lineUrl ? '<a class="btn line" href="' + SHOP.lineUrl + '" target="_blank" rel="noopener">打開官方 LINE</a>' : '') + '</div>' +
       '<p class="cart-note">複製後貼到官方 LINE 傳給我（電腦版 LINE 或手機都可以），我確認後會告訴你付款方式。</p>' :
@@ -2467,7 +2527,7 @@
       afterCopyCard(H, Y) +
       '<ol class="ai-steps"><li>按「複製免費版指令與資料」。</li><li>打開你常用的 AI，開一個新對話，貼上送出。</li><li>看看準不準，覺得有共鳴的話，往下看完整版。</li></ol>' +
 
-      '<div class="paid"><div class="eyebrow">覺得準嗎？</div><h3 class="paid-title">完整版懶人包</h3>' +
+      '<div class="paid"><div class="eyebrow">覺得準嗎？</div><h3 class="paid-title">完整版懶人包</h3>' + couponBanner() +
       '<p class="lead">完整版是更深入的專屬指令，AI 會整合你勾選的系統，寫出一份完整的分析。</p>' + compareTable() + sampleBlock() +
       earlyBanner() +
       packsBlock(H, Y) +
