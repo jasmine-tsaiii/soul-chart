@@ -592,6 +592,27 @@
   .cart-note { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); }
   .cart-bar { position: fixed; left: 50%; bottom: 16px; transform: translate(-50%, 140%); z-index: 50; display: flex; gap: 10px; align-items: center; padding: 10px 18px; border-radius: 999px; background: #1E2148; color: #F4E6C8; text-decoration: none; font-size: 14px; box-shadow: 0 6px 24px rgba(0,0,0,.25); transition: transform .25s; white-space: nowrap; }
   .cart-bar.show { transform: translate(-50%, 0); }
+  /* 免費指令提醒卡：看了 2 個系統後，從下面滑上來一次 */
+  .nudge { position: fixed; left: 50%; bottom: 16px; z-index: 55; width: min(440px, calc(100% - 24px)); transform: translate(-50%, 160%); opacity: 0; visibility: hidden; transition: transform .35s, opacity .35s, visibility .35s; background: #FFFDF8; border: 1px solid var(--gold-soft); border-radius: 18px; box-shadow: 0 10px 34px rgba(60,40,10,.22); padding: 16px 18px 14px; }
+  .nudge.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
+  body.nudge-on .toast { bottom: 240px; }
+  .nudge .ng-k { font-size: 12px; letter-spacing: .12em; color: var(--accent); margin-bottom: 4px; }
+  .nudge b { display: block; font-size: 16px; line-height: 1.5; color: var(--ink); }
+  .nudge p { margin: 4px 0 12px; font-size: 13.5px; color: var(--ink-2); line-height: 1.6; }
+  .nudge .ng-btns { display: flex; gap: 10px; align-items: center; }
+  .nudge .ng-btns .btn { flex: 1; text-align: center; }
+  .nudge .ng-no { background: none; border: 0; font: inherit; font-size: 13px; color: var(--ink-2); cursor: pointer; padding: 8px 4px; }
+  .nudge .ng-x { position: absolute; top: 6px; right: 10px; background: none; border: 0; font-size: 18px; color: var(--ink-2); cursor: pointer; padding: 4px; }
+  /* 複製免費指令之後：下一步 */
+  .after-copy { margin: 16px 0 6px; padding: 16px 18px; border: 1px solid var(--gold-soft); border-radius: 16px; background: linear-gradient(180deg, #FFF8EA, #FFFDF8); }
+  .after-copy .ac-k { font-size: 12px; letter-spacing: .12em; color: var(--accent); }
+  .after-copy .ac-t { font-size: 16px; font-weight: 600; margin: 4px 0 8px; color: var(--ink); }
+  .after-copy ul { margin: 0 0 10px; padding-left: 1.2em; font-size: 14px; line-height: 1.7; }
+  .after-copy ul small { display: block; color: var(--ink-2); font-size: 12.5px; }
+  .after-copy .ac-foot { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .after-copy .ac-price { font-size: 13px; color: var(--ink-2); margin-right: auto; }
+  .after-copy .ac-price b { font-size: 18px; color: var(--ink); margin: 0 4px; }
+  .after-copy .ac-ask { font-size: 13px; margin: 10px 0 0; color: var(--ink-2); }
   .cart-bar span { opacity: .75; font-size: 13px; }
   .flow { background: #FFFDF8; border: 1px solid var(--line); padding: 18px 20px; }
   .flow-title { font-family: var(--serif); font-weight: 600; font-size: 16px; margin-bottom: 6px; }
@@ -1228,7 +1249,7 @@
   // ===== GA4 事件（不送生日、稱呼；只記按了什麼）=====
   function track(name, params) { try { if (window.gtag) gtag('event', name, params || {}); } catch (e) {} }
   document.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('.cart-add, .cart-copy, a[href*="lin.ee"], #aiCopy, #scDownload, #scShare, #scCopy, .sc-fold > summary, .viewmode button, .sv-more, .fb button, .deep-link, #toReport, #unlockBtn, .cart-bar');
+    var t = e.target.closest && e.target.closest('.cart-add, .cart-copy, a[href*="lin.ee"], .cart-send, #aiCopy, #scDownload, #scShare, #scCopy, .sc-fold > summary, .viewmode button, .sv-more, .fb button, .deep-link, #toReport, #unlockBtn, .cart-bar');
     if (!t) return;
     if (t.classList.contains('cart-add')) {
       var nm = t.getAttribute('data-name'), had = CART.some(function (c) { return c.name === nm; });
@@ -1236,6 +1257,8 @@
       track(had ? 'remove_from_cart' : 'add_to_cart', { item_name: nm, item_category: t.getAttribute('data-kind'), source: src, cart_size: CART.length + (had ? -1 : 1) });
     } else if (t.classList.contains('cart-copy')) {
       var pr = cartPrice(); track('begin_checkout', { value: pr.total, currency: 'TWD', items: pr.n, early_bird: earlyOn() });
+    } else if (t.classList.contains('cart-send')) {
+      var pr2 = cartPrice(); track('begin_checkout', { value: pr2.total, currency: 'TWD', items: pr2.n, early_bird: earlyOn(), method: 'line_message' }); track('line_click', { cart_size: CART.length, method: 'line_message' });
     } else if (t.classList.contains('cart-bar')) track('cart_bar_click', { cart_size: CART.length });
     else if (t.matches('a[href*="lin.ee"]')) track('line_click', { cart_size: CART.length });
     else if (t.id === 'aiCopy') track('copy_free_prompt', { minor: !!(LAST && LAST.age < 18) });
@@ -1301,7 +1324,39 @@
     var need = Math.min(3, sysIds.length);   // 至少看過 3 個系統，才問「哪一個最懂你」
     document.querySelectorAll('.best').forEach(function (b) { b.classList.toggle('ready', n >= need); });
     document.querySelectorAll('.pn-dots i[data-d]').forEach(function (d) { d.classList.toggle('seen', !!TAB.seen[d.getAttribute('data-d')]); });
+    if (n >= Math.min(2, sysIds.length) && n > 0 && TAB.pane !== 'aipack' && TAB.pane !== 'summary') setTimeout(function () { nudgeShow(n); }, 1800);
   }
+  // ===== 免費指令提醒卡（每張命盤只出現一次）=====
+  function nudgeKey() { var rid = fbChartKey(); return rid ? 'chart-nudge|' + rid : 'chart-nudge'; }
+  function nudgeDone() { try { return !!(localStorage.getItem(nudgeKey()) || sessionStorage.getItem('chart-nudge-off')); } catch (e) { return false; } }
+  function nudgeOff() { try { localStorage.setItem(nudgeKey(), '1'); sessionStorage.setItem('chart-nudge-off', '1'); } catch (e) {} var el = document.querySelector('.nudge'); if (el) el.classList.remove('show'); document.body.classList.remove('nudge-on'); }
+  function nudgeShow(n) {
+    if (!$('aipack') || nudgeDone() || CART.length || NUDGE_COPIED || (TAB.on && TAB.pane === 'aipack')) return;
+    var el = document.querySelector('.nudge');
+    if (!el) { el = document.createElement('div'); el.className = 'nudge no-print'; el.setAttribute('role', 'dialog'); document.body.appendChild(el); }
+    el.innerHTML = '<button type="button" class="ng-x" aria-label="關閉">×</button><div class="ng-k">✦ 免費</div>' +
+      '<b>' + (n >= 2 ? '已經看了 ' + n + ' 個系統，' : '') + '想讓 AI 把你的命盤寫成一篇專屬分析嗎？</b>' +
+      '<p>幫你準備好指令和命盤資料，複製貼到 ChatGPT、Claude 或 Gemini 就好，大約 1 分鐘。</p>' +
+      '<div class="ng-btns"><button type="button" class="btn ng-go">免費拿 AI 指令</button><button type="button" class="ng-no">先不用</button></div>';
+    el.classList.add('show'); document.body.classList.add('nudge-on'); try { localStorage.setItem(nudgeKey(), '1'); } catch (e) {}
+    track('nudge_view', { seen: n });
+  }
+  var NUDGE_COPIED = false;
+  function goFreePrompt() {
+    var box = $('aiBox'); if (!box) return;
+    if (TAB.on) showPane('aipack', { scrollEl: box }); else box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('.nudge button'); if (!t) return;
+    if (t.classList.contains('ng-go')) { track('nudge_click'); nudgeOff(); goFreePrompt(); }
+    else { track('nudge_close'); nudgeOff(); }
+  });
+  // 沒有分頁（只選 1 個系統）：讀到一半以上再提醒
+  addEventListener('scroll', function () {
+    if (TAB.on || !LAST || nudgeDone()) return;
+    var o = $('out'); if (!o || !o.offsetHeight) return;
+    var r = o.getBoundingClientRect(); if (r.top < 0 && -r.top > o.offsetHeight * 0.45) nudgeShow(1);
+  }, { passive: true });
   var HUB_ORDER = ['numerology', 'bazi', 'ziwei', 'summary', '*', 'western', 'vedic', 'hd', 'aipack'];
   var PANE_LABEL = { hub: '九宮格', summary: '綜合', aipack: 'AI 懶人包' };
   function paneLabel(id) { var s = SYSTEMS.filter(function (x) { return x.id === id; })[0]; return PANE_LABEL[id] || (s ? s.key : id); }
@@ -1316,7 +1371,7 @@
       var el = document.getElementById(id), sysDef = SYSTEMS.filter(function (x) { return x.id === id; })[0];
       var st = id === 'summary' ? ['✦', '#A88550'] : id === 'aipack' ? ['◈', '#8C6A2F'] : (SYS_STYLE[sysDef ? sysDef.key : ''] || ['✦', '#A88550']);
       var name = id === 'summary' ? '綜合分析' : id === 'aipack' ? 'AI 懶人包' : sysDef.key;
-      var sub = id === 'summary' ? '六種系統都說到的你' : id === 'aipack' ? '完整版 3 份 NT$' + ladder()[3] + ' 起' : (el ? res(id) || (el.querySelector('.notice') && !el.querySelector('.focus') ? '需要出生時間' : '點進去看') : '＋ 也看看');
+      var sub = id === 'summary' ? '六種系統都說到的你' : id === 'aipack' ? '免費 AI 解讀＋完整版' : (el ? res(id) || (el.querySelector('.notice') && !el.querySelector('.focus') ? '需要出生時間' : '點進去看') : '＋ 也看看');
       return '<button type="button" class="hub-t' + (el ? '' : ' off') + (id === 'aipack' ? ' hub-ai' : '') + '"' + (el ? ' data-go="' + id + '"' : ' data-add="' + id + '"') + (id === 'summary' ? ' data-scroll="summary"' : '') + ' style="--pc:' + st[1] + '">' +
         '<i>' + st[0] + '︎</i><b>' + name + '</b><span>' + esc(sub) + '</span></button>';
     }).join('');
@@ -1346,7 +1401,7 @@
   function paneMeta(id) {
     var L = LAST || {}, rows = (L.card && L.card.rows) || [], sd = SYSTEMS.filter(function (x) { return x.id === id; })[0];
     if (id === 'summary') return { icon: '✦', color: '#A88550', name: '綜合分析', sub: '六種系統都說到的你' };
-    if (id === 'aipack') return { icon: '◈', color: '#8C6A2F', name: 'AI 懶人包', sub: '讓 AI 依你的盤寫一份完整分析' };
+    if (id === 'aipack') return { icon: '◈', color: '#8C6A2F', name: 'AI 懶人包', sub: '免費讓 AI 依你的盤寫一份分析' };
     if (id === 'hub') return { icon: '▦', color: '#8C6A2F', name: '回九宮格', sub: '看看還有哪幾格沒點過' };
     var st = SYS_STYLE[sd.key] || ['✦', '#A88550'], r = rows.filter(function (x) { return x[0] === sd.key; })[0];
     return { icon: st[0], color: st[1], name: sd.key, sub: r ? r[1] : '' };
@@ -1366,7 +1421,7 @@
         '<span class="pn-k">' + (nx === 'hub' ? '看完了' : '下一個') + '</span>' +
         '<span class="pn-main"><i>' + m.icon + '\uFE0E</i><span><b>' + m.name + '</b><small>' + esc(m.sub) + '</small></span></span>' +
         (tz ? '<span class="pn-tease"><span class="pt-t">' + esc(tz.title) + '</span><span class="pt-l">「' + esc(tz.line) + '」</span></span><span class="pn-go">看看' + m.name.replace('斗數', '') + '怎麼說你 →</span>' :
-          nx === 'aipack' ? '<span class="pn-tease"><span class="pt-l">你的盤裡還有流年、事業、感情的細節，讓 AI 幫你寫成完整報告</span></span><span class="pn-go">看完整版內容 →</span>' : '<em>→</em>') + '</button>' +
+          nx === 'aipack' ? '<span class="pn-tease"><span class="pt-l">先免費讓 AI 讀你的六種命盤，覺得準，再看流年、事業、感情的完整版</span></span><span class="pn-go">免費試試看 →</span>' : '<em>→</em>') + '</button>' +
       '<div class="pn-links">' + (pv ? '<button type="button" data-go="' + pv + '">← ' + paneLabel(pv) + '</button>' : '<span></span>') +
         '<span class="pn-dots" aria-label="第 ' + (i + 1) + ' / ' + TAB.order.length + ' 塊">' + dots + '</span>' +
         '<button type="button" data-go="hub">九宮格 ▦</button></div></div>';
@@ -2105,6 +2160,7 @@
     }
     return { total: total, parts: parts, full: (others + (hasFaq ? 1 : 0)) * unit, tip: tip, n: n, gift: gift };
   }
+  function lineMsgUrl(text) { return 'https://line.me/R/oaMessage/' + encodeURIComponent(SHOP.lineId) + '/?' + encodeURIComponent(text); }
   function cartText() {
     var pr = cartPrice();
     return '你好！我想購買命盤 AI 懶人包：\n' + CART.map(function (c, i) { return (i + 1) + '. ' + c.name; }).join('\n') +
@@ -2164,9 +2220,9 @@
       '<div class="cart-sum"><div class="cart-parts">' + pr.parts.join('<br>') + '</div><div class="cart-total">' +
         (pr.full > pr.total ? '<s>NT$' + pr.full + '</s>' : '') + '<b>NT$' + pr.total + '</b>' + (pr.full > pr.total ? '<small>已幫你套用最划算的組合，省 NT$' + (pr.full - pr.total) + '</small>' : '') + '</div></div>' +
       (pr.tip ? '<div class="cart-tip">💡 ' + pr.tip + cartSuggest(pr) + '</div>' : '') +
-      '<div class="cart-actions"><button type="button" class="btn cart-copy">複製購買清單</button>' +
-      (SHOP.lineUrl ? '<a class="btn line" href="' + SHOP.lineUrl + '" target="_blank" rel="noopener">打開官方 LINE</a>' : '') + '</div>' +
-      '<p class="cart-note">複製後貼到官方 LINE 傳給我，我確認後會告訴你付款方式。</p>';
+      '<div class="cart-actions">' + (SHOP.lineId ? '<a class="btn cart-send" href="' + lineMsgUrl(cartText()) + '" target="_blank" rel="noopener">把清單傳到官方 LINE</a>' : '') +
+      '<button type="button" class="btn line cart-copy">複製購買清單</button></div>' +
+      '<p class="cart-note">按「把清單傳到官方 LINE」會打開 LINE、清單已經幫你填好，按送出就可以；我確認後會告訴你付款方式。打不開的話，先複製清單，再<a class="line-link" href="' + SHOP.lineUrl + '" target="_blank" rel="noopener">打開官方 LINE</a> 貼上。</p>';
     if (!bar) {
       bar = document.createElement('a'); bar.className = 'cart-bar'; bar.href = '#cart';
       document.body.appendChild(bar);
@@ -2381,6 +2437,15 @@
     fetch('https://app.kit.com/forms/' + SHOP.kitFormId + '/subscriptions', { method: 'POST', headers: { 'Accept': 'application/json' }, body: body })
       .then(function () { done(); }, function () { done(); });   // 就算 Kit 連不上，也不要擋住使用者
   });
+  function afterCopyCard(H, Y) {
+    var L = ladder(), rec = (H && H.rec) || [];
+    return '<div class="after-copy" id="afterCopy" hidden><div class="ac-k">✦ 下一步</div>' +
+      '<div class="ac-t">貼給 AI 看完之後，覺得準嗎？</div>' +
+      (rec.length ? '<p style="margin:0 0 6px;font-size:14px">免費版只寫「你是怎樣的人」。依你的盤，最值得再深入看的是：</p><ul>' +
+        rec.map(function (r) { return '<li><b>' + PAID[r.i].name.replace('{Y}', Y) + '</b><small>' + r.why + '</small></li>'; }).join('') + '</ul>' +
+        '<div class="ac-foot"><span class="ac-price">3 份組合<b>NT$' + L[3] + '</b><s>NT$' + (L[1] * 3) + '</s></span><button type="button" class="btn pk-add" data-pack="rec">加入這 3 份</button></div>' : '') +
+      (SHOP.lineUrl ? '<p class="ac-ask">不確定要買哪一份？<a class="line-link" href="' + SHOP.lineUrl + '" target="_blank" rel="noopener">加官方 LINE 直接問我</a>，把 AI 寫的結果貼給我也可以。</p>' : '') + '</div>';
+  }
   function aiPackSection() {
     var H = LAST.hints = chartHints(LAST.nowYear + 1);
     var Y = (LAST ? LAST.nowYear : new Date().getFullYear()) + 1;
@@ -2395,6 +2460,7 @@
         '<label class="ld-ok"><input type="checkbox" id="leadAgree" checked> 我同意收到 Jasmine 寄來的命盤相關 Email，隨時可以取消訂閱</label>' +
         '<div class="ld-err" id="leadErr"></div></form>' +
       '<div class="ai-actions"' + (leadOk() ? '' : ' hidden') + ' id="aiActions"><button type="button" class="btn" id="aiCopy">複製免費版指令與資料</button><span class="meta" id="aiMeta"></span></div>' +
+      afterCopyCard(H, Y) +
       '<ol class="ai-steps"><li>按「複製免費版指令與資料」。</li><li>打開你常用的 AI，開一個新對話，貼上送出。</li><li>看看準不準，覺得有共鳴的話，往下看完整版。</li></ol>' +
 
       '<div class="paid"><div class="eyebrow">覺得準嗎？</div><h3 class="paid-title">完整版懶人包</h3>' +
@@ -2702,7 +2768,7 @@
   document.addEventListener('keydown', function (e) { if (e.target.id === 'unlockCode' && e.key === 'Enter') tryUnlock(); });
   document.addEventListener('click', function (e) {
     var t = e.target;
-    if (t.id === 'aiCopy') copyText($('aiText').value, t, '複製免費版指令與資料', '已複製，可以貼到 AI 了');
+    if (t.id === 'aiCopy') { copyText($('aiText').value, t, '複製免費版指令與資料', '已複製，可以貼到 AI 了'); NUDGE_COPIED = true; nudgeOff(); var ac = $('afterCopy'); if (ac) ac.hidden = false; }
     else if (t.id === 'aiCopyData') { if (!isUnlocked()) return; copyText('===== 我的命盤資料（完整版）=====\n' + buildAiData(aiYear(), true), t, '複製完整命盤資料', '已複製完整資料，和完整版指令一起貼給 AI'); }
     else if (t.id === 'unlockBtn') tryUnlock();
   });
