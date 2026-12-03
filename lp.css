@@ -51,3 +51,4 @@ footer { margin-top: 40px; font-size: 12px; color: var(--muted); text-align: cen
 .read-card .rc-d { font-size: 14px; color: var(--ink-2); line-height: 1.7; }
 .read-card .rc-go { font-size: 14px; color: var(--accent); font-weight: 600; }
 @media (max-width: 560px) { .read-card { grid-template-columns: 1fr; } .read-card img { grid-row: auto; } }
+.read-card + .read-card { margin-top: 14px; }
