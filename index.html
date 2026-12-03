@@ -244,6 +244,16 @@
   #aipack .ap-checkout + .ap-fold { margin-top: 0; }
   /* 方案卡：拉開間距；金色＝推薦，深色＝你選的 */
   #aipack .pk-grid { gap: 32px !important; }
+  #aipack .pk-grid { align-items: stretch; }
+  #aipack .pack { gap: 10px; }
+  #aipack .pk-desc { flex: none; color: var(--muted); }
+  #aipack .pk-body { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  #aipack .pk-qlabel { font-size: 12.5px; color: var(--muted); margin-bottom: -4px; }
+  #aipack .pk-list { flex: none; font-size: 14px; }
+  #aipack .pk-list li { padding: 6px 0; font-weight: 600; }
+  #aipack .pk-key { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+  #aipack .pk-price { flex-direction: column; align-items: flex-start; gap: 0; }
+  #aipack .pk-price small { font-size: 12px; }
   #aipack .pack { border-color: #E4DED3; }
   #aipack .pack.picked { border: 2px solid var(--ink) !important; background: #FAF8F4; }
   #aipack .pack .pk-add.on { background: var(--ink) !important; border-color: var(--ink) !important; color: #fff !important; }
@@ -763,6 +773,13 @@
   .secnav.q-nav + .lens button { flex: none; font-size: 14px; padding: 7px 13px; }
   .secnav.q-nav + .lens button.on { background: var(--accent-grad); color: #FFFBF2; border-color: var(--accent); }
   #out .qa ~ #summary, #out .qa ~ .offer-rec { display: none !important; }
+  .qa-sys { margin: 12px 0 2px; }
+  .qa-sys > span { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 6px; }
+  .qa-sys > div { display: flex; flex-wrap: wrap; gap: 6px; }
+  .qs-go { font: inherit; font-size: 13px; display: inline-flex; align-items: center; gap: 5px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink-2); cursor: pointer; }
+  .qs-go i { font-style: normal; color: var(--pc); }
+  .qs-go.hot { border-color: var(--pc); color: var(--ink); font-weight: 600; }
+  .qs-go:hover { background: color-mix(in srgb, var(--pc) 8%, #fff); }
   .qa-sub2 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px dashed var(--gold-soft); }
   .qa-sub2 > span { font-size: 12.5px; color: var(--muted); margin-right: 2px; }
   .qa-sub2 button { font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--gold-soft); background: #fff; color: #7A5A22; cursor: pointer; }
@@ -775,6 +792,8 @@
   .viewmode.vm-mini button.on { background: var(--ink-2); color: #FFFBF2; }
   @media (max-width: 420px) { .lens button { padding: 4px 11px; font-size: 13px; } }
   .lens button { font: inherit; font-size: 13.5px; padding: 5px 14px; border-radius: 999px; border: 1px solid var(--line); background: #FFFDF8; color: var(--ink-2); cursor: pointer; }
+  #lensBar .lens-hub { border-style: dashed; border-color: var(--accent); color: var(--accent); }
+  #lensBar .lens-hub.on { border-style: solid; color: #FFFBF2; }
   .lens button.on { background: var(--accent-grad); border-color: var(--accent); color: #FFFBF2; }
   .lens-card { margin: 4px 0 22px; padding: 16px 18px 14px; border-radius: 14px; border: 1.5px solid color-mix(in srgb, var(--pc, #C27D8E) 45%, var(--line)); background: color-mix(in srgb, var(--pc, #C27D8E) 8%, #FFFDF8); }
   .lens-card.lc-sum { --pc: #A88550; }
@@ -1842,11 +1861,11 @@
   function lensOf(q) { return Q_LENS[q] || areaOf(q); }
   function lensBar() {
     var keys = ['self', 'love', 'work', 'money', 'custom'].filter(function (k) { return !(k === 'money' && LAST && LAST.age < 18); });
-    return '<div class="lens no-print" id="lensBar">' + keys.map(function (k) {
+    return '<div class="lens no-print" id="lensBar"><button type="button" data-lens="hub" class="lens-hub">⊞ 六張命盤</button>' + keys.map(function (k) {
       var d = k === 'self' ? { icon: '◎', label: '我是誰' } : k === 'custom' ? { icon: '✍', label: '問我自己的' } : lensDef(k); return '<button type="button" data-lens="' + k + '">' + d.icon + ' ' + d.label + '</button>';
     }).join('') + '</div>';
   }
-  function markLens() { var cur = lensOf(QID) || ''; document.querySelectorAll('#lensBar [data-lens]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lens') === cur); }); }
+  function markLens() { var cur = (TAB.on && SYSTEMS.some(function (x) { return x.id === TAB.pane; })) ? 'hub' : (lensOf(QID) || ''); document.querySelectorAll('#lensBar [data-lens]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lens') === cur); }); }
   function lensProduct(d) {
     var x = PAID[d.product], nm = x.name.replace('{Y}', LAST.nowYear + 1);
     return '<div class="lc-buy"><span>想更深入看你的' + d.label + '？<b>' + nm + '</b> 包含在完整版方案裡</span><button type="button" class="btn line lc-go" data-go="aipack">看方案</button></div>';
@@ -1878,6 +1897,7 @@
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('#lensBar [data-lens]'); if (!b) return;
+    if (b.getAttribute('data-lens') === 'hub') { NAV_VIA = 'lens'; track('lens', { topic: 'hub' }); showPane('hub'); markLens(); return; }
     var k = b.getAttribute('data-lens'), q = (k === 'self' || k === 'custom') ? k : (areaOf(QID) === k ? QID : (areas()[k] || [])[0]);
     track('lens', { topic: k });
     if (q) qSwitch(q);
@@ -2018,7 +2038,8 @@
       if (first) window.scrollTo({ top: Math.max(0, first.getBoundingClientRect().top + window.scrollY - navOffset() - 8), behavior: 'auto' });
     }
     document.querySelectorAll('#out .reveal').forEach(function (el) { if (el.closest('.pane-on')) el.classList.add('in'); });
-    if (prev !== id) track('open_pane', { pane: id, from: prev });
+    if (prev !== id) track('open_pane', { pane: id, from: prev, via: NAV_VIA || (opt.via || 'other') });
+    NAV_VIA = '';
     document.body.classList.toggle('on-aipack', id === 'aipack');
     if (id === 'aipack') document.querySelectorAll('#lensBar [data-lens]').forEach(function (b) { b.classList.remove('on'); }); else markLens();
     updateDock();
@@ -2040,7 +2061,7 @@
   }
   function DEMO_DOCK_OFF() { return false; }
   document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-dock]'); if (!b) return;
+    var b = e.target.closest && e.target.closest('[data-dock]'); if (!b) return; NAV_VIA = 'dock';
     var to = b.getAttribute('data-dock'); track('dock_nav', { to: to, from: TAB.pane });
     if (to === 'cart') showPane('aipack', { scrollEl: $('cart') }); else showPane(to);
   });
@@ -2049,7 +2070,7 @@
   document.addEventListener('click', function (e) {
     if (!TAB.on) return;
     var go = e.target.closest && e.target.closest('[data-go]');
-    if (go && go.closest('#out')) { e.preventDefault(); var sc = go.getAttribute('data-scroll'); showPane(go.getAttribute('data-go'), sc ? { scrollEl: $(sc) } : {}); return; }
+    if (go && go.closest('#out')) { e.preventDefault(); NAV_VIA = go.closest('#hub') ? 'hub' : 'link'; var sc = go.getAttribute('data-scroll'); showPane(go.getAttribute('data-go'), sc ? { scrollEl: $(sc) } : {}); return; }
     var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || !a.closest('#out, body')) return;
     var id = a.getAttribute('href').slice(1), target = id === 'hub' ? null : document.getElementById(id);
     if (id === 'hub') { e.preventDefault(); e.stopPropagation(); showPane('hub'); return; }
@@ -2965,16 +2986,24 @@
   function packsBlock(H, Y) {
     var tid = topicId(), T0 = topicDef(tid), ti = topicItems(tid), one = (SHOP.qPrice || {}).one || 199;
     var qsel = '<select class="one-q" aria-label="選一題">' + FAQ.map(function (q, i) { return (isMinor() && FAQ_MINOR_NO.indexOf(i) !== -1) ? '' : '<option value="' + i + '"' + (Q_FAQ[QID] === i ? ' selected' : '') + '>' + q + '</option>'; }).join('') + '</select>';
-    return '<div class="packs" id="packs"><div class="pk-title">選一個方案就好<span>三選一，選好直接傳到 LINE 就完成了</span></div><div class="pk-grid">' +
-      (isMinor() ? '' : '<div class="pack"><div class="pk-name">只問一題</div><p class="pk-desc">選一個你最想知道的問題，六個系統各自回答，再整理出共同點和不同點</p>' + qsel +
-        '<div class="pk-price"><b>NT$' + one + '</b><small>1 題</small></div><button type="button" class="btn line pk-add" data-pack="one" data-label="選這一題">選這一題</button></div>') +
-      '<div class="pack pack-rec"><i class="pk-badge">' + (QID ? '依你的問題推薦' : '依你的盤推薦') + '</i><div class="pk-name">' + T0.name + '</div><p class="pk-desc">' + T0.why + '</p>' +
-        '<ul class="pk-list">' + ti.map(function (x) { return '<li><b>' + x.name.replace('常見問題：', '') + '</b></li>'; }).join('') + '</ul>' +
-        '<p class="pk-key">🔑 送解鎖碼：完整命盤資料可以問任何自己的問題</p>' +
-        '<div class="pk-price"><b>NT$' + SHOP.topicPrice + '</b><small>' + ti.length + ' 份・平均每份 ' + Math.round(SHOP.topicPrice / ti.length) + '</small></div><button type="button" class="btn pk-add" data-pack="topic" data-topic="' + esc(topicDef(topicId()).name) + '" data-label="選這個方案">選這個方案</button></div>' +
-      '<div class="pack pack-all"><i class="pk-badge">最完整</i><div class="pk-name">全選 12 份</div><p class="pk-desc">6 份主題＋6 份單一系統深度解讀，再送常見問題懶人包（' + FAQ.length + ' 題）</p><p class="pk-key">🔑 送解鎖碼：完整命盤資料可以問任何自己的問題</p>' +
-        '<div class="pk-price"><b>NT$' + SHOP.allPrice + '</b><small>平均每份 ' + Math.round(SHOP.allPrice / 13) + '</small></div><button type="button" class="btn line pk-add" data-pack="all" data-label="選這個方案">選這個方案</button></div>' +
-      '</div><p class="pk-or">每一份都是「六個系統一起看」：各系統怎麼說、哪裡一致、哪裡不同。內容往下看 ↓</p></div>';
+    var card = function (cls, badge, name, desc, body, key, price, sub, btn) {
+      return '<div class="pack' + cls + '">' + (badge ? '<i class="pk-badge">' + badge + '</i>' : '') + '<div class="pk-name">' + name + '</div><p class="pk-desc">' + desc + '</p>' +
+        '<div class="pk-body">' + body + '</div><p class="pk-key">' + key + '</p><div class="pk-price"><b>NT$' + price + '</b><small>' + sub + '</small></div>' + btn + '</div>';
+    };
+    var li = function (arr) { return '<ul class="pk-list">' + arr.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; };
+    return '<div class="packs" id="packs"><div class="pk-grid">' +
+      (isMinor() ? '' : card('', '', '只問一題', '最想知道的那一題，問清楚',
+        '<label class="pk-qlabel">選一題</label>' + qsel + li(['六個系統各自怎麼回答', '共同點、不同點', '時機和三個具體建議']),
+        '🔑 單題解鎖碼：解鎖這一題要用的資料', one, '1 題', '<button type="button" class="btn line pk-add" data-pack="one" data-label="選這一題">選這一題</button>')) +
+      card(' pack-rec', QID ? '依你的問題推薦' : '依你的盤推薦', T0.name, '同一件事，從各個角度一次看清楚',
+        li(ti.map(function (x) { return x.name.replace('常見問題：', ''); })),
+        '🔑 完整解鎖碼：可以問任何自己的問題', SHOP.topicPrice, ti.length + ' 份・平均每份 NT$' + Math.round(SHOP.topicPrice / ti.length),
+        '<button type="button" class="btn pk-add" data-pack="topic" data-topic="' + esc(T0.name) + '" data-label="選這個方案">選這個方案</button>') +
+      card(' pack-all', '最完整', '全選', '所有主題和系統，一次全部拿到',
+        li(['6 份主題：性格、' + Y + ' 流年、事業、' + (isMinor() ? '' : '金錢、') + '感情、能量', '6 份單一系統深度解讀', FAQ.length + ' 個常見問題，每題都能問']),
+        '🔑 完整解鎖碼：可以問任何自己的問題', SHOP.allPrice, '12 份＋' + FAQ.length + ' 題',
+        '<button type="button" class="btn line pk-add" data-pack="all" data-label="選這個方案">選這個方案</button>') +
+      '</div></div>';
   }
   function packsBlockOld(H, Y) {
     var L = ladder();
@@ -3220,7 +3249,10 @@
     var lm = zw.palaces.filter(function (p) { return p.branchIndex === fb; })[0];
     var out = [];
     if (lm) out.push(Y + ' 年（' + XS[fs] + XB[fb] + '）流年命宮：落在本命' + lm.name + '（' + (lm.stars.length ? lm.stars.map(function (s) { return s.name; }).join('、') : '無主星') + '）');
-    out.push(Y + ' 年流年四化：' + Ziwei.SIHUA[fs].map(function (star, i) { return star + Ziwei.SIHUA_NAMES[i] + '入' + pal(star); }).join('、'));
+    var key = function (arr) { return arr.slice().sort().join(); };
+    var same = zw.sihua && zw.sihua.length && key(zw.sihua.map(function (h) { return h.star + String(h.type).slice(-1); })) === key(Ziwei.SIHUA[fs].map(function (st, i) { return st + String(Ziwei.SIHUA_NAMES[i]).slice(-1); }));
+    out.push(Y + ' 年流年四化：' + Ziwei.SIHUA[fs].map(function (star, i) { return star + Ziwei.SIHUA_NAMES[i] + '入' + pal(star); }).join('、') +
+      (same ? '（註：和生年四化完全一樣，因為 ' + Y + ' 年和出生那年的天干都是「' + XS[fs] + '」，不是資料重複。流年四化疊上生年四化，代表這一年這幾顆星的作用特別明顯，請特別說明）' : ''));
     return out;
   }
   function westernExtra(we, Y) {
@@ -3295,7 +3327,13 @@
       out.push('五行加權：' + bz.elements.map(function (e) { return e.name + ' ' + e.weight; }).join('、'));
       if (full) out.push('大運：' + bz.luck.map(function (l) { return l.ganzhi + '（' + l.startYear + '–' + l.endYear + '，' + l.stemGod + '/' + l.branchGod + '）'; }).join('、'));
       var lk = bz.luck.filter(function (l) { return Y >= l.startYear && Y <= l.endYear; })[0];
-      if (full) out.push(Y + ' 年流年：' + bz.flow[0].ganzhi + '（天干' + bz.flow[0].stemGod + '、地支' + bz.flow[0].branchGod + '）' + (lk ? '，當時大運 ' + lk.ganzhi : ''));
+      if (full) out.push(Y + ' 年流年：' + bz.flow[0].ganzhi + '（天干' + bz.flow[0].stemGod + '、地支' + bz.flow[0].branchGod + '）' + (lk ? '，當時大運 ' + lk.ganzhi : '') +
+        (lk && lk.ganzhi === bz.flow[0].ganzhi ? '；⚠ 歲運並臨：流年和大運干支完全相同（' + lk.ganzhi + '），這一年大運的力量會被放大，好壞都更明顯，請特別說明' : ''));
+      if (full) {   // 前後幾十年裡，哪幾年會歲運並臨（每步大運最多一次）
+        var gzOf = function (y) { var i = ((y - 4) % 60 + 60) % 60; return XS[i % 10] + XB[i % 12]; }, sy = [];
+        bz.luck.forEach(function (l) { for (var y = l.startYear; y <= l.endYear; y++) if (y >= Y - 10 && y <= Y + 30 && gzOf(y) === l.ganzhi) sy.push(y + ' 年（大運 ' + l.ganzhi + '）'); });
+        out.push('歲運並臨（流年干支和大運相同）的年份：' + (sy.length ? sy.join('、') : '前後 30 年內沒有'));
+      }
       if (full) out.push.apply(out, baziExtra(bz, Y, lk));
     }
     if (has('ziwei')) {
@@ -4477,6 +4515,7 @@
       (sb || ('<div class="qa-main"><div style="font-size:12px;color:#8A6A3A;margin-bottom:2px">命盤怎麼說</div>' + a.main +
         (a.ev.length ? '<div class="qa-ev">依據：' + a.ev.map(esc).join('｜') + '</div>' : '') + '</div>' +
       (a.subs.length ? '<div class="qa-sub">' + a.subs.map(function (x) { return '<div><span>' + esc(x[0]) + '</span>' + esc(x[1]) + '</div>'; }).join('') + '</div>' : ''))) +
+      sysChips(a) +
       '<div class="qa-full"><b>🔒 完整答案：六個系統一起回答</b><small>生命靈數・八字・紫微・星盤・印度占星・人類圖，各自怎麼說 → 哪裡一致 → 哪裡不同</small>' +
         '<ul>' + Q.lock.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></div>' +
       (Q_FAQ[QID] != null && (oneUnlocked().indexOf(Q_FAQ[QID]) >= 0 || isUnlocked()) ? oneBox(Q_FAQ[QID]) :
@@ -4490,6 +4529,24 @@
           '<p style="font-size:12px;color:var(--muted);margin:4px 0 0">選好會帶你到購買清單，一鍵傳到官方 LINE。送出訂單即表示同意<a href="buy/#refund" target="_blank" rel="noopener">購買說明與退款政策</a>。</p></div>'; })() + leadCard() + qNextBlock() + '</section>';
   }
   document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('.qs-two'); if (t) t.classList.toggle('open'); });
+  // 答案卡下方：這題用到的系統 → 直接點開那張命盤
+  var SYS_WORDS = { numerology: ['生命靈數'], bazi: ['八字', '日主', '財星', '官星'], ziwei: ['紫微'], western: ['西洋占星', '金星', '月亮', '太陽', '座）'], vedic: ['印度占星'], hd: ['人類圖'] };
+  function sysChips(a) {
+    if (!LAST) return '';
+    var txt = [a.main].concat(a.ev).concat(a.subs.map(function (x) { return x.join(' '); })).join(' ');
+    var avail = SYSTEMS.filter(function (x) { return document.getElementById(x.id) || LAST.picked.indexOf(x.id) !== -1; });
+    if (!avail.length) return '';
+    var hot = avail.filter(function (x) { return (SYS_WORDS[x.id] || []).some(function (w) { return txt.indexOf(w) !== -1; }); });
+    var rest = avail.filter(function (x) { return hot.indexOf(x) === -1; });
+    var chip = function (x, on) { var st = SYS_STYLE[x.key] || ['✦', '#A88550']; return '<button type="button" class="qs-go' + (on ? ' hot' : '') + '" data-sysgo="' + x.id + '" style="--pc:' + st[1] + '"><i>' + st[0] + '\uFE0E</i>' + x.key + '</button>'; };
+    return '<div class="qa-sys"><span>' + (hot.length ? '想看是哪裡說的？點開你的命盤：' : '點開你的命盤，看每個系統怎麼說：') + '</span><div>' + hot.map(function (x) { return chip(x, true); }).join('') + rest.map(function (x) { return chip(x, false); }).join('') + '</div></div>';
+  }
+  var NAV_VIA = '';
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-sysgo]'); if (!b) return;
+    NAV_VIA = 'answer'; showPane(b.getAttribute('data-sysgo'));
+    track('sys_from_answer', { sys: b.getAttribute('data-sysgo'), q: QID, hot: b.classList.contains('hot') });
+  });
   function qSwitch(id) {
     var old = $('qa'); setQ(id); markLens();
     var html = qCard(); if (!html) return;
