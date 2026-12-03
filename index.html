@@ -237,11 +237,65 @@
   .qn-more button { font: inherit; font-size: 13.5px; text-align: left; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); cursor: pointer; }
   .qx { margin-top: 14px; padding: 12px; border-radius: 12px; background: #fff; border: 1.5px dashed var(--gold-soft); }
   .qx-s { margin: -4px 0 6px; font-size: 12px; color: var(--muted); line-height: 1.5; }
-  .ap-checkout { margin-bottom: 26px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+  .ap-checkout { margin-bottom: 0; }
+  #aipack .ap-checkout + .ap-fold { margin-top: 0; }
+  /* 方案卡：拉開間距；金色＝推薦，深色＝你選的 */
+  #aipack .pk-grid { gap: 32px !important; }
+  #aipack .pack { border-color: #E4DED3; }
+  #aipack .pack.picked { border: 2px solid var(--ink) !important; background: #FAF8F4; }
+  #aipack .pack .pk-add.on { background: var(--ink) !important; border-color: var(--ink) !important; color: #fff !important; }
+  /* 方案與指令頁：少框、少底色，一個重點色 */
+  .ai-pack { background: #fff; border-color: var(--line); }
+  #aipack .pack { background: #fff; border: 1px solid var(--line); box-shadow: none; padding: 16px 14px 12px; }
+  #aipack .pack-rec { border: 1.5px solid var(--accent); background: #fff; }
+  #aipack .pack.picked { border-color: var(--accent); box-shadow: none; }
+  #aipack .pk-badge, #aipack .pack-all .pk-badge { background: var(--accent); }
+  #aipack .pack-all .pk-badge { background: #fff; color: var(--muted); border: 1px solid var(--line); }
+  #aipack .pk-key { background: none; padding: 0; color: var(--ink-2); }
+  #aipack .pack .btn.line:not(.on) { background: #fff; }
+  #aipack .cart { background: #fff; border: 1px solid var(--line); border-top: 1px solid var(--line); border-radius: 12px; }
+  #aipack .cart-tip { background: none; padding: 8px 0 0; border-top: 1px dotted var(--line); border-radius: 0; }
+  #aipack .cart-pay { background: none; padding: 10px 0 0; border-top: 1px dotted var(--line); border-radius: 0; }
+  #aipack .flow { background: none; border: 0; padding: 4px 2px 0; }
+  #aipack .flow ol { margin: 6px 0 0; padding-left: 20px; font-size: 13.5px; line-height: 1.8; color: var(--ink-2); }
+  #aipack .unlock { border: 0; background: none; padding: 0; margin: 10px 0 4px; }
+  .ap-fold { margin-top: 14px; border-top: 1px solid var(--line); }
+  #aipack .ap-fold + .ap-fold, #aipack .ap-fold + .paid > .ap-fold, #aipack .paid + .ap-fold { margin-top: 0; }
+  .ap-buylink { margin: 2px 0 0; font-size: 12.5px; text-align: right; }
+  .ap-buylink a { color: var(--muted); }
+  .ap-me { margin: 0 0 16px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+  .ap-me > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+  .ap-me > summary::-webkit-details-marker { display: none; }
+  .ap-me-ph { flex: none; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; background: var(--gold-soft); color: #fff; }
+  .ap-me-ph img { width: 100%; height: 100%; object-fit: cover; }
+  .ap-me-t { flex: 1; min-width: 0; font-size: 12.5px; color: var(--muted); line-height: 1.4; }
+  .ap-me-t b { display: block; font-size: 14.5px; color: var(--ink); }
+  .ap-me-go { flex: none; font-size: 12.5px; color: var(--accent); }
+  .ap-me[open] .ap-me-go { visibility: hidden; }
+  .ap-me-body { padding: 0 14px 12px; font-size: 13.5px; line-height: 1.8; color: var(--ink-2); }
+  .ap-me-body p { margin: 0 0 8px; }
+  .ap-me-body a { color: var(--accent); }
+  #aipack .bfaq { margin-top: 0; }
+  #aipack .ap-more > summary::after { content: '▾'; color: var(--muted); font-weight: 400; }
+  #aipack .ap-more[open] > summary::after { content: '▴'; }
+  #aipack .ap-faq + .note { margin-top: 18px; }
+  body.on-aipack .invite[data-where="bottom"], body.on-aipack .pane-nav[data-pane="aipack"] { display: none !important; }
+  .ap-fold > summary { cursor: pointer; list-style: none; padding: 14px 2px; font-size: 14.5px; font-weight: 600; color: var(--ink); display: flex; justify-content: space-between; gap: 10px; }
+  .ap-fold > summary::after { content: '▾'; color: var(--muted); font-weight: 400; }
+  .ap-fold[open] > summary::after { content: '▴'; }
+  .ap-fold > summary::-webkit-details-marker { display: none; }
+  .ap-fold[open] { padding-bottom: 14px; }
+  .flow .ap-fold { margin-top: 12px; }
+  #aipack form.lead { background: #fff; border: 1px solid var(--line); }
+  #aipack .after-copy { background: #fff; border: 1px solid var(--line); }
+  #aipack .ap-more { background: none; border: 0; border-top: 1px solid var(--line); border-radius: 0; margin-top: 0; }
+  #aipack .ap-more > summary { color: var(--ink); padding: 14px 2px; }
+  #aipack .paid { margin-top: 0; padding-top: 0; border-top: 0; }
+  #aipack .about { background: none; }
   .ap-h { font-family: var(--serif); font-size: 22px; margin: 4px 0 6px; }
   .ap-sub { font-size: 13.5px; color: var(--ink-2); line-height: 1.7; margin: 0 0 14px; }
   .ap-more { margin-top: 10px; border: 1px solid var(--line); border-radius: 12px; background: #FFFDF8; }
-  .ap-more > summary { cursor: pointer; list-style: none; padding: 12px 14px; font-weight: 600; color: #7A5A22; }
+  .ap-more > summary { cursor: pointer; list-style: none; padding: 12px 14px; font-weight: 600; color: #7A5A22; display: flex; justify-content: space-between; }
   .ap-more > summary::-webkit-details-marker { display: none; }
   .ap-more[open] { padding: 0 12px 12px; }
   .ap-more[open] > summary { padding-left: 2px; }
@@ -1615,6 +1669,7 @@
   var NUDGE_COPIED = false;
   function goFreePrompt() {
     var box = $('aiBox'); if (!box) return;
+    var fd = box.closest('details:not([open])'); if (fd) fd.open = true;
     if (TAB.on) showPane('aipack', { scrollEl: box }); else box.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
   document.addEventListener('click', function (e) {
@@ -1829,12 +1884,41 @@
     var packs = $('packs'), cart = $('cart'), flow = ap.querySelector('.flow'), paid = ap.querySelector('.paid'), cb = $('couponBanner');
     if (!packs || !cart || !flow || !paid) return;
     var top = document.createElement('div'); top.className = 'ap-checkout';
-    top.innerHTML = '<div class="eyebrow">方案與結帳</div><h2 class="ap-h">選一個方案，傳到 LINE 就完成</h2><p class="ap-sub">你會收到：專屬 AI 指令＋解鎖碼（LINE 傳送，通常當天），貼給 AI 就會得到「六個系統一起回答」的完整答案。</p>';
+    top.innerHTML = '<div class="eyebrow">方案與結帳</div><h2 class="ap-h">選一個方案，傳到 LINE 就完成</h2><p class="ap-sub">傳到 LINE，通常當天就會收到專屬指令＋解鎖碼。</p>';
     if (cb) top.appendChild(cb);
+    var pkt = packs.querySelector('.pk-title'); if (pkt) pkt.remove();   // 和大標題重複
     top.appendChild(packs); top.appendChild(cart); top.appendChild(flow);
     ap.insertBefore(top, ap.firstChild);
+    // 解鎖碼、年份、複製資料 → 「已經買了？」折疊區
+    var have = document.createElement('details'); have.className = 'ap-fold ap-have'; have.id = 'apHave';
+    have.innerHTML = '<summary>🔑 已經買了？輸入解鎖碼</summary>';
+    ['unlockBox'].forEach(function (id) { var el = $(id); if (el) have.appendChild(el); });
+    var yr = flow.querySelector('.ai-row'), act = flow.querySelector('.ai-actions'); if (yr) have.appendChild(yr); if (act) have.appendChild(act);
+    var lb = have.querySelector('.line-btn'); if (lb) lb.remove();
+    if (isUnlocked() || oneUnlocked().length) have.open = true;
+    flow.appendChild(have);
+    // 免費試用整段 → 「還不確定？」折疊區
+    var free = document.createElement('details'); free.className = 'ap-fold ap-free'; free.id = 'apFree';
+    free.innerHTML = '<summary>還不確定？先免費試試看 AI 怎麼讀你的命盤</summary>';
+    var n = top.nextSibling, stop = ap.querySelector('.paid');
+    while (n && n !== stop) { var nx = n.nextSibling; free.appendChild(n); n = nx; }
+    ap.insertBefore(free, stop);
+    free.querySelectorAll('.eyebrow').forEach(function (e) { e.remove(); });
+    var fh = free.querySelector('h2'); if (fh) fh.remove();
+    // 購買流程 4 步驟和清單下的付款說明重複 → 只留連結
+    var ft = flow.querySelector('.flow-title'), fol = flow.querySelector('ol');
+    if (fol) fol.remove();
+    if (ft) ft.outerHTML = '<p class="ap-buylink"><a href="buy/" target="_blank" rel="noopener">完整購買說明・退款政策 ↗</a></p>';
+    // 關於我 → 清單下方一行信任條，故事點開才看
+    var ab = ap.querySelector('.about'); if (ab) ab.remove();
+    var ph = ABOUT.photo ? '<img src="' + ABOUT.photo + '" alt="' + ABOUT.name + '">' : '<span>' + ABOUT.name.charAt(0) + '</span>';
+    cart.insertAdjacentHTML('afterend', '<details class="ap-me"><summary><span class="ap-me-ph">' + ph + '</span><span class="ap-me-t"><b>' + ABOUT.name + '</b>' + ABOUT.title + '</span><span class="ap-me-go">認識我</span></summary>' +
+      '<div class="ap-me-body">' + ABOUT.bio.map(function (t) { return '<p>' + t + '</p>'; }).join('') + (ABOUT.link ? '<a href="' + ABOUT.link + '" target="_blank" rel="noopener">' + ABOUT.linkName + ' →</a>' : '') + '</div></details>');
+    // 購買前常見問題 → 一行折疊
+    var bf = ap.querySelector('.bfaq');
+    if (bf) { var bh = bf.querySelector('h3'); if (bh) bh.remove(); var fq = document.createElement('details'); fq.className = 'ap-fold ap-faq'; fq.innerHTML = '<summary>購買前常見問題</summary>'; bf.parentNode.insertBefore(fq, bf); fq.appendChild(bf); }
     var more = document.createElement('details'); more.className = 'ap-more';
-    more.innerHTML = '<summary>每一份裡面有什麼・比較表・範例報告 ▾</summary>';
+    more.className = 'ap-more ap-fold'; more.innerHTML = '<summary>每一份裡面有什麼</summary>';
     while (paid.firstChild) more.appendChild(paid.firstChild);
     paid.appendChild(more);
   }
@@ -1926,11 +2010,13 @@
     document.querySelectorAll('.hub-t[data-go]').forEach(function (t) { t.classList.toggle('cur', t.getAttribute('data-go') === id && id !== 'summary'); });
     spySections();
     if (!opt.noScroll) {   // 捲到新分頁的開頭（分頁列是 sticky，不能用它的位置算）
+      if (opt.scrollEl) { var fd = opt.scrollEl.closest && opt.scrollEl.closest('details:not([open])'); if (fd) fd.open = true; }
       var first = opt.scrollEl || Array.prototype.filter.call(out.querySelectorAll('#out > .pane-on'), function (el) { return !el.classList.contains('viewmode'); })[0];
       if (first) window.scrollTo({ top: Math.max(0, first.getBoundingClientRect().top + window.scrollY - navOffset() - 8), behavior: 'auto' });
     }
     document.querySelectorAll('#out .reveal').forEach(function (el) { if (el.closest('.pane-on')) el.classList.add('in'); });
     if (prev !== id) track('open_pane', { pane: id, from: prev });
+    document.body.classList.toggle('on-aipack', id === 'aipack');
     if (id === 'aipack') document.querySelectorAll('#lensBar [data-lens]').forEach(function (b) { b.classList.remove('on'); }); else markLens();
     updateDock();
   }
@@ -2652,7 +2738,7 @@
       packUpsell() +
       '<p class="cart-swap"><button type="button" class="cart-clear">換一個方案</button></p>' +
       couponRow() +
-      '<div class="cart-pay"><div><b>怎麼付款</b>傳出清單後，官方 LINE 會自動回覆轉帳資訊（台新銀行／Richart）</div><div><b>多久收到</b>付款確認後，通常當天在 LINE 收到指令和解鎖碼</div><div><b>可以退款嗎</b>還沒傳送內容前可全額退款；數位內容傳送後不適用 7 天鑑賞期</div></div>' +
+      '<div class="cart-pay"><div><b>怎麼付款</b>傳出清單後，我會在 LINE 回覆你付款方式</div><div><b>多久收到</b>付款確認後，通常當天在 LINE 收到指令和解鎖碼</div><div><b>可以退款嗎</b>還沒傳送內容前可全額退款；數位內容傳送後不適用 7 天鑑賞期</div></div>' +
       '<p class="cart-terms">送出訂單即表示同意<a href="buy/#refund" target="_blank" rel="noopener">購買說明與退款政策</a>（數位內容傳送後不適用 7 天鑑賞期）。</p>' +
       (!(SHOP.lineId && IS_PHONE) ? '<div class="cart-actions"><button type="button" class="btn cart-copy">複製購買清單</button>' +
       (SHOP.lineUrl ? '<a class="btn line" href="' + SHOP.lineUrl + '" target="_blank" rel="noopener">打開官方 LINE</a>' : '') + '</div>' +
