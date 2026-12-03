@@ -145,6 +145,8 @@
   .qp-more > span { font-size: 12.5px; color: var(--muted); }
   .qp-more button { font: inherit; font-size: 13px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink-2); cursor: pointer; }
   .qp-more button.on { border-color: var(--accent); background: #FFF6E6; color: var(--ink); font-weight: 600; }
+  .qp-list button.qp-gift { border-color: var(--gold-soft); background: linear-gradient(90deg, #FFF6E6, #fff); }
+  .qp-list button.qp-gift em { margin-left: auto; flex: none; font-style: normal; font-size: 11.5px; color: #8A6A3A; border: 1px solid var(--gold-soft); border-radius: 999px; padding: 1px 8px; background: #fff; }
   .qp-list button.on { border: 1.5px solid var(--accent); background: #FFF6E6; font-weight: 600; }
   .qp-none { margin-top: 10px; font: inherit; font-size: 13px; background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; }
   .qp-none.on { color: var(--accent); }
@@ -173,6 +175,22 @@
   .qa-other { margin-top: 14px; padding-top: 12px; border-top: 1px dotted var(--gold-soft); }
   .qa-other > span { display: block; font-size: 12.5px; color: #8A6A3A; margin-bottom: 6px; }
   .qa-mini { padding: 14px; }
+  .gf-hero { text-align: center; background: #fff; border-radius: 14px; padding: 16px 12px 14px; }
+  .gf-hero small { display: block; font-size: 12.5px; color: var(--muted); }
+  .gf-hero b { display: block; font-size: 24px; margin: 2px 0 4px; color: var(--ink); }
+  .gf-hero span { font-size: 12.5px; color: #8A6A3A; }
+  .gf-list { display: grid; gap: 10px; margin-top: 10px; }
+  .gf { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 14px 12px; }
+  .gf-tag { font-size: 12.5px; color: #8A6A3A; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .gf-tag em { font-style: normal; font-size: 11.5px; color: #7A6A8A; background: #F3EFF6; border-radius: 999px; padding: 1px 8px; }
+  .gf-name { display: block; font-size: 18px; margin: 4px 0 6px; color: var(--ink); }
+  .gf ul { margin: 0 0 8px; padding: 0; list-style: none; font-size: 13.5px; line-height: 1.7; color: var(--ink-2); }
+  .gf li { margin: 0 0 4px; }
+  .gf li small, .gf-bad span, .gf-in span { display: block; font-size: 11.5px; color: var(--muted); }
+  .gf-bad, .gf-in { margin: 0 0 8px; font-size: 13.5px; line-height: 1.7; color: var(--ink-2); }
+  .gf-ugly { border-style: dashed; }
+  .gf-how { font-size: 14px; line-height: 1.7; background: #FFF6E6; border-radius: 10px; padding: 8px 10px; color: var(--ink); }
+  .gf-how span { display: block; font-size: 11.5px; font-weight: 600; color: #8A6A3A; }
   .qs-hero { text-align: center; background: #fff; border-radius: 14px; padding: 16px 12px 14px; }
   .qs-hero small { display: block; font-size: 12.5px; color: #8A6A3A; letter-spacing: .06em; }
   .qs-hero b { display: block; font-family: var(--serif); font-size: 26px; margin: 4px 0 2px; color: var(--ink); }
@@ -1393,6 +1411,7 @@
       <h2 class="qp-title">你現在最想知道什麼？</h2>
       <p class="qp-sub">選一題，六種命盤一起回答你（免費）</p>
       <div class="qp-list">
+        <button type="button" data-q="year" class="qp-gift"><i>🎁</i><span><span class="gift-y">2027</span> 年，命盤給我的 3 份禮物</span><em>年度限定</em></button>
         <button type="button" data-q="self"><i>◎</i>我是怎樣的人？</button>
         <button type="button" data-q="pattern"><i>♡</i>在感情裡，我最容易被什麼信念卡住？</button>
         <button type="button" data-q="wbelief"><i>✦</i>工作上，我最容易被什麼信念卡住？</button>
@@ -1857,12 +1876,12 @@
     return d;
   }
   function getLens() { try { var k = localStorage.getItem('chart-lens') || 'all'; return LENS_DEF[k] ? k : 'all'; } catch (e) { return 'all'; } }
-  var Q_LENS = { self: 'self', custom: 'custom' };
+  var Q_LENS = { self: 'self', year: 'year', custom: 'custom' };
   function lensOf(q) { return Q_LENS[q] || areaOf(q); }
   function lensBar() {
-    var keys = ['self', 'love', 'work', 'money', 'custom'].filter(function (k) { return !(k === 'money' && LAST && LAST.age < 18); });
+    var keys = ['self', 'year', 'love', 'work', 'money', 'custom'].filter(function (k) { return !(k === 'money' && LAST && LAST.age < 18); });
     return '<div class="lens no-print" id="lensBar"><button type="button" data-lens="hub" class="lens-hub">⊞ 六張命盤</button>' + keys.map(function (k) {
-      var d = k === 'self' ? { icon: '◎', label: '我是誰' } : k === 'custom' ? { icon: '✍', label: '問我自己的' } : lensDef(k); return '<button type="button" data-lens="' + k + '">' + d.icon + ' ' + d.label + '</button>';
+      var d = k === 'self' ? { icon: '◎', label: '我是誰' } : k === 'year' ? { icon: '🎁', label: GIFT_Y + ' 禮物' } : k === 'custom' ? { icon: '✍', label: '問我自己的' } : lensDef(k); return '<button type="button" data-lens="' + k + '">' + d.icon + ' ' + d.label + '</button>';
     }).join('') + '</div>';
   }
   function markLens() { var cur = (TAB.on && SYSTEMS.some(function (x) { return x.id === TAB.pane; })) ? 'hub' : (lensOf(QID) || ''); document.querySelectorAll('#lensBar [data-lens]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lens') === cur); }); }
@@ -1898,7 +1917,7 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('#lensBar [data-lens]'); if (!b) return;
     if (b.getAttribute('data-lens') === 'hub') { NAV_VIA = 'lens'; track('lens', { topic: 'hub' }); showPane('hub'); markLens(); return; }
-    var k = b.getAttribute('data-lens'), q = (k === 'self' || k === 'custom') ? k : (areaOf(QID) === k ? QID : (areas()[k] || [])[0]);
+    var k = b.getAttribute('data-lens'), q = (k === 'self' || k === 'custom' || k === 'year') ? k : (areaOf(QID) === k ? QID : (areas()[k] || [])[0]);
     track('lens', { topic: k });
     if (q) qSwitch(q);
   });
@@ -2937,7 +2956,7 @@
     love:   { name: '人際感情一次看清楚', main: [4, 0, 1], faq: [], why: '你在友情和喜歡一個人時的樣子、你需要什麼，一次看清楚' },
     career: { name: '天賦方向一次看清楚', main: [2, 0, 1], faq: [], why: '你的天賦、適合的學習方向和明年的節奏，一次看清楚' }
   };
-  var Q_TOPIC = { self: 'self', custom: 'self', pattern: 'love', love: 'love', couple: 'love', wbelief: 'career', job: 'career', grow: 'career', startup: 'career', mbelief: 'money', money: 'money', earn: 'money' };
+  var Q_TOPIC = { self: 'self', year: 'self', custom: 'self', pattern: 'love', love: 'love', couple: 'love', wbelief: 'career', job: 'career', grow: 'career', startup: 'career', mbelief: 'money', money: 'money', earn: 'money' };
   function topicId() {
     var t = Q_TOPIC[QID];
     if (!t) { var r = LAST && LAST.hints && LAST.hints.rec || []; var m = { 2: 'career', 3: 'money', 4: 'love' }; for (var i = 0; i < r.length && !t; i++) t = m[r[i].i]; }
@@ -4154,8 +4173,11 @@
     els.forEach(function (el) { el.classList.add('reveal'); io.observe(el); });
   }
   // ===== 從問題下手：先選一題，排完盤第一張卡就是答案 =====
+  var GIFT_Y = (function () { var d = new Date(); return d.getMonth() >= 9 ? d.getFullYear() + 1 : d.getFullYear(); })();   // 10 月起就看明年
+  document.querySelectorAll('.gift-y').forEach(function (e) { e.textContent = GIFT_Y; });
   var QUESTIONS = {
     custom:  { q: '問我自己的問題', icon: '✍', lock: [] },
+    year:    { q: GIFT_Y + ' 年，命盤給我的 3 份禮物', icon: '🎁', lock: ['四季逐季提醒：每一季的重點、適合做的事、要留意的事', '工作、金錢、感情、身心各自的節奏，和好幾個系統一起指向的關鍵月份', '六個系統各自怎麼看這一年：共同點與不同的聲音'] },
     self:    { q: '我是怎樣的人？', icon: '✦', lock: ['六個系統各自說的你：哪裡一致、哪裡不同', '你的天賦、盲點，和適合你的充電方式', '明年的節奏，和你這一生想完成的事'] },
     job:     { q: '什麼時候適合換工作？', icon: '↻', lock: ['適合轉去哪一類工作、用什麼方式轉', '未來 3 年哪幾個月最適合提出或行動', '轉換前要先準備好的事，和你容易卡住的盲點'] },
     love:    { q: '我的正緣是什麼樣子？什麼時候出現？', icon: '♡', lock: ['最適合你的人的樣子（個性、相處方式）', '未來 3 年哪幾個月緣分最活躍', '你最容易錯過或推開正緣的地方'] },
@@ -4175,7 +4197,7 @@
   var CHIP_MINOR = { pattern: '人際模式', love: '喜歡一個人' };
   function areas() { return isMinor() ? AREAS_MINOR : AREAS; }
   function areaOf(k) { var A = AREAS; for (var a in A) if (A[a].indexOf(k) !== -1) return a; return ''; }
-  function qAvail(k) { if (k === 'self' || k === 'custom') return true; var a = areaOf(k); return !!a && areas()[a].indexOf(k) !== -1; }
+  function qAvail(k) { if (k === 'self' || k === 'custom' || k === 'year') return true; var a = areaOf(k); return !!a && areas()[a].indexOf(k) !== -1; }
   // 每種特質最容易卡住的信念＋鬆開的方式（感情／工作／金錢）
   var BELIEF = {
     think:   { n: '思考洞察', love: ['要先想清楚、確定了，才能放心去愛', '感情不是想通了才開始，是一起走，才慢慢清楚'], work: ['要準備得夠完美，才能開始', '想到七成就先做，剩下的邊做邊修'], money: ['還沒研究透之前，不能動錢', '先用一小筆開始，讓經驗幫你想'] },
@@ -4194,7 +4216,8 @@
     job:     { q: '我的天賦適合什麼方向？可以參考哪些科系？', lock: ['適合你的學習方式、類組和科系方向', '未來 3 年適合嘗試、探索的時間點', '容易卡住你的地方，和怎麼突破'] },
     love:    { q: '我在友情和喜歡一個人時，是什麼樣子？', lock: ['你在人際和感情裡最需要什麼', '你和朋友相處時容易遇到的課題', '怎麼照顧好自己的心'] },
     pattern: { q: '為什麼我和人相處，常常卡在同一個地方？', lock: ['這個模式從哪裡來（各系統怎麼說）', '可以練習的新相處方式', '適合你的朋友和相處節奏'] },
-    self:    { lock: ['六個系統各自說的你：哪裡一致、哪裡不同', '你的天賦、盲點，和適合你的充電方式', '明年的學習和生活節奏'] }
+    self:    { lock: ['六個系統各自說的你：哪裡一致、哪裡不同', '你的天賦、盲點，和適合你的充電方式', '明年的學習和生活節奏'] },
+    year:    { lock: ['四季逐季提醒：每一季的重點、適合做的事、要留意的事', '學業、人際、身心各自的節奏', '六個系統各自怎麼看這一年：共同點與不同的聲音'] }
   };
   function isMinor() { return !!(LAST && LAST.age < 18); }
   function applyAgeQ() {   // 每次排盤依年齡換題目文字
@@ -4202,7 +4225,7 @@
     if (isMinor()) Object.keys(QUESTIONS_MINOR).forEach(function (k) { Object.assign(QUESTIONS[k], QUESTIONS_MINOR[k]); });
     if (QID && !qAvail(QID)) { var a = areaOf(QID); setQ(a && areas()[a][0] || 'self'); }   // 未成年沒有的題目 → 換成同主題可以問的
   }
-  var QID = (function () { var m = location.search.match(/[?&]q=(self|job|love|money|pattern|custom|couple|wbelief|grow|startup|mbelief|earn)\b/); if (m) return m[1]; try { return localStorage.getItem('chart-q') || ''; } catch (e) { return ''; } })();
+  var QID = (function () { var m = location.search.match(/[?&]q=(year|self|job|love|money|pattern|custom|couple|wbelief|grow|startup|mbelief|earn)\b/); if (m) return m[1]; try { return localStorage.getItem('chart-q') || ''; } catch (e) { return ''; } })();
   function setQ(id) {
     QID = id || ''; try { localStorage.setItem('chart-q', QID); } catch (e) {}
     document.querySelectorAll('#qpick [data-q]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-q') === QID && (QID || b.classList.contains('qp-none'))); });
@@ -4258,6 +4281,7 @@
       return where + '，你最容易被這個想法卡住：<b>「' + bf.b + '」</b><br>它來自你很強的「' + bf.n + '」，本來是優點，用過頭就變成限制。鬆開它的方向：' + bf.r + '。';
     };
     var tensionRow = function () { var t = P.tension; return t ? ['你身上的兩面：' + t.title, t.text] : null; };
+    if (id === 'year') return giftAnswer(L, b, has, safe, bz, zw, belief, loveRows, out);
     if (id === 'self') {
       out.main = P.title ? '你是<b>' + P.title + '</b>。' + ((P.paragraphs || [])[0] || '') : '你的命盤需要至少兩個系統，才能整理出「你是怎樣的人」。';
       if (P.keywords) out.ev = [P.keywords.join('・')];
@@ -4375,7 +4399,94 @@
     }
     return out;
   }
-  function qList() { var A = areas(); return ['self'].concat(['love', 'work', 'money'].filter(function (a) { return A[a].length; }).map(function (a) { return A[a][0]; })); }
+  // ===== 年度禮物：自我／感情／工作與金錢，各一份；化忌或歲運並臨的那份是「包裝比較醜的禮物」 =====
+  var GIFT_PY = {
+    1: ['一個重新開始的機會', '挑一件一直想開始、只為自己做的事，在年初就踏出第一步'],
+    2: ['慢下來的耐心', '重要的決定不急著拍板，先找一個信任的人一起商量'],
+    3: ['被看見的聲音', '每個月固定分享一次你的想法或作品，讓別人知道你在做什麼'],
+    4: ['穩穩扎根的力量', '選一個習慣（運動、記帳、作息）每天做，做滿一整年'],
+    5: ['走出舒適圈的勇氣', '這一年至少做一件從沒做過的事：一趟旅行、一個新圈子或一項新技能'],
+    6: ['被愛，也好好照顧自己', '每週留一個晚上給自己和最重要的人，不排工作'],
+    7: ['安靜向內的時間', '安排一段固定的獨處時間，讀書、寫日記或上一門想上的課'],
+    8: ['實力被兌現的收穫', '把你的能力標上價格，主動爭取一次加薪、提案或合作'],
+    9: ['放下舊東西的輕盈', '年初列一張「不再帶進下一輪」的清單，一件一件放下']
+  };
+  var GIFT_GOD = {   // 八字流年十神 → 這一年送你的東西
+    '正印': ['self', '學習、充電，遇到願意拉你一把的貴人'], '偏印': ['self', '獨處和鑽研的時間，直覺會變得特別準'],
+    '比肩': ['self', '更清楚自己要什麼，敢替自己做主'], '劫財': ['work', '同伴和合作的力量，一起做比一個人扛更快（也要留意人情花費）'],
+    '食神': ['work', '才華自然流出來，作品和專業更容易被看見'], '傷官': ['work', '新點子和打破舊做法的勇氣'],
+    '正官': ['work', '更正式的角色和責任，努力會被看見'], '七殺': ['work', '一個要你扛起來的挑戰，扛過去就升級'],
+    '正財': ['work', '穩穩累積的收入，按部就班就有回報'], '偏財': ['work', '意外的收入機會，副業、人脈或新管道帶來的錢']
+  };
+  var GIFT_AREA = { '命宮': 'self', '福德宮': 'self', '疾厄宮': 'self', '遷移宮': 'self', '父母宮': 'self', '田宅宮': 'self', '夫妻宮': 'love', '子女宮': 'love', '交友宮': 'love', '兄弟宮': 'love', '官祿宮': 'work', '財帛宮': 'work' };
+  var PAL_PLAIN = { '命宮': '命宮（你自己）', '福德宮': '福德宮（心情）', '疾厄宮': '疾厄宮（身體）', '遷移宮': '遷移宮（外出和變動）', '父母宮': '父母宮（長輩、主管）', '田宅宮': '田宅宮（家）', '夫妻宮': '夫妻宮（伴侶）', '子女宮': '子女宮（孩子、桃花）', '交友宮': '交友宮（朋友、同事）', '兄弟宮': '兄弟宮（手足、好朋友）', '官祿宮': '官祿宮（工作）', '財帛宮': '財帛宮（錢）' };
+  var GIFT_UGLY = { self: '更清楚自己的界線，和真正需要的是什麼', love: '在關係裡說真話的勇氣，留下來的人會更真', work: '看清楚哪裡在漏、哪裡不適合你，把方向調回自己要的' };
+  function giftAnswer(L, b, has, safe, bz, zw, belief, loveRows, out) {
+    var GY = GIFT_Y, minor = isMinor(), female = b.gender !== 'M';
+    var nu = has('numerology') ? safe(function () { return NumerologyEngine.calculate(b.y, b.m, b.d, { method: 'A', year: GY }); }) : null;
+    var py = nu ? nu.personalYear.number : 0, pyT = py && T.personalYear[py];
+    var fz = bz && safe(function () { return Bazi.calculate(b, { year: GY }); });
+    var fl = fz && fz.flow && fz.flow[0], gods = fl ? [fl.stemGod, fl.branchGod] : [];
+    var lk = fz && fz.luck.filter(function (l) { return GY >= l.startYear && GY <= l.endYear; })[0];
+    var sui = !!(lk && fl && lk.ganzhi === fl.ganzhi);
+    var fs = ((GY - 4) % 10 + 10) % 10, hua = {};
+    if (zw && Ziwei.SIHUA) Ziwei.SIHUA[fs].forEach(function (star, i) { var pl = zw.palaces.filter(function (p) { return p.stars.some(function (s2) { return s2.name === star; }); })[0]; if (pl) hua[['lu', 'quan', 'ke', 'ji'][i]] = { star: star, pal: pl.name, area: GIFT_AREA[pl.name] }; });
+    var G = { self: { why: [], how: '', name: '' }, love: { why: [], how: '', name: '' }, work: { why: [], how: '', name: '' } };
+    // 自我
+    if (py) { G.self.name = GIFT_PY[py][0]; G.self.how = GIFT_PY[py][1]; G.self.why.push('生命靈數流年 ' + py + '（' + pyT.theme + '）：' + pyT.line.replace(/。$/, '')); }
+    gods.forEach(function (g) { var x = GIFT_GOD[g]; if (x && x[0] === 'self' && G.self.why.length < 3) G.self.why.push('八字流年' + g + '：' + x[1]); });
+    if (hua.lu && hua.lu.area === 'self') G.self.why.push('紫微流年化祿入' + PAL_PLAIN[hua.lu.pal] + '：好運落在你自己身上，心情和狀態會比較順');
+    if (!G.self.name) { G.self.name = '更認識自己的一年'; G.self.how = '每個月花半小時回顧：這個月什麼讓你有能量、什麼讓你累'; }
+    // 感情
+    var loveHit = [];
+    if (!minor) gods.forEach(function (g) { if (female ? (g === '正官' || g === '七殺') : (g === '正財' || g === '偏財')) loveHit.push('八字流年見' + (female ? '官星' : '財星') + '（' + g + '）：認真的緣分、或關係往前走一步的機會變多'); });
+    if (py === 2 || py === 6) loveHit.push('生命靈數流年 ' + py + '：「' + pyT.theme + '」本身就是關係的主題');
+    if (hua.lu && hua.lu.area === 'love') loveHit.push('紫微流年化祿入' + PAL_PLAIN[hua.lu.pal] + '：' + (hua.lu.pal === '夫妻宮' ? '感情裡多一份甜，相處比較順' : '人緣變好，身邊的人會帶好事給你'));
+    G.love.why = loveHit.slice(0, 2);
+    if (minor) G.love.name = loveHit.length ? '交到懂你的朋友' : '更懂得和人相處';
+    else G.love.name = loveHit.length ? '關係往前走一步的機會' : '更懂自己要什麼樣的愛';
+    if (G.love.why.length < 2) loveRows().slice(1).forEach(function (r) { if (G.love.why.length < 2) G.love.why.push(r[0].replace(/^.*（/, '').replace('）', '') + '：' + r[1].replace(/<[^>]+>/g, '')); });
+    var bl = !minor && belief('love');
+    G.love.how = bl ? '當「' + bl.b + '」這個念頭跑出來，提醒自己：' + bl.r : (minor ? '每個月主動約一次你想多認識的朋友' : '把一個平常不好意思說的需要，好好說給重要的人聽');
+    // 工作與金錢（未成年：學業）
+    var wk = gods.map(function (g) { return GIFT_GOD[g] && GIFT_GOD[g][0] === 'work' ? [g, GIFT_GOD[g][1]] : null; }).filter(Boolean);
+    var WN = { '正財': '穩穩長大的收入', '偏財': '新的收入機會', '正官': '更大的舞台和責任', '七殺': '一個讓你升級的挑戰', '食神': '作品和專業被看見', '傷官': '換一種做法的靈感', '劫財': '一起做事的夥伴' };
+    var WN_MINOR = { '正財': '穩穩進步的成績', '偏財': '意想不到的好機會', '正官': '被老師和團體信任', '七殺': '一個讓你變強的挑戰', '食神': '才華被看見', '傷官': '找到自己的想法', '劫財': '一起努力的同伴' };
+    wk.forEach(function (x) { if (G.work.why.length < 2) G.work.why.push('八字流年' + x[0] + '：' + x[1]); });
+    if (hua.lu && hua.lu.area === 'work') G.work.why.push('紫微流年化祿入' + PAL_PLAIN[hua.lu.pal] + '：' + (hua.lu.pal === '財帛宮' ? '錢比較好賺、也比較留得住' : '工作上的機會和助力變多'));
+    if (py === 8 || py === 4) G.work.why.push('生命靈數流年 ' + py + '：' + (py === 8 ? '努力會換成實際的收穫' : '最適合把基礎打穩'));
+    G.work.why = G.work.why.slice(0, 3);
+    G.work.name = wk.length ? (minor ? WN_MINOR : WN)[wk[0][0]] : (py === 8 ? '實力換成收穫' : py === 4 ? '打穩地基的一年' : (minor ? '找到喜歡的學習方式' : '找到自己的工作節奏'));
+    var bw = !minor && (wk.length && /財/.test(wk[0][0]) ? belief('money') : belief('work'));
+    G.work.how = bw ? '當「' + bw.b + '」這個念頭跑出來，提醒自己：' + bw.r : (minor ? '選一個你真的有興趣的科目或社團，深入玩一整年' : '每一季寫下一個想完成的工作目標，季末回頭看');
+    if (!G.work.why.length) { var lw = ((L.syn && L.syn.portrait && L.syn.portrait.lines) || []).filter(function (x) { return x.id === 'work'; })[0]; if (lw && lw.text) G.work.why.push(lw.text); }
+    // 包裝比較醜的那份：化忌落在哪一塊；沒有化忌就看歲運並臨
+    var ugly = '';
+    if (hua.ji && hua.ji.area) { ugly = hua.ji.area; G[ugly].bad = '紫微流年化忌入' + PAL_PLAIN[hua.ji.pal] + '：這一塊容易有卡住、反覆、要多花心力的感覺'; }
+    if (sui) { var w2 = ugly || 'self'; G[w2].bad = (G[w2].bad ? G[w2].bad + '；' : '') + '八字歲運並臨（流年和大運都是' + fl.ganzhi + '）：這一年的起伏會被放大，好壞都更明顯'; ugly = w2; }
+    if (minor && ugly === 'love') ugly = '';   // 未成年不放感情的壞消息
+    if (ugly) G[ugly].ugly = GIFT_UGLY[ugly];
+    var tags = { self: '自我', love: minor ? '人際與友情' : '感情與人際', work: minor ? '學業' : '工作與金錢' };
+    out.gifts = ['self', 'love', 'work'].map(function (k) { var g = G[k]; return { k: k, tag: tags[k], name: g.name, why: g.why, how: g.how, bad: k === ugly ? g.bad : '', ugly: k === ugly ? g.ugly : '' }; });
+    out.py = py ? { n: py, t: pyT.theme } : null; out.gz = fl ? fl.ganzhi : '';
+    out.main = GY + ' 年，命盤給你的 3 份禮物';
+    out.subs = out.gifts.map(function (g) { return [g.tag + '：' + g.name, g.why.join(' ') + ' ' + (g.bad || '')]; });
+    var src = []; if (py) src.push('生命靈數'); if (fl) src.push('八字'); if (Object.keys(hua).length) src.push('紫微');
+    out.ev = src.length ? [src.join('、') + ' 的 ' + GY + ' 流年'] : [];
+    return out;
+  }
+  function giftBody(a) {
+    var NUM = ['一', '二', '三'];
+    return '<div class="gf-hero"><small>' + (LAST.name ? esc(LAST.name) + '，' : '') + GIFT_Y + ' 年，命盤給你的</small><b>3 份禮物</b>' +
+      (a.py || a.gz ? '<span>' + [a.py ? '生命靈數流年 ' + a.py.n + '「' + a.py.t + '」' : '', a.gz ? '八字流年 ' + a.gz : ''].filter(Boolean).join('・') + '</span>' : '') + '</div>' +
+      '<div class="gf-list">' + a.gifts.map(function (g, i) {
+        return '<div class="gf' + (g.ugly ? ' gf-ugly' : '') + '"><div class="gf-tag">🎁 禮物' + NUM[i] + '｜' + g.tag + (g.ugly ? '<em>包裝比較醜的禮物</em>' : '') + '</div><b class="gf-name">' + esc(g.name) + '</b>' +
+          (g.ugly ? '<p class="gf-bad"><span>外面看起來</span>' + esc(g.bad) + '</p><p class="gf-in"><span>拆開之後</span>你會得到' + esc(g.ugly) + '</p>' : '') +
+          (g.why.length ? '<ul>' + g.why.map(function (w) { var j = w.indexOf('：'); return '<li>' + (j > 0 ? '<small>' + esc(w.slice(0, j)) + '</small>' + esc(w.slice(j + 1)) : esc(w)) + '</li>'; }).join('') + '</ul>' : '') +
+          '<div class="gf-how"><span>怎麼收下它</span>' + esc(g.how) + '</div></div>';
+      }).join('') + '</div>';
+  }
+  function qList() { var A = areas(); return ['self', 'year'].concat(['love', 'work', 'money'].filter(function (a) { return A[a].length; }).map(function (a) { return A[a][0]; })); }
   function qDone(k, seen) { var a = areaOf(k); return (a ? areas()[a] : [k]).some(function (x) { return seen[x]; }); }
   function qSeenKey() { var rid = fbChartKey(); return rid ? 'chart-qseen|' + rid : ''; }
   function qSeen() { try { return JSON.parse(localStorage.getItem(qSeenKey()) || '{}') || {}; } catch (e) { return {}; } }
@@ -4507,7 +4618,7 @@
     if (QID === 'custom' && LAST) return customCard();
     var Q = QUESTIONS[QID]; if (!Q || !LAST) return '';
     var a; try { a = qAnswer(QID); } catch (e) { return ''; }
-    var sb = QID === 'self' ? selfBody() : '';
+    var sb = QID === 'self' ? selfBody() : QID === 'year' && a.gifts ? giftBody(a) : '';
     var price = SHOP.qPrice || { one: 199, three: 499 };
     var mem = areaOf(QID) ? areas()[areaOf(QID)] : [];
     var sub2 = mem.length > 1 ? '<div class="qa-sub2"><span>' + (isMinor() ? '想看哪一個？' : '你現在的狀況？') + '</span>' + mem.map(function (k) { return '<button type="button" data-qswitch="' + k + '" class="' + (QID === k ? 'on' : '') + '">' + ((isMinor() && CHIP_MINOR[k]) || CHIP[k]) + '</button>'; }).join('') + '</div>' : '';
