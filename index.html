@@ -145,7 +145,7 @@
   .qp-more > span { font-size: 12.5px; color: var(--muted); }
   .qp-more button { font: inherit; font-size: 13px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink-2); cursor: pointer; }
   .qp-more button.on { border-color: var(--accent); background: #FFF6E6; color: var(--ink); font-weight: 600; }
-  .qp-list button.qp-gift { border-color: var(--gold-soft); background: linear-gradient(90deg, #FFF6E6, #fff); }
+  .qp-list button.qp-gift { border-color: var(--gold-soft); }
   .qp-list button.qp-gift em { margin-left: auto; flex: none; font-style: normal; font-size: 11.5px; color: #8A6A3A; border: 1px solid var(--gold-soft); border-radius: 999px; padding: 1px 8px; background: #fff; }
   .qp-list button.on { border: 1.5px solid var(--accent); background: #FFF6E6; font-weight: 600; }
   .qp-none { margin-top: 10px; font: inherit; font-size: 13px; background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; }
@@ -175,22 +175,53 @@
   .qa-other { margin-top: 14px; padding-top: 12px; border-top: 1px dotted var(--gold-soft); }
   .qa-other > span { display: block; font-size: 12.5px; color: #8A6A3A; margin-bottom: 6px; }
   .qa-mini { padding: 14px; }
-  .gf-hero { text-align: center; background: #fff; border-radius: 14px; padding: 16px 12px 14px; }
-  .gf-hero small { display: block; font-size: 12.5px; color: var(--muted); }
-  .gf-hero b { display: block; font-size: 24px; margin: 2px 0 4px; color: var(--ink); }
-  .gf-hero span { font-size: 12.5px; color: #8A6A3A; }
-  .gf-list { display: grid; gap: 10px; margin-top: 10px; }
-  .gf { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 14px 12px; }
-  .gf-tag { font-size: 12.5px; color: #8A6A3A; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .gf-tag em { font-style: normal; font-size: 11.5px; color: #7A6A8A; background: #F3EFF6; border-radius: 999px; padding: 1px 8px; }
-  .gf-name { display: block; font-size: 18px; margin: 4px 0 6px; color: var(--ink); }
-  .gf ul { margin: 0 0 8px; padding: 0; list-style: none; font-size: 13.5px; line-height: 1.7; color: var(--ink-2); }
-  .gf li { margin: 0 0 4px; }
-  .gf li small, .gf-bad span, .gf-in span { display: block; font-size: 11.5px; color: var(--muted); }
-  .gf-bad, .gf-in { margin: 0 0 8px; font-size: 13.5px; line-height: 1.7; color: var(--ink-2); }
-  .gf-ugly { border-style: dashed; }
-  .gf-how { font-size: 14px; line-height: 1.7; background: #FFF6E6; border-radius: 10px; padding: 8px 10px; color: var(--ink); }
-  .gf-how span { display: block; font-size: 11.5px; font-weight: 600; color: #8A6A3A; }
+  .gf-hero { text-align: center; padding: 10px 8px 2px; }
+  .gf-y { display: block; font-size: 12px; letter-spacing: .4em; color: var(--gold); margin-right: -.4em; }
+  .gf-hero b { display: block; font-family: var(--serif); font-weight: 600; font-size: 24px; letter-spacing: .1em; color: var(--ink); margin: 4px 0 8px; }
+  .gf-rule { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 0 auto 8px; width: 160px; }
+  .gf-rule::before, .gf-rule::after { content: ''; flex: 1; height: 1px; background: var(--gold-soft); }
+  .gf-rule i { width: 6px; height: 6px; transform: rotate(45deg); border: 1px solid var(--gold); }
+  .gf-hint { text-wrap: balance; font-size: 13px; color: var(--muted); letter-spacing: .06em; }
+  .gf-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 18px 4px 6px; perspective: 1000px; }
+  .gcard { font: inherit; padding: 0; border: 0; background: none; cursor: pointer; aspect-ratio: 7 / 12; color: var(--ink); animation: gcDeal .6s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d); }
+  @keyframes gcDeal { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .gc-in { position: relative; display: block; width: 100%; height: 100%; transition: transform .8s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; }
+  .gcard:not(.flipped):hover .gc-in { transform: translateY(-3px); }
+  .gcard.flipped .gc-in { transform: rotateY(180deg); }
+  .gc-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 12px 6px 11px; border-radius: 8px; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 2px 4px rgba(40,25,5,.12), 0 10px 24px rgba(40,25,5,.14); }
+  .gc-face::before { content: ''; position: absolute; inset: 4px; border: 1px solid currentColor; border-radius: 5px; opacity: .55; pointer-events: none; }
+  .gc-face::after { content: ''; position: absolute; inset: 7px; border: .5px solid currentColor; border-radius: 3px; opacity: .3; pointer-events: none; }
+  .gc-front { color: #C9A86A; background: radial-gradient(ellipse at 50% 45%, #3A3029 0%, #241D18 75%); }
+  .gc-front .gc-art { width: 76%; }
+  .gc-back { color: #A88550; background: linear-gradient(180deg, #FCF9F3, #F4EDE0); transform: rotateY(180deg); justify-content: flex-start; gap: 2px; padding-top: 11px; padding-bottom: 16px; }
+  .gc-back .gc-rn { margin-top: 2px; }
+  .gc-back .gc-art { width: 40%; flex: none; }
+  .gc-art { display: block; fill: none; stroke: currentColor; stroke-width: .9; }
+  .gc-art .f { fill: currentColor; fill-opacity: .18; }
+  .gc-rn { font-family: var(--serif); font-size: 13px; letter-spacing: .15em; line-height: 1; margin-right: -.15em; }
+  .gc-tap { font-size: 10.5px; letter-spacing: .4em; margin-right: -.4em; opacity: .85; line-height: 1; }
+  .gc-name { flex: 1; display: flex; flex-wrap: wrap; align-content: center; justify-content: center; font-family: var(--serif); font-weight: 600; font-size: 12.5px; line-height: 1.55; letter-spacing: .03em; color: var(--ink); text-align: center; padding: 4px 4px 8px; }
+  .nb { display: inline-block; }
+  .gc-back .gc-tag { position: relative; font-family: var(--serif); font-size: 10.5px; letter-spacing: .25em; margin-right: -.25em; line-height: 1; padding: 9px 0 3px; }
+  .gc-back .gc-tag::before { content: ''; position: absolute; top: 0; left: 50%; width: 26px; margin-left: calc(-13px - .125em); height: 0; border-top: .5px solid currentColor; }
+  .gcard.on .gc-back { box-shadow: 0 0 0 1.5px var(--gold), 0 12px 28px rgba(40,25,5,.18); }
+  @media (min-width: 640px) { .gf-cards { max-width: 420px; margin-left: auto; margin-right: auto; } .gc-name { font-size: 14px; } }
+  @keyframes gfFade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  .gf { margin-top: 14px; padding: 16px 4px 4px; border-top: 1px solid var(--line); text-align: center; animation: gfFade .5s ease-out; }
+  .gf-tag { display: block; font-size: 12px; letter-spacing: .2em; color: var(--gold); }
+  .gf-tag em { font-style: normal; letter-spacing: .1em; margin-left: 8px; padding: 0 7px; border: 1px solid var(--gold-soft); border-radius: 3px; }
+  .gf-name { display: flex; flex-wrap: wrap; justify-content: center; font-family: var(--serif); font-weight: 600; font-size: 21px; line-height: 1.5; letter-spacing: .06em; margin: 6px 0 10px; color: var(--ink); }
+  .gf-chal { text-wrap: pretty; margin: 0 auto 12px; max-width: 30em; font-size: 13.5px; line-height: 1.8; color: var(--ink-2); }
+  .gf-how { text-wrap: pretty; text-align: left; font-size: 14.5px; line-height: 1.85; color: var(--ink); border-left: 2px solid var(--gold-soft); padding: 2px 0 2px 12px; margin: 0 2px; }
+  .gf-how > span:not(.nb) { display: block; font-size: 11.5px; letter-spacing: .2em; color: var(--gold); }
+  .gf-why { margin-top: 12px; text-align: left; }
+  .gf-why summary { cursor: pointer; font-size: 12px; letter-spacing: .1em; color: var(--muted); text-align: center; padding: 4px 0; list-style: none; }
+  .gf-why summary::-webkit-details-marker { display: none; }
+  .gf-why summary::after { content: ' ▾'; }
+  .gf-why ul { text-wrap: pretty; margin: 6px 0 0; padding: 0; list-style: none; font-size: 13px; line-height: 1.75; color: var(--ink-2); }
+  .gf-why li { margin: 0 0 8px; }
+  .gf-why li b { display: block; font-size: 11.5px; font-weight: 400; letter-spacing: .08em; color: var(--muted); }
+  @media (prefers-reduced-motion: reduce) { .gc-in { transition: none; } .gf, .gcard { animation: none; } }
   .qs-hero { text-align: center; background: #fff; border-radius: 14px; padding: 16px 12px 14px; }
   .qs-hero small { display: block; font-size: 12.5px; color: #8A6A3A; letter-spacing: .06em; }
   .qs-hero b { display: block; font-family: var(--serif); font-size: 26px; margin: 4px 0 2px; color: var(--ink); }
@@ -1411,7 +1442,7 @@
       <h2 class="qp-title">你現在最想知道什麼？</h2>
       <p class="qp-sub">選一題，六種命盤一起回答你（免費）</p>
       <div class="qp-list">
-        <button type="button" data-q="year" class="qp-gift"><i>🎁</i><span><span class="gift-y">2027</span> 年，命盤給我的 3 份禮物</span><em>年度限定</em></button>
+        <button type="button" data-q="year" class="qp-gift"><i>✧</i><span><span class="gift-y">2027</span> 年，命盤給我的 3 份禮物</span><em>年度限定</em></button>
         <button type="button" data-q="self"><i>◎</i>我是怎樣的人？</button>
         <button type="button" data-q="pattern"><i>♡</i>在感情裡，我最容易被什麼信念卡住？</button>
         <button type="button" data-q="wbelief"><i>✦</i>工作上，我最容易被什麼信念卡住？</button>
@@ -1881,7 +1912,7 @@
   function lensBar() {
     var keys = ['self', 'year', 'love', 'work', 'money', 'custom'].filter(function (k) { return !(k === 'money' && LAST && LAST.age < 18); });
     return '<div class="lens no-print" id="lensBar"><button type="button" data-lens="hub" class="lens-hub">⊞ 六張命盤</button>' + keys.map(function (k) {
-      var d = k === 'self' ? { icon: '◎', label: '我是誰' } : k === 'year' ? { icon: '🎁', label: GIFT_Y + ' 禮物' } : k === 'custom' ? { icon: '✍', label: '問我自己的' } : lensDef(k); return '<button type="button" data-lens="' + k + '">' + d.icon + ' ' + d.label + '</button>';
+      var d = k === 'self' ? { icon: '◎', label: '我是誰' } : k === 'year' ? { icon: '✧', label: GIFT_Y + ' 禮物' } : k === 'custom' ? { icon: '✍', label: '問我自己的' } : lensDef(k); return '<button type="button" data-lens="' + k + '">' + d.icon + ' ' + d.label + '</button>';
     }).join('') + '</div>';
   }
   function markLens() { var cur = (TAB.on && SYSTEMS.some(function (x) { return x.id === TAB.pane; })) ? 'hub' : (lensOf(QID) || ''); document.querySelectorAll('#lensBar [data-lens]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lens') === cur); }); }
@@ -4177,7 +4208,7 @@
   document.querySelectorAll('.gift-y').forEach(function (e) { e.textContent = GIFT_Y; });
   var QUESTIONS = {
     custom:  { q: '問我自己的問題', icon: '✍', lock: [] },
-    year:    { q: GIFT_Y + ' 年，命盤給我的 3 份禮物', icon: '🎁', lock: ['四季逐季提醒：每一季的重點、適合做的事、要留意的事', '工作、金錢、感情、身心各自的節奏，和好幾個系統一起指向的關鍵月份', '六個系統各自怎麼看這一年：共同點與不同的聲音'] },
+    year:    { q: GIFT_Y + ' 年，命盤給我的 3 份禮物', icon: '✧', lock: ['四季逐季提醒：每一季的重點、適合做的事、要留意的事', '工作、金錢、感情、身心各自的節奏，和好幾個系統一起指向的關鍵月份', '六個系統各自怎麼看這一年：共同點與不同的聲音'] },
     self:    { q: '我是怎樣的人？', icon: '✦', lock: ['六個系統各自說的你：哪裡一致、哪裡不同', '你的天賦、盲點，和適合你的充電方式', '明年的節奏，和你這一生想完成的事'] },
     job:     { q: '什麼時候適合換工作？', icon: '↻', lock: ['適合轉去哪一類工作、用什麼方式轉', '未來 3 年哪幾個月最適合提出或行動', '轉換前要先準備好的事，和你容易卡住的盲點'] },
     love:    { q: '我的正緣是什麼樣子？什麼時候出現？', icon: '♡', lock: ['最適合你的人的樣子（個性、相處方式）', '未來 3 年哪幾個月緣分最活躍', '你最容易錯過或推開正緣的地方'] },
@@ -4401,15 +4432,15 @@
   }
   // ===== 年度禮物：自我／感情／工作與金錢，各一份；化忌或歲運並臨的那份是「包裝比較醜的禮物」 =====
   var GIFT_PY = {
-    1: ['一個重新開始的機會', '挑一件一直想開始、只為自己做的事，在年初就踏出第一步'],
-    2: ['慢下來的耐心', '重要的決定不急著拍板，先找一個信任的人一起商量'],
-    3: ['被看見的聲音', '每個月固定分享一次你的想法或作品，讓別人知道你在做什麼'],
-    4: ['穩穩扎根的力量', '選一個習慣（運動、記帳、作息）每天做，做滿一整年'],
-    5: ['走出舒適圈的勇氣', '這一年至少做一件從沒做過的事：一趟旅行、一個新圈子或一項新技能'],
-    6: ['被愛，也好好照顧自己', '每週留一個晚上給自己和最重要的人，不排工作'],
-    7: ['安靜向內的時間', '安排一段固定的獨處時間，讀書、寫日記或上一門想上的課'],
-    8: ['實力被兌現的收穫', '把你的能力標上價格，主動爭取一次加薪、提案或合作'],
-    9: ['放下舊東西的輕盈', '年初列一張「不再帶進下一輪」的清單，一件一件放下']
+    1: ['一個重新開始/的機會', '挑一件一直想開始、只為自己做的事，在年初就踏出第一步'],
+    2: ['慢下來/的耐心', '重要的決定不急著拍板，先找一個信任的人一起商量'],
+    3: ['被看見/的聲音', '每個月固定分享一次你的想法或作品，讓別人知道你在做什麼'],
+    4: ['穩穩扎根/的力量', '選一個習慣（運動、記帳、作息）每天做，做滿一整年'],
+    5: ['走出舒適圈/的勇氣', '這一年至少做一件從沒做過的事：一趟旅行、一個新圈子或一項新技能'],
+    6: ['被愛，/也好好照顧自己', '每週留一個晚上給自己和最重要的人，不排工作'],
+    7: ['安靜向內/的時間', '安排一段固定的獨處時間，讀書、寫日記或上一門想上的課'],
+    8: ['實力被兌現/的收穫', '把你的能力標上價格，主動爭取一次加薪、提案或合作'],
+    9: ['放下舊東西/的輕盈', '年初列一張「不再帶進下一輪」的清單，一件一件放下']
   };
   var GIFT_GOD = {   // 八字流年十神 → 這一年送你的東西
     '正印': ['self', '學習、充電，遇到願意拉你一把的貴人'], '偏印': ['self', '獨處和鑽研的時間，直覺會變得特別準'],
@@ -4420,7 +4451,7 @@
   };
   var GIFT_AREA = { '命宮': 'self', '福德宮': 'self', '疾厄宮': 'self', '遷移宮': 'self', '父母宮': 'self', '田宅宮': 'self', '夫妻宮': 'love', '子女宮': 'love', '交友宮': 'love', '兄弟宮': 'love', '官祿宮': 'work', '財帛宮': 'work' };
   var PAL_PLAIN = { '命宮': '命宮（你自己）', '福德宮': '福德宮（心情）', '疾厄宮': '疾厄宮（身體）', '遷移宮': '遷移宮（外出和變動）', '父母宮': '父母宮（長輩、主管）', '田宅宮': '田宅宮（家）', '夫妻宮': '夫妻宮（伴侶）', '子女宮': '子女宮（孩子、桃花）', '交友宮': '交友宮（朋友、同事）', '兄弟宮': '兄弟宮（手足、好朋友）', '官祿宮': '官祿宮（工作）', '財帛宮': '財帛宮（錢）' };
-  var GIFT_SHOW_UGLY = false;   // 改成 true 會恢復「包裝比較醜的禮物」（化忌／歲運並臨）
+  var GIFT_SHOW_UGLY = true;   // 「帶點挑戰的禮物」（化忌／歲運並臨）；改成 false 就只放正面的
   var GIFT_UGLY = { self: '更清楚自己的界線，和真正需要的是什麼', love: '在關係裡說真話的勇氣，留下來的人會更真', work: '看清楚哪裡在漏、哪裡不適合你，把方向調回自己要的' };
   function giftAnswer(L, b, has, safe, bz, zw, belief, loveRows, out) {
     var GY = GIFT_Y, minor = isMinor(), female = b.gender !== 'M';
@@ -4437,57 +4468,88 @@
     if (py) { G.self.name = GIFT_PY[py][0]; G.self.how = GIFT_PY[py][1]; G.self.why.push('生命靈數流年 ' + py + '（' + pyT.theme + '）：' + pyT.line.replace(/。$/, '')); }
     gods.forEach(function (g) { var x = GIFT_GOD[g]; if (x && x[0] === 'self' && G.self.why.length < 3) G.self.why.push('八字流年' + g + '：' + x[1]); });
     if (hua.lu && hua.lu.area === 'self') G.self.why.push('紫微流年化祿入' + PAL_PLAIN[hua.lu.pal] + '：好運落在你自己身上，心情和狀態會比較順');
-    if (!G.self.name) { G.self.name = '更認識自己的一年'; G.self.how = '每個月花半小時回顧：這個月什麼讓你有能量、什麼讓你累'; }
+    if (!G.self.name) { G.self.name = '更認識自己/的一年'; G.self.how = '每個月花半小時回顧：這個月什麼讓你有能量、什麼讓你累'; }
     // 感情
     var loveHit = [];
     if (!minor) gods.forEach(function (g) { if (female ? (g === '正官' || g === '七殺') : (g === '正財' || g === '偏財')) loveHit.push('八字流年見' + (female ? '官星' : '財星') + '（' + g + '）：認真的緣分、或關係往前走一步的機會變多'); });
     if (py === 2 || py === 6) loveHit.push('生命靈數流年 ' + py + '：「' + pyT.theme + '」本身就是關係的主題');
     if (hua.lu && hua.lu.area === 'love') loveHit.push('紫微流年化祿入' + PAL_PLAIN[hua.lu.pal] + '：' + (hua.lu.pal === '夫妻宮' ? '感情裡多一份甜，相處比較順' : '人緣變好，身邊的人會帶好事給你'));
     G.love.why = loveHit.slice(0, 2);
-    if (minor) G.love.name = loveHit.length ? '交到懂你的朋友' : '更懂得和人相處';
-    else G.love.name = loveHit.length ? '關係往前走一步的機會' : '更懂自己要什麼樣的愛';
+    if (minor) G.love.name = loveHit.length ? '交到/懂你的朋友' : '更懂得/和人相處';
+    else G.love.name = loveHit.length ? '關係往前走/一步的機會' : '更懂自己/要什麼樣的愛';
     if (G.love.why.length < 2) loveRows().slice(1).forEach(function (r) { if (G.love.why.length < 2) G.love.why.push(r[0].replace(/^.*（/, '').replace('）', '') + '：' + r[1].replace(/<[^>]+>/g, '')); });
     var bl = !minor && belief('love');
-    G.love.how = bl ? '當「' + bl.b + '」這個念頭跑出來，提醒自己：' + bl.r : (minor ? '每個月主動約一次你想多認識的朋友' : '把一個平常不好意思說的需要，好好說給重要的人聽');
+    G.love.how = bl ? '心裡冒出「' + bl.b + '」時，提醒自己：' + bl.r : (minor ? '每個月主動約一次你想多認識的朋友' : '把一個平常不好意思說的需要，好好說給重要的人聽');
     // 工作與金錢（未成年：學業）
     var wk = gods.map(function (g) { return GIFT_GOD[g] && GIFT_GOD[g][0] === 'work' ? [g, GIFT_GOD[g][1]] : null; }).filter(Boolean);
-    var WN = { '正財': '穩穩長大的收入', '偏財': '新的收入機會', '正官': '更大的舞台和責任', '七殺': '一個讓你升級的挑戰', '食神': '作品和專業被看見', '傷官': '換一種做法的靈感', '劫財': '一起做事的夥伴' };
-    var WN_MINOR = { '正財': '穩穩進步的成績', '偏財': '意想不到的好機會', '正官': '被老師和團體信任', '七殺': '一個讓你變強的挑戰', '食神': '才華被看見', '傷官': '找到自己的想法', '劫財': '一起努力的同伴' };
+    var WN = { '正財': '穩穩長大/的收入', '偏財': '新的/收入機會', '正官': '更大的舞台/和責任', '七殺': '一個讓你/升級的挑戰', '食神': '作品和專業/被看見', '傷官': '換一種做法/的靈感', '劫財': '一起做事/的夥伴' };
+    var WN_MINOR = { '正財': '穩穩進步/的成績', '偏財': '意想不到/的好機會', '正官': '被老師/和團體信任', '七殺': '一個讓你/變強的挑戰', '食神': '才華/被看見', '傷官': '找到/自己的想法', '劫財': '一起努力/的同伴' };
     wk.forEach(function (x) { if (G.work.why.length < 2) G.work.why.push('八字流年' + x[0] + '：' + x[1]); });
     if (hua.lu && hua.lu.area === 'work') G.work.why.push('紫微流年化祿入' + PAL_PLAIN[hua.lu.pal] + '：' + (hua.lu.pal === '財帛宮' ? '錢比較好賺、也比較留得住' : '工作上的機會和助力變多'));
     if (py === 8 || py === 4) G.work.why.push('生命靈數流年 ' + py + '：' + (py === 8 ? '努力會換成實際的收穫' : '最適合把基礎打穩'));
     G.work.why = G.work.why.slice(0, 3);
-    G.work.name = wk.length ? (minor ? WN_MINOR : WN)[wk[0][0]] : (py === 8 ? '實力換成收穫' : py === 4 ? '打穩地基的一年' : (minor ? '找到喜歡的學習方式' : '找到自己的工作節奏'));
+    G.work.name = wk.length ? (minor ? WN_MINOR : WN)[wk[0][0]] : (py === 8 ? '實力/換成收穫' : py === 4 ? '打穩地基/的一年' : (minor ? '找到喜歡的/學習方式' : '找到自己的/工作節奏'));
     var bw = !minor && (wk.length && /財/.test(wk[0][0]) ? belief('money') : belief('work'));
-    G.work.how = bw ? '當「' + bw.b + '」這個念頭跑出來，提醒自己：' + bw.r : (minor ? '選一個你真的有興趣的科目或社團，深入玩一整年' : '每一季寫下一個想完成的工作目標，季末回頭看');
+    G.work.how = bw ? '心裡冒出「' + bw.b + '」時，提醒自己：' + bw.r : (minor ? '選一個你真的有興趣的科目或社團，深入玩一整年' : '每一季寫下一個想完成的工作目標，季末回頭看');
     if (!G.work.why.length) { var lw = ((L.syn && L.syn.portrait && L.syn.portrait.lines) || []).filter(function (x) { return x.id === 'work'; })[0]; if (lw && lw.text) G.work.why.push(lw.text); }
     // 包裝比較醜的那份：化忌落在哪一塊；沒有化忌就看歲運並臨
     var ugly = '';
-    if (hua.ji && hua.ji.area) { ugly = hua.ji.area; G[ugly].bad = '紫微流年化忌入' + PAL_PLAIN[hua.ji.pal] + '：這一塊容易有卡住、反覆、要多花心力的感覺'; }
+    if (hua.ji && hua.ji.area) { ugly = hua.ji.area; G[ugly].bad = '紫微流年化忌入' + PAL_PLAIN[hua.ji.pal] + '：這一年在這一塊會比較需要用心經營'; }
     if (sui) { var w2 = ugly || 'self'; G[w2].bad = (G[w2].bad ? G[w2].bad + '；' : '') + '八字歲運並臨（流年和大運都是' + fl.ganzhi + '）：這一年的起伏會被放大，好壞都更明顯'; ugly = w2; }
     if (minor && ugly === 'love') ugly = '';   // 未成年不放感情的壞消息
-    if (!GIFT_SHOW_UGLY) ugly = '';   // 2026-12-04 Jasmine：先只寫正面的禮物
+    if (!GIFT_SHOW_UGLY) ugly = '';
     if (ugly) G[ugly].ugly = GIFT_UGLY[ugly];
     var tags = { self: '自我', love: minor ? '人際與友情' : '感情與人際', work: minor ? '學業' : '工作與金錢' };
     out.gifts = ['self', 'love', 'work'].map(function (k) { var g = G[k]; return { k: k, tag: tags[k], name: g.name, why: g.why, how: g.how, bad: k === ugly ? g.bad : '', ugly: k === ugly ? g.ugly : '' }; });
     out.py = py ? { n: py, t: pyT.theme } : null; out.gz = fl ? fl.ganzhi : '';
     out.main = GY + ' 年，命盤給你的 3 份禮物';
-    out.subs = out.gifts.map(function (g) { return [g.tag + '：' + g.name, g.why.join(' ') + ' ' + (g.bad || '')]; });
+    out.subs = out.gifts.map(function (g) { return [g.tag + '：' + gPlain(g.name), g.why.join(' ') + ' ' + (g.bad || '')]; });
     var src = []; if (py) src.push('生命靈數'); if (fl) src.push('八字'); if (Object.keys(hua).length) src.push('紫微');
     out.ev = src.length ? [src.join('、') + ' 的 ' + GY + ' 流年'] : [];
     return out;
   }
+  var GIFT_CHAL = { self: '這一年的起伏比較明顯，記得照顧好自己的節奏', love: '這一年在人際和關係裡，需要多一點用心', work: '這一年在工作和金錢上，需要多一點耐心' };
+  var ROMAN = ['I', 'II', 'III'];
+  var TAROT_BACK = '<svg class="gc-art" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25"/><circle cx="30" cy="30" r="19" stroke-dasharray="0.8 2.6"/><path d="M30 9 L33.5 26.5 L51 30 L33.5 33.5 L30 51 L26.5 33.5 L9 30 L26.5 26.5Z"/><path d="M30 19 L31.6 28.4 L41 30 L31.6 31.6 L30 41 L28.4 31.6 L19 30 L28.4 28.4Z" class="f"/><circle cx="30" cy="30" r="2.2"/></svg>';
+  var TAROT_SYM = {
+    self: '<svg class="gc-art" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="9"/><circle cx="30" cy="30" r="5.5" stroke-dasharray="0.8 2"/><path d="M42.0 30.0 L48.0 30.0 M40.4 36.0 L43.9 38.0 M36.0 40.4 L39.0 45.6 M30.0 42.0 L30.0 46.0 M24.0 40.4 L21.0 45.6 M19.6 36.0 L16.1 38.0 M18.0 30.0 L12.0 30.0 M19.6 24.0 L16.1 22.0 M24.0 19.6 L21.0 14.4 M30.0 18.0 L30.0 14.0 M36.0 19.6 L39.0 14.4 M40.4 24.0 L43.9 22.0"/></svg>',
+    love: '<svg class="gc-art" viewBox="0 0 60 60" aria-hidden="true"><circle cx="24.5" cy="33" r="10"/><circle cx="35.5" cy="33" r="10"/><path d="M30 10 L31.2 14.8 L36 16 L31.2 17.2 L30 22 L28.8 17.2 L24 16 L28.8 14.8Z" class="f"/><path d="M14 50 L46 50" stroke-dasharray="0.8 2.4"/></svg>',
+    work: '<svg class="gc-art" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="31" r="18"/><circle cx="30" cy="31" r="15.6"/><path d="M30.0 16.0 L38.8 43.1 L15.7 26.4 L44.3 26.4 L21.2 43.1Z"/></svg>'
+  };
+  function gName(n) { return String(n).split('/').map(function (x) { return '<span class="nb">' + esc(x) + '</span>'; }).join(''); }
+  function gWrap(t) {   // 只在標點後斷行（「」裡面不斷）
+    var out = [], cur = '', d = 0;
+    String(t).split('').forEach(function (c) { if (c === '「' && !d && cur) { out.push(cur); cur = ''; } cur += c; if (c === '「') d++; else if (c === '」') d--; else if (!d && '，、；。'.indexOf(c) >= 0) { out.push(cur); cur = ''; } });
+    if (cur) out.push(cur);
+    return out.map(function (x) { return '<span class="nb">' + esc(x) + '</span>'; }).join('');
+  }
+  function gPlain(n) { return String(n).replace(/\//g, ''); }
   function giftBody(a) {
-    var NUM = ['一', '二', '三'];
-    return '<div class="gf-hero"><small>' + (LAST.name ? esc(LAST.name) + '，' : '') + GIFT_Y + ' 年，命盤給你的</small><b>3 份禮物</b>' +
-      (a.py || a.gz ? '<span>' + [a.py ? '生命靈數流年 ' + a.py.n + '「' + a.py.t + '」' : '', a.gz ? '八字流年 ' + a.gz : ''].filter(Boolean).join('・') + '</span>' : '') + '</div>' +
-      '<div class="gf-list">' + a.gifts.map(function (g, i) {
-        return '<div class="gf' + (g.ugly ? ' gf-ugly' : '') + '"><div class="gf-tag">🎁 禮物' + NUM[i] + '｜' + g.tag + (g.ugly ? '<em>包裝比較醜的禮物</em>' : '') + '</div><b class="gf-name">' + esc(g.name) + '</b>' +
-          (g.ugly ? '<p class="gf-bad"><span>外面看起來</span>' + esc(g.bad) + '</p><p class="gf-in"><span>拆開之後</span>你會得到' + esc(g.ugly) + '</p>' : '') +
-          (g.why.length ? '<ul>' + g.why.map(function (w) { var j = w.indexOf('：'); return '<li>' + (j > 0 ? '<small>' + esc(w.slice(0, j)) + '</small>' + esc(w.slice(j + 1)) : esc(w)) + '</li>'; }).join('') + '</ul>' : '') +
-          '<div class="gf-how"><span>怎麼收下它</span>' + esc(g.how) + '</div></div>';
+    var NUM = ['壹', '貳', '參'];
+    return '<div class="gf-hero"><span class="gf-y">' + String(GIFT_Y).split('').join(' ') + '</span><b>' + (LAST.name ? esc(LAST.name) + '的' : '你的') + '三份禮物</b><span class="gf-rule"><i></i></span><span class="gf-hint">憑直覺選一張牌，翻開命盤為你準備的禮物</span></div>' +
+      '<div class="gf-cards">' + a.gifts.map(function (g, i) {
+        return '<button type="button" class="gcard" data-gi="' + i + '" style="--d:' + (i * 0.12) + 's" aria-label="翻開第 ' + (i + 1) + ' 張牌：' + g.tag + '"><span class="gc-in">' +
+          '<span class="gc-face gc-front"><span class="gc-rn">' + ROMAN[i] + '</span>' + TAROT_BACK + '<span class="gc-tap">翻 牌</span></span>' +
+          '<span class="gc-face gc-back"><span class="gc-rn">' + ROMAN[i] + '</span>' + TAROT_SYM[g.k] + '<span class="gc-name">' + gName(g.name) + '</span><span class="gc-tag">' + g.tag + '</span></span></span></button>';
+      }).join('') + '</div>' +
+      '<div class="gf-open">' + a.gifts.map(function (g, i) {
+        var why = g.why.slice(); if (g.bad) why.unshift(g.bad);
+        return '<div class="gf" data-gi="' + i + '" hidden><span class="gf-tag">禮物' + NUM[i] + '　' + g.tag + (g.ugly ? '<em>帶點挑戰</em>' : '') + '</span>' +
+          '<b class="gf-name">' + gName(g.name) + '</b>' +
+          (g.ugly ? '<p class="gf-chal">' + gWrap(GIFT_CHAL[g.k] + '。') + '<br>' + gWrap('接住它，你會得到' + g.ugly + '。') + '</p>' : '') +
+          '<div class="gf-how"><span>怎麼收下它</span>' + gWrap(g.how) + '</div>' +
+          (why.length ? '<details class="gf-why"><summary>為什麼是這份禮物</summary><ul>' + why.map(function (w) { var k = w.indexOf('：'); return '<li>' + (k > 0 ? '<b>' + esc(w.slice(0, k)) + '</b>' + gWrap(w.slice(k + 1)) : gWrap(w)) + '</li>'; }).join('') + '</ul></details>' : '') + '</div>';
       }).join('') + '</div>';
   }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.gcard'); if (!b) return;
+    var qa = b.closest('.qa'), i = b.getAttribute('data-gi');
+    qa.querySelectorAll('.gcard').forEach(function (x) { x.classList.toggle('on', x === b); });
+    b.classList.add('flipped');
+    qa.querySelectorAll('.gf[data-gi]').forEach(function (x) { x.hidden = x.getAttribute('data-gi') !== i; });
+    var h = qa.querySelector('.gf-hint'); if (h && qa.querySelectorAll('.gcard.flipped').length === 3) h.textContent = '三份禮物都收到了。截圖留著，年底再回來看看';
+    track('gift_open', { i: +i });
+  });
   function qList() { var A = areas(); return ['self', 'year'].concat(['love', 'work', 'money'].filter(function (a) { return A[a].length; }).map(function (a) { return A[a][0]; })); }
   function qDone(k, seen) { var a = areaOf(k); return (a ? areas()[a] : [k]).some(function (x) { return seen[x]; }); }
   function qSeenKey() { var rid = fbChartKey(); return rid ? 'chart-qseen|' + rid : ''; }
