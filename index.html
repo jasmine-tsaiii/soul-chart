@@ -340,7 +340,11 @@
   .viewmode button.on small { color: rgba(247,243,236,.7); }
   .sv-more { display: none; }
   #out.simple section.system:not(.expanded):not(#summary) > *:not(.sys-head):not(.focus):not(.fb):not(.deep-row):not(.blog-link):not(.sys-copy):not(.sv-more):not(.notice) { display: none; }
-  #out.simple section.system .sv-more { display: block; margin: 16px auto 0; font: inherit; font-size: 13.5px; padding: 7px 18px; border: 1px solid var(--gold-soft); border-radius: 999px; background: transparent; color: #8A6A3A; cursor: pointer; }
+  #out.simple section.system .sv-more { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 100%; margin: 14px 0 0; font: inherit; padding: 13px 16px; border: 1.5px solid var(--accent); border-radius: 12px; background: linear-gradient(180deg, #FFF8EA, #FFFDF8); color: var(--ink); cursor: pointer; box-shadow: 0 3px 10px rgba(140,106,47,.12); position: relative; }
+  #out.simple section.system .sv-more::before { content: ''; position: absolute; left: 0; right: 0; top: -46px; height: 44px; background: linear-gradient(rgba(247,243,236,0), rgba(247,243,236,.9)); pointer-events: none; }
+  #out.simple section.system .sv-more.open::before { display: none; }
+  #out.simple section.system .sv-more b { font-size: 15px; color: #8A6A3A; }
+  #out.simple section.system .sv-more small { font-size: 12.5px; color: var(--muted); line-height: 1.6; text-align: center; }
   #out.simple .portrait .pcombo, #out.simple .portrait .pnots, #out.simple .portrait .plines, #out.simple .portrait .ev-toggle, #out.simple .portrait .ev { display: none; }
   @media print { #out.simple section.system > * , #out.simple .portrait * { display: revert !important; } .sv-more { display: none !important; } }
   .backpill { position: fixed; top: 64px; left: 50%; transform: translate(-50%, -160%); z-index: 60; font: inherit; font-size: 13.5px; padding: 8px 16px; border: 1px solid var(--gold-soft); border-radius: 999px; background: #FFFDF8; color: var(--ink); box-shadow: 0 4px 16px rgba(0,0,0,.14); cursor: pointer; transition: transform .25s, opacity .25s, visibility .25s; white-space: nowrap; opacity: 0; visibility: hidden; pointer-events: none; }
@@ -625,6 +629,17 @@
   .cart-bar.show { transform: translate(-50%, 0); }
   /* 免費指令提醒卡：看了 2 個系統後，從下面滑上來一次 */
   .nudge { position: fixed; left: 50%; bottom: 16px; z-index: 55; width: min(440px, calc(100% - 24px)); transform: translate(-50%, 160%); opacity: 0; visibility: hidden; transition: transform .35s, opacity .35s, visibility .35s; background: #FFFDF8; border: 1px solid var(--gold-soft); border-radius: 18px; box-shadow: 0 10px 34px rgba(60,40,10,.22); padding: 16px 18px 14px; }
+  .pane-dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 45; display: flex; align-items: center; gap: 6px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: rgba(255,253,248,.97); border-top: 1px solid var(--line); box-shadow: 0 -4px 14px rgba(0,0,0,.06); backdrop-filter: blur(6px); }
+  .pane-dock[hidden] { display: none; }
+  .pane-dock button { font: inherit; font-size: 13px; border-radius: 999px; padding: 8px 12px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pane-dock .pd-prev { flex: 0 1 auto; max-width: 30%; border: 1px solid var(--line); background: transparent; color: var(--ink-2); }
+  .pane-dock .pd-pos { flex: 1; text-align: center; font-size: 12.5px; color: var(--ink-2); line-height: 1.2; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .pane-dock .pd-pos small { display: block; font-size: 11px; color: var(--muted); }
+  .pane-dock .pd-next { flex: 0 1 auto; max-width: 46%; border: 0; background: var(--accent-grad); color: #FFFBF2; font-weight: 600; }
+  body.dock-on { padding-bottom: 64px; }
+  body.dock-on .cart-bar, body.dock-on .nudge, body.dock-on .demo-bar { bottom: 74px; }
+  body.dock-on .toast { bottom: 140px; }
+  body.dock-on.nudge-on .toast { bottom: 300px; }
   .nudge.show { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
   body.nudge-on .toast { bottom: 240px; }
   .nudge .ng-k { font-size: 12px; letter-spacing: .12em; color: var(--accent); margin-bottom: 4px; }
@@ -1314,7 +1329,7 @@
     var b = e.target.closest && e.target.closest('.viewmode button');
     if (b) { var v = b.getAttribute('data-view'); try { localStorage.setItem('chart-view', v); } catch (err) {} applyView(v); return; }
     var m = e.target.closest && e.target.closest('.sv-more');
-    if (m) { var sct = m.closest('section.system'), on = sct.classList.toggle('expanded'); m.textContent = on ? '收起，只看重點 ▴' : '看這一章的完整內容 ▾'; if (!on) sct.scrollIntoView({ block: 'start' }); }
+    if (m) { var sct = m.closest('section.system'), on = sct.classList.toggle('expanded'); if (!m.getAttribute('data-html')) m.setAttribute('data-html', m.innerHTML); m.innerHTML = on ? '<b>收起，只看重點 ▴</b>' : m.getAttribute('data-html'); m.classList.toggle('open', on); if (!on) sct.scrollIntoView({ block: 'start' }); }
   });
   // ===== GA4 事件（不送生日、稱呼；只記按了什麼）=====
   function track(name, params) { try { if (window.gtag) gtag('event', name, params || {}); } catch (e) {} }
@@ -1539,6 +1554,17 @@
     track('best_system', { system: v });
     if (SHOP.feedbackUrl && !DEMO) try { fetch(SHOP.feedbackUrl, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ cid: fbDevice(), rid: rid, sec: 'best', label: v, vote: 2, page: 'chart' }), keepalive: true }); } catch (err) {}
   });
+  // 「看完整內容」按鈕：寫出這一章還有幾段、是哪些，讓人知道下面還有東西
+  function moreTease() {
+    document.querySelectorAll('#out section.system').forEach(function (sec) {
+      var b = sec.querySelector(':scope > .sv-more'); if (!b || b.getAttribute('data-html')) return;
+      var hs = Array.prototype.map.call(sec.children, function (c) { return c.tagName === 'H3' ? c : (c.tagName === 'DETAILS' ? (function (sm) { return sm && (sm.querySelector('.ft, b, strong') || sm.firstElementChild || sm); })(c.querySelector('summary')) : null); }).filter(function (c) { return c && c.textContent.trim(); })
+        .map(function (h) { var c = h.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll('button, .q, .tip, sup, small'), function (x) { x.remove(); }); return c.textContent.trim().replace(/[?？]+\s*$/, '').replace(/[：:（(].*$/, '').replace(/^看/, '').trim().slice(0, 10); }).filter(function (t, i, a) { return t && a.indexOf(t) === i && t.indexOf('名詞') < 0; });
+      var nm = SYS_NAME[sec.id] || '這一章';
+      b.innerHTML = '<b>看完整的' + esc(nm) + '解讀 ▾</b>' + (hs.length ? '<small>還有：' + hs.slice(0, 4).map(esc).join('・') + (hs.length > 4 ? '…' : '') + '</small>' : '');
+      b.setAttribute('data-html', b.innerHTML);
+    });
+  }
   function heroIcons() {
     document.querySelectorAll('#out section.system[data-ic] .fc-ic').forEach(function (el) {
       var k = el.closest('section').getAttribute('data-ic'); if (ICON_SVG[k]) { el.innerHTML = ICON_SVG[k]; el.classList.add('has-ico'); }
@@ -1609,7 +1635,7 @@
     if (k !== 'all' && TAB.on) { var sec = document.getElementById(TAB.pane); var lc = sec && sec.querySelector('.lens-card'); if (lc) lc.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   });
   function setupTabs() {
-    heroIcons();
+    heroIcons(); moreTease(); updateDock();
     var out = $('out'); if (!out || !out.querySelector('.cover')) return;
     TAB.order = ['summary'].concat(SYSTEMS.map(function (x) { return x.id; })).concat(['aipack']).filter(function (id) { return document.getElementById(id); });
     if (TAB.order.filter(function (id) { return SYSTEMS.some(function (x) { return x.id === id; }); }).length < 2) {   // 只選一個系統：不用九宮格
@@ -1697,7 +1723,24 @@
     }
     document.querySelectorAll('#out .reveal').forEach(function (el) { if (el.closest('.pane-on')) el.classList.add('in'); });
     if (prev !== id) track('open_pane', { pane: id, from: prev });
+    updateDock();
   }
+  // 底部固定的換頁列：隨時看得到「下一個」，不用滑到最下面
+  function updateDock() {
+    var d = $('paneDock');
+    if (!TAB.on || !$('hub') || !TAB.order.length || DEMO_DOCK_OFF()) { if (d) d.hidden = true; document.body.classList.remove('dock-on'); return; }
+    if (!d) { d = document.createElement('nav'); d.id = 'paneDock'; d.className = 'pane-dock no-print'; d.setAttribute('aria-label', '換頁'); document.body.appendChild(d); }
+    var i = TAB.order.indexOf(TAB.pane), nx = TAB.order[i + 1] || 'hub', pv = TAB.order[i - 1];
+    d.innerHTML = '<button type="button" data-dock="' + (pv || 'hub') + '" class="pd-prev">‹ ' + (pv ? paneLabel(pv) : '九宮格') + '</button>' +
+      '<span class="pd-pos">' + paneLabel(TAB.pane) + '<small>' + (i + 1) + '／' + TAB.order.length + '</small></span>' +
+      '<button type="button" data-dock="' + nx + '" class="pd-next">' + (nx === 'hub' ? '回九宮格' : '下一個：' + paneLabel(nx)) + ' ›</button>';
+    d.hidden = false; document.body.classList.add('dock-on');
+  }
+  function DEMO_DOCK_OFF() { return false; }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-dock]'); if (!b) return;
+    var to = b.getAttribute('data-dock'); track('dock_nav', { to: to, from: TAB.pane }); showPane(to);
+  });
   function paneOf(el) { var p = el && el.closest && el.closest('[data-pane]'); return p ? p.getAttribute('data-pane') : null; }
   window.addEventListener('popstate', function (e) { if (TAB.on) showPane((e.state && e.state.pane) || 'summary', { fromPop: true }); });
   document.addEventListener('click', function (e) {
