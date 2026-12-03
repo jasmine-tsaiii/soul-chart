@@ -138,6 +138,10 @@
   .qp-list { display: grid; gap: 8px; }
   .qp-list button { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; font: inherit; font-size: 15px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); cursor: pointer; }
   .qp-list button i { font-style: normal; width: 28px; height: 28px; flex: none; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: color-mix(in srgb, var(--gold) 15%, transparent); color: #8A6A3A; }
+  .qp-more { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
+  .qp-more > span { font-size: 12.5px; color: var(--muted); }
+  .qp-more button { font: inherit; font-size: 13px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink-2); cursor: pointer; }
+  .qp-more button.on { border-color: var(--accent); background: #FFF6E6; color: var(--ink); font-weight: 600; }
   .qp-list button.on { border: 1.5px solid var(--accent); background: #FFF6E6; font-weight: 600; }
   .qp-none { margin-top: 10px; font: inherit; font-size: 13px; background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; }
   .qp-none.on { color: var(--accent); }
@@ -702,7 +706,8 @@
   .secnav.q-nav + .lens button { flex: none; font-size: 14px; padding: 7px 13px; }
   .secnav.q-nav + .lens button.on { background: var(--accent-grad); color: #FFFBF2; border-color: var(--accent); }
   #out .qa ~ #summary, #out .qa ~ .offer-rec { display: none !important; }
-  .qa-sub2 { display: flex; gap: 6px; margin: -4px 0 12px; }
+  .qa-sub2 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 14px; padding-bottom: 12px; border-bottom: 1px dashed var(--gold-soft); }
+  .qa-sub2 > span { font-size: 12.5px; color: var(--muted); margin-right: 2px; }
   .qa-sub2 button { font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--gold-soft); background: #fff; color: #7A5A22; cursor: pointer; }
   .qa-sub2 button.on { background: #7A5A22; color: #fff; border-color: #7A5A22; }
   .lens > span { margin-right: 2px; letter-spacing: .08em; }
@@ -1312,13 +1317,13 @@
       <h2 class="qp-title">你現在最想知道什麼？</h2>
       <p class="qp-sub">選一題，六種命盤一起回答你（免費）</p>
       <div class="qp-list">
-        <button type="button" data-q="self"><i>✦</i>我是怎樣的人？</button>
-        <button type="button" data-q="job"><i>↻</i>什麼時候適合換工作？</button>
-        <button type="button" data-q="love"><i>♡</i>我的正緣是什麼樣子？什麼時候出現？</button>
-        <button type="button" data-q="money"><i>◈</i>為什麼我總是存不了錢？</button>
-        <button type="button" data-q="pattern"><i>∞</i>為什麼感情總是重複一樣的模式？</button>
+        <button type="button" data-q="self"><i>◎</i>我是怎樣的人？</button>
+        <button type="button" data-q="pattern"><i>♡</i>在感情裡，我最容易被什麼信念卡住？</button>
+        <button type="button" data-q="wbelief"><i>✦</i>工作上，我最容易被什麼信念卡住？</button>
+        <button type="button" data-q="mbelief"><i>◈</i>我和錢的關係，卡在什麼信念？</button>
         <button type="button" data-q="custom"><i>✍</i>我想問自己的問題</button>
       </div>
+      <div class="qp-more"><span>或是直接問：</span><button type="button" data-q="love">我單身，正緣什麼時候出現？</button><button type="button" data-q="couple">有對象，怎麼相處更好？</button><button type="button" data-q="job">什麼時候適合換工作？</button><button type="button" data-q="startup">適合創業還是上班？</button><button type="button" data-q="money">為什麼存不了錢？</button></div>
       <button type="button" class="qp-none" data-q="self">只想看我的命盤 →</button>
     </section>
     <div class="ease"><span>✓ 只要生日</span><span>✓ 不知道出生時間也可以</span><span>✓ 免註冊・30 秒</span></div>
@@ -1775,14 +1780,15 @@
     return d;
   }
   function getLens() { try { var k = localStorage.getItem('chart-lens') || 'all'; return LENS_DEF[k] ? k : 'all'; } catch (e) { return 'all'; } }
-  var LENS_Q = { self: 'self', love: 'love', work: 'job', money: 'money', custom: 'custom' }, Q_LENS = { self: 'self', love: 'love', pattern: 'love', job: 'work', money: 'money', custom: 'custom' };
+  var Q_LENS = { self: 'self', custom: 'custom' };
+  function lensOf(q) { return Q_LENS[q] || areaOf(q); }
   function lensBar() {
     var keys = ['self', 'love', 'work', 'money', 'custom'].filter(function (k) { return !(k === 'money' && LAST && LAST.age < 18); });
     return '<div class="lens no-print" id="lensBar">' + keys.map(function (k) {
       var d = k === 'self' ? { icon: '◎', label: '我是誰' } : k === 'custom' ? { icon: '✍', label: '問我自己的' } : lensDef(k); return '<button type="button" data-lens="' + k + '">' + d.icon + ' ' + d.label + '</button>';
     }).join('') + '</div>';
   }
-  function markLens() { var cur = Q_LENS[QID] || ''; document.querySelectorAll('#lensBar [data-lens]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lens') === cur); }); }
+  function markLens() { var cur = lensOf(QID) || ''; document.querySelectorAll('#lensBar [data-lens]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lens') === cur); }); }
   function lensProduct(d) {
     var x = PAID[d.product], nm = x.name.replace('{Y}', LAST.nowYear + 1);
     return '<div class="lc-buy"><span>想更深入看你的' + d.label + '？<b>' + nm + '</b> 包含在完整版方案裡</span><button type="button" class="btn line lc-go" data-go="aipack">看方案</button></div>';
@@ -1814,7 +1820,7 @@
   }
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('#lensBar [data-lens]'); if (!b) return;
-    var k = b.getAttribute('data-lens'), q = (k === 'love' && QID === 'pattern') ? 'pattern' : LENS_Q[k];
+    var k = b.getAttribute('data-lens'), q = (k === 'self' || k === 'custom') ? k : (areaOf(QID) === k ? QID : (areas()[k] || [])[0]);
     track('lens', { topic: k });
     if (q) qSwitch(q);
   });
@@ -1835,7 +1841,6 @@
   function setupTabs() {
     heroIcons(); moreTease(); updateDock();
     applyAgeQ();
-    if (isMinor() && QID === 'money') setQ('self');
     if (!QID && LAST && LAST.picked.length >= 2) setQ('self');
     if (QID && !DEMO && !$('qa')) { var qh = qCard(); if (qh) { var anc = $('secnav') || document.querySelector('#out .cover'); if (anc) anc.insertAdjacentHTML('afterend', qh); track('q_answer_view', { q: QID }); setTimeout(function () { var qa = $('qa'); if (qa) window.scrollTo({ top: Math.max(0, qa.getBoundingClientRect().top + window.scrollY - navOffset() - 10), behavior: 'auto' }); }, 350); } }
     var out = $('out'); if (!out || !out.querySelector('.cover')) return;
@@ -2364,7 +2369,7 @@
     kitFormId: '10251516',
     singles: false,   // true＝恢復可以單份加入購物車
     qPrice: { one: 199, three: 499 },   // 單題完整答案
-    topicPrice: 899,                   // 主題包（4 份）
+    topicPrice: 899,                   // 主題包（4–6 份）
     giftAt: 6,
     // 折扣碼：信件裡給的碼。min＝至少幾份才能用、off＝折多少、until＝最後一天（過了自動失效，要換新碼就加一行）
     coupons: {
@@ -2374,7 +2379,7 @@
     allCount: 12, allPrice: 2999,   // 全選 12 份一口價
     // 解鎖碼：只放 SHA-256 雜湊，不放原本的碼。用「付費版懶人包/產生解鎖碼.html」產生新的，貼一行到這裡
     // 單題專用解鎖碼（雜湊 → 常見問題第幾題）：只解鎖那一題要用的完整資料。原本的碼在「付費版懶人包/單題解鎖碼.md」
-    oneCodeHashes: {"ba88d578ed6a2d0c8618925b677ec795f4bdd8a3c9aa1854ba8e6762297961cf": 0, "c37c310bd33622b1fe93d8571f142cfb221c8a17d29a992bff562c5b9f16d89b": 1, "bee5035c3b964f98dd4d8abc9b1d1df8decc6df23dcc0a4a909af28d45930944": 2, "51d07ab5fef37d13f539d98982ba0b9b3299e051f580af0d18101161eb6d7c59": 3, "27edda730077de8fc8673d390f1821ef5922515a38ab315e430e4c71616cb57f": 4, "a2c61db1cb0ac02db4bff8c50925615472e4f1a86f79bfaf53c66c405d2c6a6f": 5, "e4f055dffc44aae03e63d641ac4280cd1c722792beaae2365bfcbfbcba119766": 6, "0f0ab2f03d44b7c43fce8438ed3cedc4d463aeeb220caa465615ed2c2b2ee2eb": 7, "fddbf89b22b494cd77ec9f2ebc6e139a1f90a6b7de638960a5bf7cdfabae8e65": 8, "5b6b298d2948504d5ea49f8f96048a8d349b88c1e5e1c2b87c27f2b01598f191": 9},
+    oneCodeHashes: {"ba88d578ed6a2d0c8618925b677ec795f4bdd8a3c9aa1854ba8e6762297961cf": 0, "c37c310bd33622b1fe93d8571f142cfb221c8a17d29a992bff562c5b9f16d89b": 1, "bee5035c3b964f98dd4d8abc9b1d1df8decc6df23dcc0a4a909af28d45930944": 2, "51d07ab5fef37d13f539d98982ba0b9b3299e051f580af0d18101161eb6d7c59": 3, "27edda730077de8fc8673d390f1821ef5922515a38ab315e430e4c71616cb57f": 4, "a2c61db1cb0ac02db4bff8c50925615472e4f1a86f79bfaf53c66c405d2c6a6f": 5, "e4f055dffc44aae03e63d641ac4280cd1c722792beaae2365bfcbfbcba119766": 6, "0f0ab2f03d44b7c43fce8438ed3cedc4d463aeeb220caa465615ed2c2b2ee2eb": 7, "fddbf89b22b494cd77ec9f2ebc6e139a1f90a6b7de638960a5bf7cdfabae8e65": 8, "5b6b298d2948504d5ea49f8f96048a8d349b88c1e5e1c2b87c27f2b01598f191": 9, "59aa271d3b57975660e58b6ff72dc452879a7793900d66482abee940bf472dfc": 10, "120565ce70e8886c50af711283fc6698515faf7117cd68186e9ffb6a3ea32d3c": 11, "b27d208fd969638114211f4d04e2963567d31aab5354731ea5e9b9c736752fbc": 12, "e372e2f4e108c0cba97e2d4308535177334f7183fd6a21ab702183fb4c5419ea": 13, "cd22f73aae0ecd5905d83adf2fdc6f9521f098927f71d125d08d782bb2793b82": 14},
     codeHashes: [
       '8e01507f14c50eecf81aca631cf11111ec6c76066d536e6fd21dc2449d3efaaa'
     ]
@@ -2480,8 +2485,10 @@
     { id: 'hd', key: '人類圖', name: '人類圖深度解讀', points: ['類型、策略、權威怎麼運作', '你的定義中心、開放中心、通道', '人生角色和每天可以實驗的方法'] }
   ];
   // 常見問題懶人包：只放題目，真正的指令在付費版資料夾
-  var FAQ = ['我適合創業，還是適合上班？', '什麼時候適合換工作或轉職？', '我為什麼總是存不了錢？', '我的正緣是什麼樣子？什麼時候比較容易遇到？', '為什麼我在感情裡總是重複一樣的模式？',
-    '我的人生使命、天命是什麼？', '我適合做身心靈或助人的工作嗎？', '今年適合搬家、結婚或做重大決定嗎？', '我為什麼容易焦慮、想太多？', '為什麼我和家人的關係總是卡卡的？'];
+  var FAQ = ['我適合創業，還是適合上班？', '什麼時候適合換工作或轉職？', '我為什麼總是存不了錢？', '我的正緣是什麼樣子？什麼時候比較容易遇到？', '在感情裡，我最容易被什麼信念卡住？為什麼總是重複一樣的模式？',
+    '我的人生使命、天命是什麼？', '我適合做身心靈或助人的工作嗎？', '今年適合搬家、結婚或做重大決定嗎？', '我為什麼容易焦慮、想太多？', '為什麼我和家人的關係總是卡卡的？',
+    '我在關係裡真正需要什麼？怎麼和伴侶相處更好？', '工作上，我最容易被什麼信念卡住？', '我怎麼在現在的工作位置發揮得更好？', '我和錢的關係，卡在什麼信念？', '最適合我的賺錢方式是什麼？'];
+  var FAQ_MINOR_NO = [0, 2, 10, 11, 12, 13, 14];   // 未成年不賣的題目
   // ===== 購買清單（像購物車：勾選 → 自動算最划算的價格 → 複製文字貼到 LINE）=====
   var CART = [];   // [{kind, name}]，依加入順序
   var RESTORED = false;
@@ -2809,18 +2816,18 @@
     return H;
   }
   // ===== 三個價位：單題 199／主題包 899／全選 2999 =====
-  var Q_FAQ = { job: 1, love: 3, money: 2, pattern: 4 };   // 問題 → 常見問題懶人包第幾題
+  var Q_FAQ = { startup: 0, job: 1, money: 2, love: 3, pattern: 4, couple: 10, wbelief: 11, grow: 12, mbelief: 13, earn: 14 };   // 問題 → 常見問題懶人包第幾題
   var TOPICS = {
-    career: { name: '工作一次看清楚', main: [2, 1], faq: [1, 0], why: '換工作的時機、適合的方向、創業還是上班，一次看清楚' },
-    love:   { name: '感情一次看清楚', main: [4, 1], faq: [3, 4], why: '正緣的樣子和時機、你在感情裡重複的模式，一次看清楚' },
-    money:  { name: '金錢一次看清楚', main: [3, 1], faq: [2, 0], why: '錢流到哪裡去、怎麼存得住、適合的賺錢方式，一次看清楚' },
+    career: { name: '工作一次看清楚', main: [2, 1], faq: [11, 1, 12, 0], why: '卡住你的信念、換工作的時機、在原地發揮、創業還是上班，一次看清楚' },
+    love:   { name: '感情一次看清楚', main: [4, 1], faq: [4, 3, 10], why: '卡住你的信念、單身的正緣、有伴的相處，一次看清楚' },
+    money:  { name: '金錢一次看清楚', main: [3, 1], faq: [13, 2, 14], why: '卡住你的金錢信念、怎麼存得住、適合的賺錢方式，一次看清楚' },
     self:   { name: '認識自己一次看清楚', main: [0, 1, 5], faq: [5], why: '你是怎樣的人、明年的節奏、你的天命和充電方式，一次看清楚' }
   };
   var TOPICS_MINOR = {
     love:   { name: '人際感情一次看清楚', main: [4, 0, 1], faq: [], why: '你在友情和喜歡一個人時的樣子、你需要什麼，一次看清楚' },
     career: { name: '天賦方向一次看清楚', main: [2, 0, 1], faq: [], why: '你的天賦、適合的學習方向和明年的節奏，一次看清楚' }
   };
-  var Q_TOPIC = { self: 'self', job: 'career', love: 'love', pattern: 'love', money: 'money', custom: 'self' };
+  var Q_TOPIC = { self: 'self', custom: 'self', pattern: 'love', love: 'love', couple: 'love', wbelief: 'career', job: 'career', grow: 'career', startup: 'career', mbelief: 'money', money: 'money', earn: 'money' };
   function topicId() {
     var t = Q_TOPIC[QID];
     if (!t) { var r = LAST && LAST.hints && LAST.hints.rec || []; var m = { 2: 'career', 3: 'money', 4: 'love' }; for (var i = 0; i < r.length && !t; i++) t = m[r[i].i]; }
@@ -2831,7 +2838,7 @@
   function topicItems(t) {
     var Y = LAST ? LAST.nowYear + 1 : '', T0 = topicDef(t);
     return T0.main.map(function (i) { return { kind: 'main', name: PAID[i].name.replace('{Y}', Y), pk: 'topic', pn: T0.name }; })
-      .concat(T0.faq.map(function (i) { return { kind: 'faq1', name: '常見問題：' + FAQ[i], pk: 'topic', pn: T0.name }; }));
+      .concat(T0.faq.map(function (i) { return { kind: 'faq1', name: '常見問題：' + FAQ[i], pk: 'topic', pn: T0.name, qi: i }; }));
   }
   function packItems(which, qi) {
     var Y = LAST ? LAST.nowYear + 1 : '';
@@ -2868,7 +2875,7 @@
   }
   function packsBlock(H, Y) {
     var tid = topicId(), T0 = topicDef(tid), ti = topicItems(tid), one = (SHOP.qPrice || {}).one || 199;
-    var qsel = '<select class="one-q" aria-label="選一題">' + FAQ.map(function (q, i) { return (LAST && LAST.age < 18 && (i === 0 || i === 2)) ? '' : '<option value="' + i + '"' + (Q_FAQ[QID] === i ? ' selected' : '') + '>' + q + '</option>'; }).join('') + '</select>';
+    var qsel = '<select class="one-q" aria-label="選一題">' + FAQ.map(function (q, i) { return (isMinor() && FAQ_MINOR_NO.indexOf(i) !== -1) ? '' : '<option value="' + i + '"' + (Q_FAQ[QID] === i ? ' selected' : '') + '>' + q + '</option>'; }).join('') + '</select>';
     return '<div class="packs" id="packs"><div class="pk-title">選一個方案就好<span>三選一，選好直接傳到 LINE 就完成了</span></div><div class="pk-grid">' +
       (isMinor() ? '' : '<div class="pack"><div class="pk-name">只問一題</div><p class="pk-desc">選一個你最想知道的問題，六個系統各自回答，再整理出共同點和不同點</p>' + qsel +
         '<div class="pk-price"><b>NT$' + one + '</b><small>1 題</small></div><button type="button" class="btn line pk-add" data-pack="one" data-label="選這一題">選這一題</button></div>') +
@@ -2876,7 +2883,7 @@
         '<ul class="pk-list">' + ti.map(function (x) { return '<li><b>' + x.name.replace('常見問題：', '') + '</b></li>'; }).join('') + '</ul>' +
         '<p class="pk-key">🔑 送解鎖碼：完整命盤資料可以問任何自己的問題</p>' +
         '<div class="pk-price"><b>NT$' + SHOP.topicPrice + '</b><small>' + ti.length + ' 份・平均每份 ' + Math.round(SHOP.topicPrice / ti.length) + '</small></div><button type="button" class="btn pk-add" data-pack="topic" data-topic="' + esc(topicDef(topicId()).name) + '" data-label="選這個方案">選這個方案</button></div>' +
-      '<div class="pack pack-all"><i class="pk-badge">最完整</i><div class="pk-name">全選 12 份</div><p class="pk-desc">6 份主題＋6 份單一系統深度解讀，再送常見問題懶人包（10 題）</p><p class="pk-key">🔑 送解鎖碼：完整命盤資料可以問任何自己的問題</p>' +
+      '<div class="pack pack-all"><i class="pk-badge">最完整</i><div class="pk-name">全選 12 份</div><p class="pk-desc">6 份主題＋6 份單一系統深度解讀，再送常見問題懶人包（' + FAQ.length + ' 題）</p><p class="pk-key">🔑 送解鎖碼：完整命盤資料可以問任何自己的問題</p>' +
         '<div class="pk-price"><b>NT$' + SHOP.allPrice + '</b><small>平均每份 ' + Math.round(SHOP.allPrice / 13) + '</small></div><button type="button" class="btn line pk-add" data-pack="all" data-label="選這個方案">選這個方案</button></div>' +
       '</div><p class="pk-or">每一份都是「六個系統一起看」：各系統怎麼說、哪裡一致、哪裡不同。內容往下看 ↓</p></div>';
   }
@@ -2888,7 +2895,7 @@
       '<div class="pack pack-rec"><i class="pk-badge">依你的盤推薦</i><div class="pk-name">你的專屬 3 份</div>' +
         '<ul class="pk-list">' + H.rec.map(function (r, k) { return '<li><b>' + recNames[k] + '</b><small>' + r.why + '</small></li>'; }).join('') + '</ul>' +
         '<div class="pk-price"><b>NT$' + L[3] + '</b><small>平均每份 ' + Math.round(L[3] / 3) + '</small></div><button type="button" class="btn pk-add" data-pack="rec" data-label="選這個方案">選這個方案</button></div>' +
-      '<div class="pack"><div class="pk-name">主題全套 6 份</div><p class="pk-desc">性格、' + Y + ' 流年、事業、' + (minor ? '' : '金錢、') + '感情、能量一次看完，再送「常見問題懶人包」（10 題）</p>' +
+      '<div class="pack"><div class="pk-name">主題全套 6 份</div><p class="pk-desc">性格、' + Y + ' 流年、事業、' + (minor ? '' : '金錢、') + '感情、能量一次看完，再送「常見問題懶人包」（' + FAQ.length + ' 題）</p>' +
         '<div class="pk-price"><b>NT$' + L[6] + '</b><small>平均每份 ' + Math.round(L[6] / 7) + '</small></div><button type="button" class="btn line pk-add" data-pack="six" data-label="選這個方案">選這個方案</button></div>' +
       '<div class="pack pack-all"><i class="pk-badge">最完整</i><div class="pk-name">全選 12 份</div><p class="pk-desc">6 份主題＋6 份單一系統深度解讀，再送常見問題懶人包</p>' +
         '<div class="pk-price"><b>NT$' + SHOP.allPrice + '</b><small>平均每份 ' + Math.round(SHOP.allPrice / 13) + '</small></div><button type="button" class="btn line pk-add" data-pack="all" data-label="選這個方案">選這個方案</button></div>' +
@@ -3044,8 +3051,8 @@
           '<details class="pc-more"><summary>看完整內容</summary><ul>' + x.points.map(function (pt) { return '<li>' + pt + '</li>'; }).join('') + '</ul></details><div class="pc-foot"><span class="pc-in">包含在：' + Object.keys(TOPICS).filter(function (k) { return TOPICS[k].main.indexOf(PAID.indexOf(x)) !== -1; }).map(function (k) { return TOPICS[k].name.replace('一次看清楚', '主題包'); }).concat(['全選']).join('・') + '</span></div></div>';
       }).join('') + '</div>' +
       '<div class="faq-pack"><div class="faq-head"><span class="pc-ic" style="--pc:#7A5A9C">問</span><b>常見問題懶人包</b><span class="pc-in">全選方案免費送；也可以只買其中一題</span></div>' +
-        '<p class="faq-desc">10 個大家最常問的問題，每一題都根據你的命盤來回答：</p>' +
-        '<details class="faq-more"><summary>看這 10 個問題</summary><ol class="faq-list">' + FAQ.map(function (qq) { return '<li>' + qq + '</li>'; }).join('') + '</ol></details>' +
+        '<p class="faq-desc">' + FAQ.length + ' 個大家最常問的問題，每一題都根據你的命盤來回答：</p>' +
+        '<details class="faq-more"><summary>看這 ' + FAQ.length + ' 個問題</summary><ol class="faq-list">' + FAQ.map(function (qq) { return '<li>' + qq + '</li>'; }).join('') + '</ol></details>' +
         '<p class="faq-note">每一題是一段獨立的指令，想問哪題就複製哪題，和完整命盤資料一起貼給 AI。選「全選」方案就免費送，也可以在上面「只問一題」單買。</p>' + cartBtn('faq', '常見問題懶人包') + '</div>' +
       '<details class="deep deep-fold" id="deep"><summary class="deep-head"><b>單一系統深度解讀・6 份</b><span>想真正看懂其中一個系統？AI 會像老師一樣，帶你一項一項讀懂自己的盤。</span><em>展開 ▾</em></summary>' +
         '<div class="deep-grid">' + DEEP.map(function (x) {
@@ -4026,7 +4033,34 @@
     job:     { q: '什麼時候適合換工作？', icon: '↻', lock: ['適合轉去哪一類工作、用什麼方式轉', '未來 3 年哪幾個月最適合提出或行動', '轉換前要先準備好的事，和你容易卡住的盲點'] },
     love:    { q: '我的正緣是什麼樣子？什麼時候出現？', icon: '♡', lock: ['最適合你的人的樣子（個性、相處方式）', '未來 3 年哪幾個月緣分最活躍', '你最容易錯過或推開正緣的地方'] },
     money:   { q: '為什麼我總是存不了錢？', icon: '◈', lock: ['你的錢主要流到哪裡去、背後的原因', '最適合你個性的存錢和理財方式', '未來 3 年財運比較好、要特別小心的年份'] },
-    pattern: { q: '為什麼感情總是重複一樣的模式？', icon: '∞', lock: ['這個模式從哪裡來（各系統怎麼說）', '下一段關係怎麼不再重複', '最適合你的相處方式和需要的那種愛'] }
+    pattern: { q: '在感情裡，我最容易被什麼信念卡住？', icon: '♡', lock: ['這個信念從哪裡來（六個系統各自怎麼說）', '它怎麼影響你愛人和被愛的方式，為什麼總是重複', '鬆開它的三個練習，和你真正需要的那種愛'] },
+    couple:  { q: '我在關係裡真正需要什麼？怎麼相處更好？', icon: '♡', lock: ['你在關係裡真正需要、卻不太說出口的東西', '你和伴侶最容易卡住的地方，和怎麼溝通', '未來 3 年關係裡要留意的時間點'] },
+    wbelief: { q: '工作上，我最容易被什麼信念卡住？', icon: '✦', lock: ['這個信念從哪裡來（六個系統各自怎麼說）', '它讓你在工作上錯過或硬撐了什麼', '最能發揮你天賦的工作方式，和三個練習'] },
+    grow:    { q: '我怎麼在現在的位置發揮得更好？', icon: '✦', lock: ['你在現在的工作裡最被低估的天賦', '怎麼和主管、同事合作最順', '未來 3 年適合爭取升遷或新角色的時間點'] },
+    startup: { q: '我適合創業，還是適合上班？', icon: '✦', lock: ['創業、接案、上班、副業：哪條路最順', '你需要的合作夥伴和團隊類型', '未來 3 年適合起步或擴張的時間點'] },
+    mbelief: { q: '我和錢的關係，卡在什麼信念？', icon: '◈', lock: ['這個金錢信念從哪裡來（六個系統各自怎麼說）', '它怎麼影響你賺錢、花錢、存錢', '鬆開它的三個金錢練習'] },
+    earn:    { q: '最適合我的賺錢方式是什麼？', icon: '◈', lock: ['最適合你的收入來源（本業、接案、副業…）', '你的價值怎麼開價、怎麼被看見', '未來 3 年財運比較好、適合擴張的年份'] }
+  };
+  // 三個生活主題：第一題人人適用（卡在什麼信念），其他題依狀況選
+  var AREAS = { love: ['pattern', 'love', 'couple'], work: ['wbelief', 'job', 'grow', 'startup'], money: ['mbelief', 'money', 'earn'] };
+  var AREAS_MINOR = { love: ['pattern', 'love'], work: ['job'], money: [] };
+  var CHIP = { pattern: '最容易卡住的地方', love: '我單身', couple: '有對象・已婚', wbelief: '最容易卡住的地方', job: '想換工作', grow: '想在現在的位置發展', startup: '想創業・做副業', mbelief: '最容易卡住的地方', money: '想存住錢', earn: '想多賺一點' };
+  var CHIP_MINOR = { pattern: '人際模式', love: '喜歡一個人' };
+  function areas() { return isMinor() ? AREAS_MINOR : AREAS; }
+  function areaOf(k) { var A = AREAS; for (var a in A) if (A[a].indexOf(k) !== -1) return a; return ''; }
+  function qAvail(k) { if (k === 'self' || k === 'custom') return true; var a = areaOf(k); return !!a && areas()[a].indexOf(k) !== -1; }
+  // 每種特質最容易卡住的信念＋鬆開的方式（感情／工作／金錢）
+  var BELIEF = {
+    think:   { n: '思考洞察', love: ['要先想清楚、確定了，才能放心去愛', '感情不是想通了才開始，是一起走，才慢慢清楚'], work: ['要準備得夠完美，才能開始', '想到七成就先做，剩下的邊做邊修'], money: ['還沒研究透之前，不能動錢', '先用一小筆開始，讓經驗幫你想'] },
+    express: { n: '表達創作', love: ['說出真正的感受，對方會受不了', '說出來，才是給對方認識你的機會'], work: ['做我喜歡的事，賺不了錢', '你的表達本身就有價值，關鍵是讓對的人看見'], money: ['談錢很俗，東西好自然會有人買', '再好的作品，也需要好好開價、被推出去'] },
+    teach:   { n: '學習傳授', love: ['我要夠好、夠成熟，才配得上好的關係', '關係不是考試，不用先畢業才能被愛'], work: ['我還不夠專業，沒資格教別人、跟人收費', '你只要比眼前的人多走一步，就能幫到他'], money: ['等我學完、準備好，再開始賺', '邊學邊分享，收入會跟著你的累積一起長'] },
+    stable:  { n: '穩定務實', love: ['關係一定要穩定、確定，我才安全', '安全感可以先自己給，關係也需要一點變化才有生命力'], work: ['離開穩定的位置很危險', '穩定可以是你自己建的基地，不一定要靠一個位置給你'], money: ['錢要守住，不能冒任何險', '守得住是你的天賦，留一小塊讓錢慢慢長大'] },
+    feel:    { n: '感受直覺', love: ['對方不懂我，就是不夠愛我', '把感受說出來，比等對方猜到更靠近'], work: ['沒有感覺的事，我就做不下去', '感覺是方向盤，不是油門；有時先動，感覺會跟上'], money: ['錢和心靈是對立的', '錢是能量的流動，好好收錢也是尊重自己'] },
+    care:    { n: '照顧連結', love: ['我要先照顧好對方，才值得被愛', '你不用一直付出才能留住人，被照顧也是可以練習的'], work: ['拒絕別人，就不是好人', '先照顧好自己，你的照顧才走得長'], money: ['為自己花錢、跟別人收錢，會不好意思', '你給出去的價值，值得被好好回報'] },
+    act:     { n: '行動開創', love: ['我不主動，就什麼都不會發生', '有時慢下來，讓對方也有走向你的空間'], work: ['停下來就是落後', '休息和等待，也是行動的一部分'], money: ['機會來了不抓就沒了', '衝之前先留一筆安全的錢，你會衝得更穩'] },
+    free:    { n: '自由變化', love: ['進入關係，就會失去自由', '好的關係是彼此的基地，不是籠子'], work: ['被規定、被管，我就做不好', '找「有框架、但可以自己決定怎麼做」的位置'], money: ['被數字綁住，人生就不好玩了', '一套自動存錢的方式，反而讓你更自由'] },
+    lead:    { n: '主見領導', love: ['示弱、依賴別人，就是輸了', '讓對方照顧你，不會讓你變小'], work: ['事情要照我的方式才會對', '放手讓別人做，你才有空做只有你能做的事'], money: ['什麼都要自己扛', '找對的人一起賺、一起管錢，你會走得更遠'] },
+    wealth:  { n: '經營資源', love: ['關係要對等、要划算', '愛不一定要算清楚，多給一點，常換來很深的信任'], work: ['沒有回報的事不值得做', '有些投資一時看不到回報，卻是你未來的底氣'], money: ['錢永遠不夠，要一直賺', '先定義「夠了」是多少，你才會開始享受賺到的錢'] }
   };
   var QUESTIONS_ADULT = JSON.parse(JSON.stringify(QUESTIONS));
   var QUESTIONS_MINOR = {   // 未滿 18 歲：不談換工作、正緣時機、金錢
@@ -4039,8 +4073,9 @@
   function applyAgeQ() {   // 每次排盤依年齡換題目文字
     QUESTIONS = JSON.parse(JSON.stringify(QUESTIONS_ADULT));
     if (isMinor()) Object.keys(QUESTIONS_MINOR).forEach(function (k) { Object.assign(QUESTIONS[k], QUESTIONS_MINOR[k]); });
+    if (QID && !qAvail(QID)) { var a = areaOf(QID); setQ(a && areas()[a][0] || 'self'); }   // 未成年沒有的題目 → 換成同主題可以問的
   }
-  var QID = (function () { var m = location.search.match(/[?&]q=(self|job|love|money|pattern|custom)/); if (m) return m[1]; try { return localStorage.getItem('chart-q') || ''; } catch (e) { return ''; } })();
+  var QID = (function () { var m = location.search.match(/[?&]q=(self|job|love|money|pattern|custom|couple|wbelief|grow|startup|mbelief|earn)\b/); if (m) return m[1]; try { return localStorage.getItem('chart-q') || ''; } catch (e) { return ''; } })();
   function setQ(id) {
     QID = id || ''; try { localStorage.setItem('chart-q', QID); } catch (e) {}
     document.querySelectorAll('#qpick [data-q]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-q') === QID && (QID || b.classList.contains('qp-none'))); });
@@ -4084,6 +4119,18 @@
     };
     var pyTheme = function (y) { var n = nuOf(y); return n ? { n: n.personalYear.number, t: T.personalYear[n.personalYear.number].theme } : null; };
     var flowGods = function (y) { var r = bz && safe(function () { return Bazi.calculate(b, { year: y }).flow[0]; }); return r ? [r.stemGod, r.branchGod] : []; };
+    var belief = function (area) {   // 這個主題裡最多系統提到的特質 → 對應的信念
+      var asp = ((L.syn && L.syn.aspects) || []).filter(function (a) { return a.id === area; })[0]; if (!asp) return null;
+      var k = asp.shared.map(function (x) { return x.tag; }).concat(asp.top || []).filter(function (t) { return BELIEF[t]; })[0]; if (!k) return null;
+      var sh = asp.shared.filter(function (x) { return x.tag === k; })[0];
+      return { n: BELIEF[k].n, b: BELIEF[k][area][0], r: BELIEF[k][area][1], sys: sh ? sh.systems : [] };
+    };
+    var beliefMain = function (area, where) {
+      var bf = belief(area); if (!bf) return '';
+      out.ev = bf.sys.length ? [bf.sys.join('、') + ' 都提到你的「' + bf.n + '」'] : ['你的「' + bf.n + '」特質'];
+      return where + '，你最容易被這個想法卡住：<b>「' + bf.b + '」</b><br>它來自你很強的「' + bf.n + '」，本來是優點，用過頭就變成限制。鬆開它的方向：' + bf.r + '。';
+    };
+    var tensionRow = function () { var t = P.tension; return t ? ['你身上的兩面：' + t.title, t.text] : null; };
     if (id === 'self') {
       out.main = P.title ? '你是<b>' + P.title + '</b>。' + ((P.paragraphs || [])[0] || '') : '你的命盤需要至少兩個系統，才能整理出「你是怎樣的人」。';
       if (P.keywords) out.ev = [P.keywords.join('・')];
@@ -4140,6 +4187,57 @@
       out.main = why.length ? why.slice(0, 2).join('；') + '。' : '你的盤沒有明顯的破財結構，存不了錢多半和習慣、環境有關，用固定的自動存錢最有效。';
       var wz = zwPlain('財帛', 'wealth'); if (wz) out.subs.push(['紫微看你的金錢模式（財帛宮 ' + wz.label + '）', wz.text]);
       var p0 = pyTheme(Y0); if (p0) out.subs.push([(Y0 > Y ? '明年（' : '今年（') + Y0 + '）', '生命靈數流年 ' + p0.n + '：' + p0.t]);
+    } else if (id === 'pattern' && !isMinor() && belief('love')) {
+      out.main = beliefMain('love', '在感情裡');
+      var tr = tensionRow(); if (tr) out.subs.push(tr);
+      loveRows().forEach(function (x) { out.subs.push([x[0].replace('適合你的人', '你容易被吸引、也合得來的人'), x[1]]); });
+    } else if (id === 'couple') {
+      var bfl = belief('love'), mo2 = planet('moon');
+      out.main = (line('love').text ? line('love').text + ' ' : '') + (mo2 && signStyle(mo2) ? '你最需要的是<b>' + signStyle(mo2) + '</b>的那種安全感。' : '') + (bfl ? '和伴侶卡住的時候，留意自己是不是又被「' + bfl.b + '」這個想法牽著走。' : '');
+      if (!out.main) out.main = '你在關係裡的需要，要多看幾個系統對照，完整答案會一個一個幫你整理。';
+      loveRows().forEach(function (x) { out.subs.push([x[0].replace('適合你的人', '你們最合得來的樣子'), x[1]]); });
+      var pc = pyTheme(Y0); if (pc) out.subs.push([(Y0 > Y ? '明年（' : '今年（') + Y0 + '）的關係節奏', '生命靈數流年 ' + pc.n + '：' + pc.t]);
+    } else if (id === 'wbelief') {
+      out.main = beliefMain('work', '在工作上') || (line('work').text || '你的工作天賦，需要多看幾個系統對照。');
+      if (line('work').text) out.subs.push(['你的天賦', line('work').text]);
+      var cz2 = zwPlain('官祿', 'career'); if (cz2) out.subs.push(['紫微看你的事業方向（官祿宮 ' + cz2.label + '）', cz2.text]);
+      var tr2 = tensionRow(); if (tr2) out.subs.push(tr2);
+    } else if (id === 'grow') {
+      var cz3 = zwPlain('官祿', 'career'), bfw = belief('work');
+      out.main = (line('work').text || '') + (cz3 ? ' 在現在的位置，' + cz3.text.replace(/^適合/, '最能發揮的是') + '。' : '');
+      if (!out.main.trim()) out.main = '你的工作天賦，需要多看幾個系統對照，完整答案會一個一個幫你整理。';
+      var p2 = pyTheme(Y + 1); if (p2) out.subs.push(['明年（' + (Y + 1) + '）', '生命靈數流年 ' + p2.n + '：' + p2.t]);
+      if (bfw) out.subs.push(['小心這個想法', '「' + bfw.b + '」→ ' + bfw.r]);
+    } else if (id === 'startup') {
+      var sc = 0, rs = [];
+      var hd = has('hd') ? safe(function () { var h = HumanDesign.calculate(b); return h.unknownTime ? null : h; }) : null;
+      var hdn = hd ? ((X.hd.types || {})[hd.type] || {}).name || '' : '';
+      if (hdn === '顯示者') { sc += 2; rs.push('人類圖是顯示者：天生適合自己發起、開創'); }
+      else if (hdn === '投射者') { rs.push('人類圖是投射者：被邀請、當顧問或接案，比從零硬衝更順'); }
+      else if (hdn === '顯示生產者') { sc += 1; rs.push('人類圖是顯示生產者：做有熱情的事、多線並行，適合斜槓'); }
+      else if (hdn === '生產者') { rs.push('人類圖是生產者：找到真心喜歡的事，在哪裡都能做得很久'); }
+      var ks = palaceStars('官祿'); if (ks.some(function (x) { return ['七殺', '破軍', '紫微', '貪狼'].indexOf(x) !== -1; })) { sc += 1; rs.push('紫微官祿宮有' + ks.join('、') + '：有開創、自己做主的力量'); }
+      else if (ks.some(function (x) { return ['天同', '天相', '天府', '太陰', '天梁'].indexOf(x) !== -1; })) { sc -= 1; rs.push('紫微官祿宮有' + ks.join('、') + '：在穩定的組織裡更能發揮'); }
+      if (bz) { var gs = []; bz.pillars.forEach(function (pp) { if (!pp.unknown) { gs.push(pp.tenGod); pp.hidden.forEach(function (h) { gs.push(h.tenGod); }); } });
+        var c2 = function (a2) { return gs.filter(function (x) { return a2.indexOf(x) !== -1; }).length; };
+        if (c2(['七殺', '偏財']) >= 2) { sc += 1; rs.push('八字七殺、偏財明顯：敢衝、對機會敏感'); }
+        if (c2(['正官', '正印']) >= 3) { sc -= 1; rs.push('八字正官、正印多：重視制度和安全感'); } }
+      out.main = sc >= 2 ? '你的盤偏向<b>自己開創</b>：當自己的老闆、帶自己的團隊，比較不會覺得被綁住。' : sc <= -1 ? '你的盤偏向<b>在組織裡發揮</b>：有舞台、有制度的地方，你最能做出成績；想做自己的事，可以先從副業開始。' : '你的盤是<b>兩邊都可以</b>：比較適合「上班＋副業／接案」先試水溫，等累積夠了再決定要不要全職。';
+      out.ev = rs.map(function (x) { return x.split('：')[0]; });
+      rs.forEach(function (x) { var i2 = x.indexOf('：'); out.subs.push([x.slice(0, i2), x.slice(i2 + 1)]); });
+    } else if (id === 'mbelief' || id === 'earn') {
+      var bfm = belief('money'), wz2 = zwPlain('財帛', 'wealth'), mo3 = qAnswer('money');
+      if (id === 'mbelief') {
+        out.main = beliefMain('money', '和錢的關係裡') || mo3.main;
+        out.subs.push(['你花錢的樣子', mo3.main.replace(/<[^>]+>/g, '')]);
+        if (wz2) out.subs.push(['紫微看你的金錢模式（財帛宮 ' + wz2.label + '）', wz2.text]);
+      } else {
+        out.main = (wz2 ? '<b>' + wz2.text + '</b>。' : '') + (line('money').text ? line('money').text : '');
+        if (!out.main) out.main = '你的財運需要多看幾個系統對照，完整答案會一個一個幫你整理。';
+        if (line('work').text) out.subs.push(['你的天賦怎麼變成收入', line('work').text]);
+        var p3 = pyTheme(Y + 1); if (p3) out.subs.push(['明年（' + (Y + 1) + '）', '生命靈數流年 ' + p3.n + '：' + p3.t]);
+        if (bfm) out.subs.push(['小心這個想法', '「' + bfm.b + '」→ ' + bfm.r]);
+      }
     } else if (id === 'pattern') {
       var t = L.syn && L.syn.tensions && L.syn.tensions[0];
       out.main = (line('love').text ? line('love').text + ' ' : '') + (t ? '而你身上有一個拉扯：<b>' + t.a.name + '</b>和<b>' + t.b.name + '</b>同時在拉你，' + t.text : '');
@@ -4150,8 +4248,8 @@
     }
     return out;
   }
-  var Q_ORDER = ['self', 'love', 'job', 'money', 'pattern'];
-  function qList() { return Q_ORDER.filter(function (k) { return !(k === 'money' && LAST && LAST.age < 18); }); }
+  function qList() { var A = areas(); return ['self'].concat(['love', 'work', 'money'].filter(function (a) { return A[a].length; }).map(function (a) { return A[a][0]; })); }
+  function qDone(k, seen) { var a = areaOf(k); return (a ? areas()[a] : [k]).some(function (x) { return seen[x]; }); }
   function qSeenKey() { var rid = fbChartKey(); return rid ? 'chart-qseen|' + rid : ''; }
   function qSeen() { try { return JSON.parse(localStorage.getItem(qSeenKey()) || '{}') || {}; } catch (e) { return {}; } }
   function qMarkSeen(id) { var o = qSeen(); if (o[id]) return; o[id] = 1; try { localStorage.setItem(qSeenKey(), JSON.stringify(o)); } catch (e) {} }
@@ -4159,7 +4257,7 @@
   function leadCard() {
     qMarkSeen(QID);
     if (leadOk() || isMinor()) return '';
-    var seen = qSeen(), n = qList().filter(function (k) { return seen[k]; }).length;
+    var seen = qSeen(), n = qList().filter(function (k) { return qDone(k, seen); }).length;
     if (n < 2) return '';
     return '<form class="lc-form" novalidate><b>📩 留下 Email，送你 NT$100 折扣碼</b><span>主題包、全選都能用；還會收到 5 句「讓 AI 越聊越懂你」的追問句</span>' +
       '<input type="email" class="lc-email" placeholder="你的 Email" autocomplete="email"><label class="scm-ok"><input type="checkbox" class="lc-agree" checked> 我同意收到 Jasmine 寄來的命盤相關 Email，隨時可以取消</label><div class="scm-err lc-err"></div><button type="submit" class="btn">送我折扣碼</button></form>';
@@ -4180,24 +4278,24 @@
   });
   function qNextBlock() {
     qMarkSeen(QID);
-    var seen = qSeen(), list = qList(), n = list.filter(function (k) { return seen[k]; }).length;
-    var rest = list.filter(function (k) { return !seen[k]; }), nx = rest[0];
-    var dots = list.map(function (k) { return '<i class="' + (seen[k] ? 'on' : '') + (k === QID ? ' cur' : '') + '" title="' + QUESTIONS[k].q + '">' + QUESTIONS[k].icon + '</i>'; }).join('');
+    var seen = qSeen(), list = qList(), n = list.filter(function (k) { return qDone(k, seen); }).length;
+    var rest = list.filter(function (k) { return !qDone(k, seen); }), nx = rest[0];
+    var dots = list.map(function (k) { return '<i class="' + (qDone(k, seen) ? 'on' : '') + ((areaOf(k) ? areaOf(k) === areaOf(QID) : k === QID) ? ' cur' : '') + '" title="' + QUESTIONS[k].q + '">' + QUESTIONS[k].icon + '</i>'; }).join('');
     var html = '<div class="qn"><div class="qn-top"><span>你已經問了 <b>' + n + '／' + list.length + '</b> 題</span><span class="qn-dots">' + dots + '</span></div>';
     if (nx) html += '<button type="button" class="btn qn-next" data-qswitch="' + nx + '">下一題：' + QUESTIONS[nx].q + ' →</button>' +
       (rest.length > 1 ? '<div class="qn-more">' + rest.slice(1).map(function (k) { return '<button type="button" data-qswitch="' + k + '">' + QUESTIONS[k].icon + ' ' + QUESTIONS[k].q + '</button>'; }).join('') + '</div>' : '');
     if (n >= Math.min(4, list.length) && !isMinor()) {
       var used = {}; Object.keys(Q_FAQ).forEach(function (k) { used[Q_FAQ[k]] = 1; });
-      var extra = FAQ.map(function (q, i) { return { q: q.replace('今年', (LAST ? LAST.nowYear + 1 : '') + ' 年'), i: i }; }).filter(function (x) { return !used[x.i] && !(LAST && LAST.age < 18 && (x.i === 0 || x.i === 2)); });
+      var extra = FAQ.map(function (q, i) { return { q: q.replace('今年', (LAST ? LAST.nowYear + 1 : '') + ' 年'), i: i }; }).filter(function (x) { return !used[x.i] && !(isMinor() && FAQ_MINOR_NO.indexOf(x.i) !== -1); });
       var one = (SHOP.qPrice || {}).one || 199;
       html += '<div class="qx"><div class="qx-h">' + (nx ? '' : '免費的問題都看完了！') + '還有這些問題，六個系統也能回答你</div><p class="qx-s">每題 NT$' + one + '：專屬 AI 指令＋解鎖碼，LINE 傳給你，貼給 AI 就有完整答案</p>' +
         extra.map(function (x) { return '<div class="qx-item"><span>🔒 ' + x.q + '</span><button type="button" class="pk-add qx-buy" data-pack="one" data-qi="' + x.i + '" data-label="NT$' + one + ' 拿指令">NT$' + one + ' 拿指令</button></div>'; }).join('') +
-        '<div class="qx-all"><span>想一次看完全部 10 題＋所有主題？</span><button type="button" class="btn pk-add" data-pack="all" data-label="全選 NT$' + SHOP.allPrice + '">全選 NT$' + SHOP.allPrice + '</button></div></div>';
+        '<div class="qx-all"><span>想一次看完全部 ' + FAQ.length + ' 題＋所有主題？</span><button type="button" class="btn pk-add" data-pack="all" data-label="全選 NT$' + SHOP.allPrice + '">全選 NT$' + SHOP.allPrice + '</button></div></div>';
     }
     return html + '</div>';
   }
   function qChips(cur) {
-    return '<div class="qa-chips">' + Object.keys(QUESTIONS).filter(function (k) { return k !== cur && !(k === 'money' && LAST && LAST.age < 18); }).map(function (k) {
+    return '<div class="qa-chips">' + qList().concat(['custom']).filter(function (k) { return k !== cur; }).map(function (k) {
       return '<button type="button" data-qswitch="' + k + '"><i>' + QUESTIONS[k].icon + '</i>' + QUESTIONS[k].q + '</button>'; }).join('') + '</div>';
   }
   function qPicker() {   // 一開始沒選題：結果頁上方給一個小選單，點了直接出答案
@@ -4284,8 +4382,9 @@
     var a; try { a = qAnswer(QID); } catch (e) { return ''; }
     var sb = QID === 'self' ? selfBody() : '';
     var price = SHOP.qPrice || { one: 199, three: 499 };
-    var sub2 = (QID === 'love' || QID === 'pattern') ? '<div class="qa-sub2"><button type="button" data-qswitch="love" class="' + (QID === 'love' ? 'on' : '') + '">' + (isMinor() ? '♡ 喜歡一個人' : '♡ 正緣') + '</button><button type="button" data-qswitch="pattern" class="' + (QID === 'pattern' ? 'on' : '') + '">' + (isMinor() ? '∞ 人際模式' : '∞ 感情模式') + '</button></div>' : '';
-    return '<section class="qa no-print" id="qa" data-pane="summary"><div class="qa-k">你問的是</div><div class="qa-q">' + Q.q + '</div>' + sub2 +
+    var mem = areaOf(QID) ? areas()[areaOf(QID)] : [];
+    var sub2 = mem.length > 1 ? '<div class="qa-sub2"><span>' + (isMinor() ? '想看哪一個？' : '你現在的狀況？') + '</span>' + mem.map(function (k) { return '<button type="button" data-qswitch="' + k + '" class="' + (QID === k ? 'on' : '') + '">' + ((isMinor() && CHIP_MINOR[k]) || CHIP[k]) + '</button>'; }).join('') + '</div>' : '';
+    return '<section class="qa no-print" id="qa" data-pane="summary">' + sub2 + '<div class="qa-k">你問的是</div><div class="qa-q">' + Q.q + '</div>' +
       (sb || ('<div class="qa-main"><div style="font-size:12px;color:#8A6A3A;margin-bottom:2px">命盤怎麼說</div>' + a.main +
         (a.ev.length ? '<div class="qa-ev">依據：' + a.ev.map(esc).join('｜') + '</div>' : '') + '</div>' +
       (a.subs.length ? '<div class="qa-sub">' + a.subs.map(function (x) { return '<div><span>' + esc(x[0]) + '</span>' + esc(x[1]) + '</div>'; }).join('') + '</div>' : ''))) +
@@ -4296,9 +4395,9 @@
       (function () { var tid = topicId(), T0 = topicDef(tid), ti = topicItems(tid);
         return '<div class="qa-buy" id="qaBuy" hidden><details class="qb-sample"><summary>👀 看範例：完整答案長什麼樣子</summary><div class="qbs-body"><p class="qbs-note">以「我的正緣是什麼樣子？」為例，用虛構的示範人物跑出來的格式。你的答案會依你自己的命盤寫。</p><h4>一句話結論</h4><p>你的正緣是一個「穩穩的、懂得照顧細節」的人，接下來兩年是緣分比較活躍的時候。</p><h4>六個系統各自怎麼說</h4><ul><li><b>紫微斗數</b>：夫妻宮太陰，適合溫柔細心、很顧家的人</li><li><b>西洋占星</b>：金星金牛座，你愛人的方式是穩定、慢慢來</li><li><b>八字</b>：流年見官星，認真的對象比較容易出現</li><li><b>生命靈數</b>：流年 6，是關係和承諾的一年</li><li><b>印度占星</b>、<b>人類圖</b>：各自一段（略）</li></ul><h4>共同點（最可信）</h4><p>三個系統都說：你要的不是轟轟烈烈，而是「被細心接住」的安全感。</p><h4>不同點（你身上的兩面）</h4><p>八字說你需要空間，紫微說你很需要陪伴，兩個都是真的你……</p><h4>時機・三個建議</h4><p>（依你的流年、流月列出最值得留意的月份，和這週就能做的三件事）</p></div></details><div class="qb-what"><b>你會收到什麼？</b><span>' + (isMinor() ? '專屬的' : '專屬這一題的') + ' <b>AI 指令＋解鎖碼</b>，在官方 LINE 傳給你（通常當天）。回到網站輸入解鎖碼、複製完整命盤資料，和指令一起貼到 ChatGPT、Claude 或 Gemini，就會得到「六個系統一起回答」的完整答案。</span></div>' + (isMinor() ? '<p class="qa-minor">未滿 18 歲想購買，請先和爸爸媽媽或監護人討論，由他們陪你一起購買。</p>' : '') + (Q_FAQ[QID] != null && !isMinor() ? '<div class="qb-opt"><div class="qb-h"><b>只買這一題</b><span>NT$' + price.one + '</span></div><p>「' + Q.q + '」的 AI 指令＋這一題專用的解鎖碼，回答上面鎖住的 3 件事</p><button type="button" class="btn line pk-add" data-pack="one" data-qi="' + Q_FAQ[QID] + '" data-label="選這一題">選這一題</button></div>' : '') +
           '<div class="qb-opt qb-best"><i class="pk-badge">推薦</i><div class="qb-h"><b>' + T0.name + '</b><span>NT$' + SHOP.topicPrice + '</span></div><p>' + T0.why + '。' + (Q_FAQ[QID] != null && !isMinor() ? '包含這一題，再加：' : '包含：') + '</p><ul>' +
-            ti.filter(function (x) { return isMinor() || x.name.indexOf(Q.q.slice(0, 6)) < 0; }).map(function (x) { return '<li>' + x.name.replace('常見問題：', '') + '</li>'; }).join('') + '</ul>' +
+            ti.filter(function (x) { return isMinor() || x.qi == null || x.qi !== Q_FAQ[QID]; }).map(function (x) { return '<li>' + x.name.replace('常見問題：', '') + '</li>'; }).join('') + '</ul>' +
             '<p class="pk-key">🔑 再送<b>解鎖碼</b>：完整命盤資料可以問任何自己的問題，不限次數（單買一題沒有）</p><p class="qb-avg">' + ti.length + ' 份平均每份 NT$' + Math.round(SHOP.topicPrice / ti.length) + '' + (isMinor() ? '' : '（單題一題 NT$' + price.one + '）') + '</p><button type="button" class="btn pk-add" data-pack="topic" data-topic="' + esc(topicDef(topicId()).name) + '" data-label="選這個方案">選這個方案</button></div>' +
-          (isMinor() ? '' : '<div class="qb-opt"><div class="qb-h"><b>全選 12 份</b><span>NT$' + SHOP.allPrice + '</span></div><p>所有主題＋6 個系統的深度解讀＋10 個常見問題</p><button type="button" class="btn line pk-add" data-pack="all" data-label="選這個方案">選這個方案</button></div>') +
+          (isMinor() ? '' : '<div class="qb-opt"><div class="qb-h"><b>全選 12 份</b><span>NT$' + SHOP.allPrice + '</span></div><p>所有主題＋6 個系統的深度解讀＋' + FAQ.length + ' 個常見問題</p><button type="button" class="btn line pk-add" data-pack="all" data-label="選這個方案">選這個方案</button></div>') +
           '<p style="font-size:12px;color:var(--muted);margin:4px 0 0">選好會帶你到購買清單，一鍵傳到官方 LINE。送出訂單即表示同意<a href="buy/#refund" target="_blank" rel="noopener">購買說明與退款政策</a>。</p></div>'; })() + leadCard() + qNextBlock() + '</section>';
   }
   document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('.qs-two'); if (t) t.classList.toggle('open'); });
