@@ -4420,6 +4420,7 @@
   };
   var GIFT_AREA = { '命宮': 'self', '福德宮': 'self', '疾厄宮': 'self', '遷移宮': 'self', '父母宮': 'self', '田宅宮': 'self', '夫妻宮': 'love', '子女宮': 'love', '交友宮': 'love', '兄弟宮': 'love', '官祿宮': 'work', '財帛宮': 'work' };
   var PAL_PLAIN = { '命宮': '命宮（你自己）', '福德宮': '福德宮（心情）', '疾厄宮': '疾厄宮（身體）', '遷移宮': '遷移宮（外出和變動）', '父母宮': '父母宮（長輩、主管）', '田宅宮': '田宅宮（家）', '夫妻宮': '夫妻宮（伴侶）', '子女宮': '子女宮（孩子、桃花）', '交友宮': '交友宮（朋友、同事）', '兄弟宮': '兄弟宮（手足、好朋友）', '官祿宮': '官祿宮（工作）', '財帛宮': '財帛宮（錢）' };
+  var GIFT_SHOW_UGLY = false;   // 改成 true 會恢復「包裝比較醜的禮物」（化忌／歲運並臨）
   var GIFT_UGLY = { self: '更清楚自己的界線，和真正需要的是什麼', love: '在關係裡說真話的勇氣，留下來的人會更真', work: '看清楚哪裡在漏、哪裡不適合你，把方向調回自己要的' };
   function giftAnswer(L, b, has, safe, bz, zw, belief, loveRows, out) {
     var GY = GIFT_Y, minor = isMinor(), female = b.gender !== 'M';
@@ -4465,6 +4466,7 @@
     if (hua.ji && hua.ji.area) { ugly = hua.ji.area; G[ugly].bad = '紫微流年化忌入' + PAL_PLAIN[hua.ji.pal] + '：這一塊容易有卡住、反覆、要多花心力的感覺'; }
     if (sui) { var w2 = ugly || 'self'; G[w2].bad = (G[w2].bad ? G[w2].bad + '；' : '') + '八字歲運並臨（流年和大運都是' + fl.ganzhi + '）：這一年的起伏會被放大，好壞都更明顯'; ugly = w2; }
     if (minor && ugly === 'love') ugly = '';   // 未成年不放感情的壞消息
+    if (!GIFT_SHOW_UGLY) ugly = '';   // 2026-12-04 Jasmine：先只寫正面的禮物
     if (ugly) G[ugly].ugly = GIFT_UGLY[ugly];
     var tags = { self: '自我', love: minor ? '人際與友情' : '感情與人際', work: minor ? '學業' : '工作與金錢' };
     out.gifts = ['self', 'love', 'work'].map(function (k) { var g = G[k]; return { k: k, tag: tags[k], name: g.name, why: g.why, how: g.how, bad: k === ugly ? g.bad : '', ugly: k === ugly ? g.ugly : '' }; });
