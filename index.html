@@ -40,15 +40,50 @@
   :root {
     --paper: #F7F3EC; --paper-2: #EFE8DC; --ink: #2B2622; --ink-2: #4A433D;
     --accent: #8C6A2F; --accent-2: #B48C48; --accent-grad: linear-gradient(135deg, #BC9450 0%, #9B7535 55%, #86642A 100%);
+    --sky: #0E1426; --sky-2: #16203A; --star-gold: #C9A86A; --star-cream: #F4E8CC;
     --muted: #8A8076; --line: #DED4C4; --gold: #A88550; --gold-soft: #CDB78F; --red: #A85A4A;
     --serif: "Noto Serif TC", "Songti TC", "STSong", serif;
     --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.85; letter-spacing: .02em; }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 32px 24px 80px; }
-  @media (max-width: 560px) { .wrap { padding: 24px 16px 64px; } }
+  body { margin: 0; background: var(--sky); color: var(--ink); font-family: var(--sans); font-size: 16px; line-height: 1.85; letter-spacing: .02em; }
+  .wrap { position: relative; isolation: isolate; max-width: 860px; margin: -34px auto 0; padding: 32px 24px 80px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cg fill='none' stroke='%23B8955A' stroke-width='.6' opacity='.28'%3E%3Ccircle cx='430' cy='430' r='170' stroke-dasharray='1 5'/%3E%3Ccircle cx='430' cy='430' r='120' stroke-dasharray='1 5'/%3E%3Cpath d='M60 90 L105 70 L150 104 L176 62 L226 84'/%3E%3Cpath d='M300 210 L330 250 L322 300 L362 322 M330 250 L380 238'/%3E%3C/g%3E%3Cg fill='%23B8955A'%3E%3Ccircle cx='60' cy='90' r='1.8'/%3E%3Ccircle cx='105' cy='70' r='1.4'/%3E%3Ccircle cx='150' cy='104' r='2'/%3E%3Ccircle cx='176' cy='62' r='1.3'/%3E%3Ccircle cx='226' cy='84' r='1.6'/%3E%3Ccircle cx='300' cy='210' r='1.5'/%3E%3Ccircle cx='330' cy='250' r='2.1'/%3E%3Ccircle cx='322' cy='300' r='1.3'/%3E%3Ccircle cx='362' cy='322' r='1.7'/%3E%3Ccircle cx='380' cy='238' r='1.2'/%3E%3C/g%3E%3Cg fill='%23B8955A' opacity='.55'%3E%3Ccircle cx='236' cy='448' r='1.5' opacity='0.51'/%3E%3Ccircle cx='404' cy='243' r='1.2' opacity='0.40'/%3E%3Ccircle cx='305' cy='102' r='0.8' opacity='0.49'/%3E%3Ccircle cx='248' cy='327' r='1.5' opacity='0.49'/%3E%3Ccircle cx='53' cy='233' r='1.0' opacity='0.29'/%3E%3Ccircle cx='280' cy='419' r='0.7' opacity='0.43'/%3E%3Ccircle cx='207' cy='498' r='1.2' opacity='0.45'/%3E%3Ccircle cx='320' cy='337' r='0.8' opacity='0.44'/%3E%3Ccircle cx='430' cy='275' r='0.7' opacity='0.27'/%3E%3Ccircle cx='102' cy='455' r='0.8' opacity='0.43'/%3E%3Ccircle cx='403' cy='242' r='1.0' opacity='0.38'/%3E%3Ccircle cx='436' cy='105' r='1.5' opacity='0.32'/%3E%3Ccircle cx='155' cy='260' r='0.7' opacity='0.45'/%3E%3Ccircle cx='239' cy='340' r='1.0' opacity='0.37'/%3E%3Ccircle cx='287' cy='514' r='0.7' opacity='0.46'/%3E%3Ccircle cx='166' cy='393' r='0.8' opacity='0.40'/%3E%3Ccircle cx='20' cy='40' r='1.5' opacity='0.48'/%3E%3Ccircle cx='210' cy='60' r='1.0' opacity='0.37'/%3E%3Ccircle cx='495' cy='13' r='0.7' opacity='0.31'/%3E%3Ccircle cx='479' cy='471' r='0.7' opacity='0.39'/%3E%3Ccircle cx='506' cy='367' r='1.2' opacity='0.38'/%3E%3Ccircle cx='294' cy='327' r='0.8' opacity='0.48'/%3E%3Ccircle cx='143' cy='177' r='0.7' opacity='0.34'/%3E%3Ccircle cx='12' cy='498' r='1.2' opacity='0.48'/%3E%3Ccircle cx='65' cy='73' r='0.8' opacity='0.46'/%3E%3Ccircle cx='10' cy='35' r='1.2' opacity='0.49'/%3E%3Ccircle cx='95' cy='354' r='1.5' opacity='0.31'/%3E%3Ccircle cx='265' cy='102' r='0.8' opacity='0.38'/%3E%3Ccircle cx='201' cy='64' r='1.2' opacity='0.38'/%3E%3Ccircle cx='113' cy='5' r='1.0' opacity='0.51'/%3E%3Ccircle cx='504' cy='416' r='1.5' opacity='0.34'/%3E%3Ccircle cx='458' cy='15' r='0.8' opacity='0.31'/%3E%3Ccircle cx='514' cy='442' r='1.5' opacity='0.44'/%3E%3Ccircle cx='56' cy='26' r='0.8' opacity='0.31'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 520px 520px, radial-gradient(ellipse 120% 60% at 50% 0%, #FBF7EF, var(--paper) 70%); border-radius: 22px 22px 0 0; box-shadow: 0 -12px 40px rgba(0,0,0,.35); }
+  @media (min-width: 900px) { .wrap { border-radius: 22px; margin-bottom: 48px; } }
+  /* ===== 星空主題：夜空（古典星圖）＋深空亮點 ===== */
+
+  /* 流星：偶爾劃過，在文字和卡片後面 */
+  .meteors { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+  .meteors i { position: absolute; width: 150px; height: 1.6px; border-radius: 2px; opacity: 0; transform-origin: 0 50%;
+    background: linear-gradient(90deg, rgba(232,200,135,0), rgba(232,200,135,.55) 70%, #FFF3D6); box-shadow: 0 0 6px rgba(255,220,160,.55);
+    animation: meteor var(--t, 13s) linear infinite; animation-delay: var(--dl, 2s); }
+  .meteors i:nth-child(1) { top: 8%; left: 78%; --t: 11s; --dl: 1.5s; }
+  .meteors i:nth-child(2) { top: 34%; left: 96%; --t: 17s; --dl: 6s; }
+  .meteors i:nth-child(3) { top: 58%; left: 72%; --t: 23s; --dl: 12s; }
+  @keyframes meteor { 0% { opacity: 0; transform: rotate(150deg) translateX(0); } 1% { opacity: 1; } 6% { opacity: 0; transform: rotate(150deg) translateX(460px); } 100% { opacity: 0; transform: rotate(150deg) translateX(460px); } }
+  @media (prefers-reduced-motion: reduce) { .meteors { display: none; } }
+  #sky { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; }
+  .sky-hero { position: relative; overflow: hidden; color: var(--star-cream); text-align: center; padding: 18px 16px 56px; isolation: isolate; }
+  .sky-hero .neb { position: absolute; border-radius: 50%; filter: blur(42px); opacity: .5; mix-blend-mode: screen; z-index: -1; pointer-events: none; }
+  .sky-hero .n1 { width: 420px; height: 300px; left: calc(50% - 520px); top: -40px; background: radial-gradient(circle, rgba(214,72,160,.8), rgba(110,50,170,.35) 55%, transparent 72%); }
+  .sky-hero .n2 { width: 380px; height: 340px; left: calc(50% + 140px); top: 40px; background: radial-gradient(circle, rgba(40,170,200,.7), rgba(40,70,170,.3) 55%, transparent 72%); }
+  .sky-hero .n3 { width: 300px; height: 200px; left: calc(50% - 150px); top: 170px; background: radial-gradient(circle, rgba(240,150,70,.4), transparent 70%); }
+  @media (max-width: 560px) { .sky-hero .n1 { left: -170px; } .sky-hero .n2 { left: auto; right: -200px; } }
+  .sky-chart { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: .32; pointer-events: none; }
+  .sky-chart * { fill: none; stroke: var(--star-gold); stroke-width: .7; }
+  .sky-chart .d circle { fill: #E9D3A2; stroke: none; }
+  .sky-saturn { position: absolute; width: 104px; right: max(14px, calc(50% - 400px)); bottom: 46px; color: var(--star-gold); opacity: .9; }
+  .sky-moon { position: absolute; width: 30px; left: max(18px, calc(50% - 380px)); top: 28px; color: var(--star-gold); }
+  .sky-hero .app-head { padding: 26px 0 18px; }
+  .sky-hero .app-head .eyebrow { color: var(--star-gold); }
+  .sky-hero .app-title { color: var(--star-cream); text-shadow: 0 0 26px rgba(150,120,255,.35); }
+  .sky-hero .app-title a:hover { color: #fff; }
+  .sky-hero .app-title::before, .sky-hero .app-title::after { color: var(--star-gold); }
+  .sky-hero .app-sub { color: #CDBF9F; }
+  body.has-result .sky-hero { padding-bottom: 46px; }
+  body.has-result .sky-hero .app-sub, body.has-result .sky-saturn { display: none; }
+  @media (max-width: 560px) { .sky-saturn { width: 76px; bottom: 40px; opacity: .7; } .sky-hero .app-title { font-size: 30px; } }
+  @media (max-width: 560px) { .wrap { padding: 24px 16px 64px; border-radius: 18px 18px 0 0; } }
 
   /* 輸入 */
   .controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-areas: "name name gender gender" "birth birth time place"; gap: 18px 24px; align-items: start; }
@@ -175,6 +210,16 @@
   .qa-other { margin-top: 14px; padding-top: 12px; border-top: 1px dotted var(--gold-soft); }
   .qa-other > span { display: block; font-size: 12.5px; color: #8A6A3A; margin-bottom: 6px; }
   .qa-mini { padding: 14px; }
+  .gf-space { position: relative; overflow: hidden; isolation: isolate; margin: 0 -2px; padding: 18px 10px 16px; border-radius: 16px; color: var(--star-cream);
+    background: radial-gradient(ellipse 60% 50% at 12% 18%, rgba(214,72,160,.42), transparent 70%), radial-gradient(ellipse 55% 55% at 92% 70%, rgba(40,170,200,.35), transparent 72%), radial-gradient(ellipse 40% 30% at 50% 100%, rgba(240,150,70,.22), transparent 70%), linear-gradient(180deg, #0B1020, #141B33); }
+  .gf-space::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: .9;
+    background-image: radial-gradient(1px 1px at 12% 22%, #fff, transparent), radial-gradient(1px 1px at 28% 68%, #fff, transparent), radial-gradient(1.4px 1.4px at 44% 14%, #fff, transparent), radial-gradient(1px 1px at 63% 42%, #fff, transparent), radial-gradient(1.2px 1.2px at 78% 18%, #DDE6FF, transparent), radial-gradient(1px 1px at 88% 52%, #fff, transparent), radial-gradient(1px 1px at 6% 82%, #fff, transparent), radial-gradient(1.3px 1.3px at 36% 90%, #FFE9C4, transparent), radial-gradient(1px 1px at 56% 78%, #fff, transparent), radial-gradient(1px 1px at 94% 88%, #fff, transparent), radial-gradient(1px 1px at 20% 45%, rgba(255,255,255,.7), transparent), radial-gradient(1px 1px at 70% 92%, rgba(255,255,255,.7), transparent); }
+  .gf-space .gf-hero b { color: var(--star-cream); }
+  .gf-space .gf-y { color: var(--star-gold); }
+  .gf-space .gf-hint { color: #CDBF9F; }
+  .gf-space .gf-rule::before, .gf-space .gf-rule::after { background: rgba(201,168,106,.6); }
+  .gf-space .gf-rule i { border-color: var(--star-gold); }
+  .gf-space .gc-front { box-shadow: 0 0 0 1px rgba(201,168,106,.35), 0 10px 26px rgba(0,0,0,.45); }
   .gf-hero { text-align: center; padding: 10px 8px 2px; }
   .gf-y { display: block; font-size: 12px; letter-spacing: .4em; color: var(--gold); margin-right: -.4em; }
   .gf-hero b { display: block; font-family: var(--serif); font-weight: 600; font-size: 24px; letter-spacing: .1em; color: var(--ink); margin: 4px 0 8px; }
@@ -681,7 +726,60 @@
   .hub-t i { font-style: normal; width: 34px; height: 34px; border-radius: 50%; background: var(--pc); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; }
   .hub-t b { font-family: var(--serif); font-size: 15px; }
   .hub-t span { font-size: 11.5px; color: var(--ink-2); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+  /* ===== 星軌圖（取代九宮格） ===== */
+  .hub-orbit { position: relative; width: 100%; max-width: 420px; aspect-ratio: 1; margin: 0 auto; border-radius: 22px; overflow: hidden; isolation: isolate; color: var(--star-cream);
+    background: radial-gradient(circle at 50% 50%, rgba(255,226,170,.16), transparent 30%), radial-gradient(ellipse 60% 50% at 8% 8%, rgba(214,72,160,.3), transparent 70%), radial-gradient(ellipse 55% 55% at 95% 92%, rgba(40,170,200,.26), transparent 72%), linear-gradient(180deg, #141B33, #0B1020); }
+  .hub-orbit::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: .9; background-image: radial-gradient(1px 1px at 12% 22%, #fff, transparent), radial-gradient(1px 1px at 28% 68%, #fff, transparent), radial-gradient(1.4px 1.4px at 44% 6%, #fff, transparent), radial-gradient(1px 1px at 63% 42%, #fff, transparent), radial-gradient(1.2px 1.2px at 85% 16%, #DDE6FF, transparent), radial-gradient(1px 1px at 92% 55%, #fff, transparent), radial-gradient(1px 1px at 4% 82%, #fff, transparent), radial-gradient(1.3px 1.3px at 36% 95%, #FFE9C4, transparent), radial-gradient(1px 1px at 72% 88%, #fff, transparent), radial-gradient(1px 1px at 18% 40%, rgba(255,255,255,.6), transparent), radial-gradient(1px 1px at 58% 22%, rgba(255,255,255,.6), transparent); }
+  .orb-lines { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; fill: none; stroke: rgba(201,168,106,.5); stroke-width: .25; }
+  .hub-orbit .hub-t.orb { position: absolute; left: calc(50% + var(--x) * 35%); top: calc(50% + var(--y) * 35%); transform: translate(-50%, -50%); width: 28%; min-height: 0; padding: 0; gap: 2px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--star-cream); }
+  .hub-orbit .hub-t.orb:hover { transform: translate(-50%, -53%); box-shadow: none; }
+  .orb-ic { width: 46px; height: 46px; padding: 8px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 35% 30%, #2B3563, #0E1426 75%); box-shadow: 0 0 0 1px rgba(201,168,106,.6), 0 0 18px rgba(201,168,106,.22); transition: box-shadow .2s; }
+  .orb-ic .sky-ic { stroke: var(--star-gold); }
+  .orb-ic .sky-ic .f { fill: var(--star-gold); }
+  .hub-orbit .hub-t.orb b { font-family: var(--serif); font-size: 13.5px; font-weight: 600; letter-spacing: .06em; color: var(--star-cream); margin-top: 3px; }
+  .hub-orbit .hub-t.orb span { font-size: 10.5px; color: #CDBF9F; line-height: 1.35; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; -webkit-line-clamp: unset; }
+  .hub-orbit .hub-t.orb.off { opacity: .45; }
+  .hub-orbit .hub-t.orb.cur .orb-ic { box-shadow: 0 0 0 2px var(--star-gold), 0 0 24px rgba(201,168,106,.6); }
+  .hub-orbit .hub-t.orb.seen::after { top: -2px; right: calc(50% - 30px); width: 16px; height: 16px; line-height: 16px; font-size: 10px; background: var(--star-gold); color: #0E1426; }
+  .hub-orbit .hub-me { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 34%; aspect-ratio: 1; min-height: 0; padding: 8px; border-radius: 50%; gap: 2px;
+    background: radial-gradient(circle, rgba(255,232,180,.22), rgba(201,168,106,.1) 55%, transparent 72%); box-shadow: inset 0 0 0 1px rgba(201,168,106,.35); }
+  .hub-orbit .hub-me b { font-size: 14px; line-height: 1.4; color: #F4DBA6; }
+  .hub-orbit .hub-me em { font-style: normal; font-size: 10.5px; letter-spacing: .15em; color: var(--star-gold); margin-top: 2px; }
+  .orb-ai { font: inherit; display: flex; align-items: baseline; gap: 10px; width: 100%; max-width: 420px; margin: 12px auto 0; padding: 12px 16px; border: 0; border-top: 1px solid var(--gold-soft); border-bottom: 1px solid var(--gold-soft); background: none; cursor: pointer; color: var(--accent); text-align: left; }
+  .orb-ai span { font-family: var(--serif); font-weight: 600; font-size: 15px; letter-spacing: .08em; }
+  .orb-ai small { flex: 1; font-size: 12.5px; color: var(--muted); }
+  .orb-ai em { font-style: normal; }
+  @media (max-width: 400px) { .orb-ic { width: 40px; height: 40px; padding: 7px; } .hub-orbit .hub-t.orb b { font-size: 12.5px; } .hub-orbit .hub-me b { font-size: 12.5px; } }
+
+  /* ===== 「下一個」：一條小夜空 ===== */
+  .pane-nav .pn-card { --pc: var(--star-gold) !important; flex-direction: row; align-items: center; gap: 14px; padding: 14px 16px; border: 0; border-radius: 14px; color: var(--star-cream);
+    background: radial-gradient(ellipse 50% 90% at 0% 0%, rgba(214,72,160,.28), transparent 70%), radial-gradient(ellipse 50% 90% at 100% 100%, rgba(40,170,200,.22), transparent 72%), linear-gradient(180deg, #141B33, #0B1020); box-shadow: 0 8px 22px rgba(14,20,38,.18); }
+  .pane-nav .pn-card:hover { box-shadow: 0 12px 28px rgba(14,20,38,.28); }
+  .pane-nav .pn-card .pn-k { display: none; }
+  .pane-nav .pn-card .pn-main { flex: 1; }
+  .pane-nav .pn-card .pn-main i { width: 46px; height: 46px; padding: 8px; background: radial-gradient(circle at 35% 30%, #2B3563, #0E1426 75%); box-shadow: 0 0 0 1px rgba(201,168,106,.6); color: var(--star-gold); }
+  .pane-nav .pn-card .pn-main i .sky-ic { stroke: var(--star-gold); } .pane-nav .pn-card .pn-main i .sky-ic .f { fill: var(--star-gold); }
+  .pane-nav .pn-card .pn-main b { font-size: 18px; color: var(--star-cream); }
+  .pane-nav .pn-card .pn-main b small.pn-star { display: block; font-family: var(--sans); font-size: 11px; letter-spacing: .25em; color: var(--star-gold); white-space: normal; }
+  .pane-nav .pn-card .pn-main small { color: #CDBF9F; }
+  .pane-nav .pn-card .pn-tease, .pane-nav .pn-card .pn-go { display: none; }
+  .pane-nav .pn-card em { position: static; color: var(--star-gold); font-size: 20px; }
+  .pane-nav .pn-card.pn-gold { background: var(--accent-grad); }
+  .pane-nav .pn-card.pn-gold .pn-main i { background: #FFFBF2; box-shadow: none; color: var(--accent); }
+
+  /* ===== 上方目錄：文字分頁，不用膠囊 ===== */
+  #lensBar { gap: 2px 18px; }
+  #lensBar button, #lensBar button.on, #lensBar .lens-hub, #lensBar .lens-hub.on { position: relative; padding: 6px 1px 9px; border: 0; border-radius: 0; background: none; box-shadow: none; font-family: var(--serif); font-size: 14.5px; letter-spacing: .08em; color: var(--muted); }
+  #lensBar button.on, #lensBar .lens-hub.on { color: var(--ink); font-weight: 600; }
+  #lensBar button.on::after { content: ''; position: absolute; left: 50%; bottom: 1px; width: 18px; height: 2px; margin-left: -9px; border-radius: 1px; background: var(--gold); }
+  #lensBar .lens-hub { color: var(--accent); }
+  .secnav.q-nav + .lens { border-bottom: 1px solid color-mix(in srgb, var(--gold-soft) 60%, transparent); }
   .hub-t.off { opacity: .45; cursor: default; }
+  .hub-t i.hub-sky { width: 40px; height: 40px; background: none; border-radius: 0; }
+  .sky-ic { width: 100%; height: 100%; display: block; fill: none; stroke: var(--pc, var(--gold)); stroke-width: 1.1; }
+  .sky-ic .f { fill: var(--pc, var(--gold)); fill-opacity: .25; }
+  .hub-star { font-style: normal; font-size: 10.5px; letter-spacing: .12em; color: var(--pc, var(--gold)); margin-top: -3px; }
   .hub-t.hub-ai { background: var(--accent-grad); border-color: var(--accent); color: #FFFBF2; }
   .hub-t.hub-ai i { background: #FFFBF2; color: var(--accent); }
   .hub-t.hub-ai span { color: rgba(255,251,242,.85); }
@@ -1036,6 +1134,18 @@
   section.system { padding: 40px 0 12px; margin-top: 56px; position: relative; }
   section.system::before { content: '✦'; display: block; text-align: center; color: var(--gold-soft); font-size: 14px; letter-spacing: 1.2em; padding-left: 1.2em; margin-bottom: 36px; content: '·  ✦  ·'; }
   .sys-head .no { font-family: var(--serif); font-size: 13px; letter-spacing: .24em; color: var(--gold); }
+  /* 星空主題：每一章的版頭是一塊夜空星圖 */
+  #out section.system > .sys-head { position: relative; overflow: hidden; isolation: isolate; text-align: center; padding: 26px 18px 6px; margin-bottom: 24px; border-radius: 16px; color: var(--star-cream);
+    background: radial-gradient(ellipse 55% 60% at 8% 10%, rgba(214,72,160,.3), transparent 70%), radial-gradient(ellipse 55% 60% at 95% 90%, rgba(40,170,200,.26), transparent 72%), linear-gradient(180deg, #141B33, #0B1020); }
+  #out section.system > .sys-head::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: .85; background-image: radial-gradient(1px 1px at 12% 22%, #fff, transparent), radial-gradient(1px 1px at 28% 68%, #fff, transparent), radial-gradient(1.4px 1.4px at 44% 14%, #fff, transparent), radial-gradient(1px 1px at 63% 42%, #fff, transparent), radial-gradient(1.2px 1.2px at 80% 20%, #DDE6FF, transparent), radial-gradient(1px 1px at 90% 55%, #fff, transparent), radial-gradient(1px 1px at 6% 80%, #fff, transparent), radial-gradient(1.3px 1.3px at 36% 88%, #FFE9C4, transparent), radial-gradient(1px 1px at 72% 84%, #fff, transparent); }
+  #out section.system > .sys-head .no { color: var(--star-gold); }
+  #out section.system > .sys-head h2 { color: var(--star-cream); font-size: 26px; }
+  #out section.system > .sys-head h2::before { display: none; }
+  #out section.system > .sys-head .lead { color: #D9CDB2; margin: 0 auto 20px; max-width: 34em; padding: 0; border: 0; border-radius: 0; background: none; font-size: 14.5px; }
+  .sh-sky { display: block; width: 52px; height: 52px; margin: 0 auto 8px; --pc: var(--star-gold) !important; }
+  .sh-sky .sky-ic { stroke: var(--star-gold); }
+  .sh-sky .sky-ic .f { fill: var(--star-gold); }
+  section.system::before { content: '·  ✧  ·'; }
   .sys-head h2 { font-family: var(--serif); font-weight: 600; font-size: 30px; line-height: 1.35; margin: 4px 0 6px; letter-spacing: .06em; }
   .sys-head .lead { font-size: 15px; color: var(--muted); margin: 0 0 28px; }
   h3 { font-family: var(--serif); font-weight: 600; font-size: 20px; margin: 36px 0 12px; letter-spacing: .05em; display: flex; align-items: center; gap: 10px; }
@@ -1284,6 +1394,7 @@
   .fc-hero { display: flex; gap: 14px; align-items: flex-start; padding: 18px; border-radius: 14px; background: linear-gradient(135deg, color-mix(in srgb, var(--sc, #A88550) 14%, #FFFDF8), #FFFDF8 70%); border: 1px solid color-mix(in srgb, var(--sc, #A88550) 30%, var(--line)); }
   .fc-ic { flex: none; width: 46px; height: 46px; border-radius: 50%; background: var(--sc, #A88550); box-shadow: 0 4px 12px color-mix(in srgb, var(--sc, #A88550) 35%, transparent); position: relative; }
   .fc-ic::after { content: attr(data-ic); }
+  .fc-ic, .fc-ic.has-ico { background: radial-gradient(circle at 35% 30%, #2B3563, #0E1426 75%); color: color-mix(in srgb, var(--sc, #C9A86A) 45%, #F4E8CC); box-shadow: 0 0 0 1px rgba(201,168,106,.55), 0 4px 14px rgba(14,20,38,.25); }
   .fc-hero b { display: block; font-family: var(--serif); font-size: 19px; line-height: 1.4; color: var(--ink); }
   .fc-hero p { margin: 6px 0 0; font-size: 15px; line-height: 1.8; color: var(--ink-2); }
   .fc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin-top: 10px; }
@@ -1425,18 +1536,30 @@
 
   .disclaimer { font-size: 12px; color: var(--muted); text-align: center; margin-top: 72px; padding-top: 24px; border-top: 1px solid var(--line); line-height: 1.8; }
 
-  @media print { .no-print { display: none !important; } body { background: #fff; } section.system { break-before: page; } }
+  @media print { .no-print { display: none !important; } body { background: #fff; } .wrap { margin: 0; box-shadow: none; border-radius: 0; } section.system { break-before: page; } }
 </style>
 </head>
 <body>
-<div class="wrap">
-
-  <div class="input-area no-print">
-    <header class="app-head">
+<canvas id="sky" class="no-print" aria-hidden="true"></canvas>
+<div class="sky-hero no-print">
+  <div class="neb n1"></div><div class="neb n2"></div><div class="neb n3"></div>
+  <svg class="sky-chart" viewBox="0 0 800 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <circle cx="400" cy="230" r="300"/><circle cx="400" cy="230" r="230" stroke-dasharray="1 5"/><path d="M60 230 H740 M400 -40 V500"/>
+    <path d="M120 110 L165 85 L210 118 L238 72 L285 96"/><path d="M560 120 L590 160 L585 210 L625 236 M590 160 L640 150"/><path d="M150 330 L190 368 L240 352 L265 392"/>
+    <g class="d"><circle cx="120" cy="110" r="2.2"/><circle cx="165" cy="85" r="1.6"/><circle cx="210" cy="118" r="2.4"/><circle cx="238" cy="72" r="1.5"/><circle cx="285" cy="96" r="1.9"/><circle cx="560" cy="120" r="1.8"/><circle cx="590" cy="160" r="2.6"/><circle cx="585" cy="210" r="1.6"/><circle cx="625" cy="236" r="2"/><circle cx="640" cy="150" r="1.4"/><circle cx="150" cy="330" r="1.6"/><circle cx="190" cy="368" r="2"/><circle cx="240" cy="352" r="1.8"/><circle cx="265" cy="392" r="1.5"/></g>
+  </svg>
+  <svg class="sky-saturn" viewBox="0 0 120 70" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".9"><ellipse cx="60" cy="36" rx="56" ry="14" transform="rotate(-12 60 36)"/><ellipse cx="60" cy="36" rx="46" ry="11" transform="rotate(-12 60 36)" stroke-dasharray="1 2.5"/></g><circle cx="60" cy="34" r="20" fill="#0E1426" stroke="currentColor" stroke-width=".9"/><g stroke="currentColor" stroke-width=".5" opacity=".7" fill="none"><path d="M42 28 Q60 24 78 28 M41 35 Q60 31 79 35 M43 42 Q60 38 77 42"/></g><path d="M4.6 47.6 A56 14 -12 0 0 115.4 24.4" fill="none" stroke="currentColor" stroke-width=".9"/></svg>
+  <svg class="sky-moon" viewBox="0 0 40 40" aria-hidden="true"><path d="M24 5 A15 15 0 1 0 24 35 A12 12 0 1 1 24 5Z" fill="currentColor" fill-opacity=".14" stroke="currentColor" stroke-width=".8"/></svg>
+  <header class="app-head">
       <div class="eyebrow">免費命盤排盤</div>
       <h1 class="app-title"><a href="./" id="homeLink" title="回到首頁">東西方命盤大亂鬥</a></h1>
       <p class="app-sub">六種系統一起上場，看看誰最懂你。<span class="sub-more"><br>生命靈數、八字、紫微、星盤、人類圖，輸入一次生日就全部排好，還會幫你整理它們重複提到的地方。</span></p>
-    </header>
+  </header>
+</div>
+<div class="wrap">
+  <div class="meteors no-print" aria-hidden="true"><i></i><i></i><i></i></div>
+
+  <div class="input-area no-print">
     <div class="edit-bar" id="editBar" hidden><span id="editSummary"></span><button type="button" class="btn line" id="editBtn">修改資料／重新分析</button></div>
     <section class="qpick no-print" id="qpick" aria-label="你現在最想知道什麼">
       <h2 class="qp-title">你現在最想知道什麼？</h2>
@@ -1502,6 +1625,22 @@
   </section>
 </div>
 
+<script>
+(function () {   // 星空背景：只畫一次，視窗大小改變才重畫
+  var c = document.getElementById('sky'); if (!c || !c.getContext) return;
+  function draw() {
+    var d = Math.min(window.devicePixelRatio || 1, 2), w = window.innerWidth, h = window.innerHeight;
+    c.width = w * d; c.height = h * d; var x = c.getContext('2d'); x.scale(d, d);
+    var g = x.createRadialGradient(w * .5, 0, 0, w * .5, 0, Math.max(w, h)); g.addColorStop(0, '#18213F'); g.addColorStop(1, '#0B1020'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+    var seed = 7; function r() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+    var n = Math.round(w * h / 2600);
+    for (var i = 0; i < n; i++) { var px = r() * w, py = r() * h, s = r(), rad = s > .985 ? 1.5 : s > .9 ? 1 : .55;
+      x.beginPath(); x.arc(px, py, rad, 0, 6.283); x.fillStyle = s > .93 ? 'rgba(255,236,200,' + (.5 + s * .5) + ')' : 'rgba(225,232,255,' + (.25 + s * .6) + ')'; x.fill();
+      if (rad > 1.2) { x.beginPath(); x.arc(px, py, rad * 3.2, 0, 6.283); x.fillStyle = 'rgba(200,210,255,.07)'; x.fill(); } }
+  }
+  var t; draw(); window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(draw, 200); });
+})();
+</script>
 <script src="lib/astro.js?v=20261127b"></script>
 <script src="lib/chinese-calendar.js?v=20261127b"></script>
 <script src="lib/datepick.js?v=20261127b"></script>
@@ -1717,7 +1856,7 @@
     document.querySelectorAll('.hub-t[data-go], .secnav a[data-sec]').forEach(function (el) {
       var id = el.getAttribute('data-go') || el.getAttribute('data-sec'); el.classList.toggle('seen', !!TAB.seen[id]);
     });
-    var c = $('hubCount'); if (c) c.textContent = n ? '已看 ' + n + '／' + sysIds.length + ' 個系統' : '點一格，進去看那個系統怎麼說你';
+    var c = $('hubCount'); if (c) c.textContent = n ? '已看 ' + n + '／' + sysIds.length + ' 個系統' : '點一顆星，看它怎麼說你';
     var need = Math.min(3, sysIds.length);   // 至少看過 3 個系統，才問「哪一個最懂你」
     document.querySelectorAll('.best').forEach(function (b) { b.classList.toggle('ready', n >= need); });
     document.querySelectorAll('.pn-dots i[data-d]').forEach(function (d) { d.classList.toggle('seen', !!TAB.seen[d.getAttribute('data-d')]); });
@@ -1761,19 +1900,19 @@
   function hubBlock() {
     var L = LAST || {}, c = L.card || {}, rows = c.rows || [];
     var res = function (id) { var s = SYSTEMS.filter(function (x) { return x.id === id; })[0]; if (!s) return ''; var r = rows.filter(function (r) { return r[0] === s.key; })[0]; return r ? r[1] : ''; };
-    var tiles = HUB_ORDER.map(function (id) {
-      if (id === '*') {
-        return '<button type="button" class="hub-me" data-qswitch="self"><small>' + (L.name ? esc(L.name) + ' 是' : '你是') + '</small><b>' + esc((c.title || '').split('，')[0] || '—') + '</b>' +
-          (c.keywords ? '<span>' + c.keywords.map(esc).join('・') + '</span>' : '') + '</button>';
-      }
-      var el = document.getElementById(id), sysDef = SYSTEMS.filter(function (x) { return x.id === id; })[0];
-      var st = id === 'summary' ? ['✦', '#A88550'] : id === 'aipack' ? ['◈', '#8C6A2F'] : (SYS_STYLE[sysDef ? sysDef.key : ''] || ['✦', '#A88550']);
-      var name = id === 'summary' ? '我是誰' : id === 'aipack' ? '方案與指令' : sysDef.key;
-      var sub = id === 'summary' ? '六種系統都說到的你' : id === 'aipack' ? '免費 AI 解讀・單題 199 起' : (el ? res(id) || (el.querySelector('.notice') && !el.querySelector('.focus') ? '需要出生時間' : '點進去看') : '＋ 也看看');
-      return '<button type="button" class="hub-t' + (el ? '' : ' off') + (id === 'aipack' ? ' hub-ai' : '') + '"' + (el ? (id === 'summary' ? ' data-qswitch="self"' : ' data-go="' + id + '"') : ' data-add="' + id + '"') + ' style="--pc:' + st[1] + '">' +
-        '<i>' + st[0] + '︎</i><b>' + name + '</b><span>' + esc(sub) + '</span></button>';
+    var ids = HUB_ORDER.filter(function (id) { return SYSTEMS.some(function (x) { return x.id === id; }); });
+    var nodes = ids.map(function (id, k) {
+      var a = (-90 + k * (360 / ids.length)) * Math.PI / 180, el = document.getElementById(id), sd = SYSTEMS.filter(function (x) { return x.id === id; })[0];
+      var sub = el ? (res(id) || (el.querySelector('.notice') && !el.querySelector('.focus') ? '需要出生時間' : '點進去看')) : '＋ 也看看';
+      return '<button type="button" class="hub-t orb' + (el ? '' : ' off') + '"' + (el ? ' data-go="' + id + '"' : ' data-add="' + id + '"') + ' style="--x:' + Math.cos(a).toFixed(3) + ';--y:' + Math.sin(a).toFixed(3) + '">' +
+        '<i class="orb-ic">' + skyIcon(sd.key) + '</i><b>' + sd.key + '</b><span>' + esc(String(sub).split('・')[0]) + '</span></button>';
     }).join('');
-    return '<section class="hub" id="hub"><div class="hub-head"><div class="eyebrow">想自己看六個系統？</div><p id="hubCount">點一格，進去看那個系統怎麼說你</p></div><div class="hub-grid">' + tiles + '</div></section>';
+    var lines = '<svg class="orb-lines" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><circle cx="50" cy="50" r="35" stroke-dasharray=".6 1.6"/><circle cx="50" cy="50" r="22" stroke-dasharray=".4 1.4" opacity=".6"/>' +
+      '<polygon points="' + ids.map(function (id, k) { var a = (-90 + k * (360 / ids.length)) * Math.PI / 180; return (50 + 35 * Math.cos(a)).toFixed(2) + ',' + (50 + 35 * Math.sin(a)).toFixed(2); }).join(' ') + '" opacity=".45"/></svg>';
+    var me = '<button type="button" class="hub-me" data-qswitch="self"><small>' + (L.name ? esc(L.name) + ' 是' : '你是') + '</small><b>' + esc((c.title || '').split('，')[0] || '—') + '</b><em>我是誰 →</em></button>';
+    return '<section class="hub" id="hub"><div class="hub-head"><div class="eyebrow">你 的 六 顆 星</div><p id="hubCount">點一顆星，看它怎麼說你</p></div>' +
+      '<div class="hub-orbit">' + lines + me + nodes + '</div>' +
+      '<button type="button" class="orb-ai" data-go="aipack"><span>✦ 方案與指令</span><small>免費 AI 解讀・單題 199 起</small><em>→</em></button></section>';
   }
   // 分析完把輸入表單收起來，只留一行摘要＋「修改資料」
   function collapseInput(on) {
@@ -1819,12 +1958,13 @@
     return '<div class="pane-nav no-print" data-pane="' + id + '">' +
       '<button type="button" class="pn-card' + (nx === 'aipack' ? ' pn-gold' : '') + '" data-go="' + nx + '" style="--pc:' + m.color + '">' +
         '<span class="pn-k">' + (nx === 'hub' ? '看完了' : '下一個') + '</span>' +
-        '<span class="pn-main"><i>' + m.icon + '\uFE0E</i><span><b>' + m.name + '</b><small>' + esc(m.sub) + '</small></span></span>' +
+        (function () { var sd = SYSTEMS.filter(function (x) { return x.id === nx; })[0], sk = sd && SYS_SKY[sd.key];
+          return '<span class="pn-main"><i>' + (sk ? skyIcon(sd.key) : m.icon + '\uFE0E') + '</i><span><b>' + (sk ? '<small class="pn-star">下一章・' + sk[0] + '</small>' : '<small class="pn-star">' + (nx === 'hub' ? '看完了' : '下一個') + '</small>') + m.name + '</b><small>' + esc(tz ? '「' + tz.line + '」' : m.sub) + '</small></span></span>'; })() +
         (tz ? '<span class="pn-tease"><span class="pt-t">' + esc(tz.title) + '</span><span class="pt-l">「' + esc(tz.line) + '」</span></span><span class="pn-go">看看' + m.name.replace('斗數', '') + '怎麼說你 →</span>' :
-          nx === 'aipack' ? '<span class="pn-tease"><span class="pt-l">先免費讓 AI 讀你的六種命盤，覺得準，再看流年、事業、感情的完整版</span></span><span class="pn-go">免費試試看 →</span>' : '<em>→</em>') + '</button>' +
+          nx === 'aipack' ? '<span class="pn-tease"><span class="pt-l">先免費讓 AI 讀你的六種命盤，覺得準，再看流年、事業、感情的完整版</span></span><span class="pn-go">免費試試看 →</span>' : '') + '<em>→</em></button>' +
       '<div class="pn-links">' + (pv ? '<button type="button" data-go="' + pv + '">← ' + paneLabel(pv) + '</button>' : '<span></span>') +
         '<span class="pn-dots" aria-label="第 ' + (i + 1) + ' / ' + TAB.order.length + ' 塊">' + dots + '</span>' +
-        '<button type="button" data-go="hub">九宮格 ▦</button></div></div>';
+        '<button type="button" data-go="hub">回到星圖 ✧</button></div></div>';
   }
   // 總覽：依你的盤推薦的 3 份（把銷售資訊分散到大家會看的地方）
   function recOffer() {
@@ -1911,8 +2051,8 @@
   function lensOf(q) { return Q_LENS[q] || areaOf(q); }
   function lensBar() {
     var keys = ['self', 'year', 'love', 'work', 'money', 'custom'].filter(function (k) { return !(k === 'money' && LAST && LAST.age < 18); });
-    return '<div class="lens no-print" id="lensBar"><button type="button" data-lens="hub" class="lens-hub">⊞ 六張命盤</button>' + keys.map(function (k) {
-      var d = k === 'self' ? { icon: '◎', label: '我是誰' } : k === 'year' ? { icon: '✧', label: GIFT_Y + ' 禮物' } : k === 'custom' ? { icon: '✍', label: '問我自己的' } : lensDef(k); return '<button type="button" data-lens="' + k + '">' + d.icon + ' ' + d.label + '</button>';
+    return '<div class="lens no-print" id="lensBar"><button type="button" data-lens="hub" class="lens-hub">✧ 六顆星</button>' + keys.map(function (k) {
+      var d = k === 'self' ? { icon: '◎', label: '我是誰' } : k === 'year' ? { icon: '✧', label: GIFT_Y + ' 禮物' } : k === 'custom' ? { icon: '✍', label: '問我自己的' } : lensDef(k); return '<button type="button" data-lens="' + k + '">' + d.label + '</button>';
     }).join('') + '</div>';
   }
   function markLens() { var cur = (TAB.on && SYSTEMS.some(function (x) { return x.id === TAB.pane; })) ? 'hub' : (lensOf(QID) || ''); document.querySelectorAll('#lensBar [data-lens]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lens') === cur); }); }
@@ -2141,7 +2281,7 @@
   function sys(no, id, title, lead, body) {
     no = chapterNo++;
     var sd = SYSTEMS.filter(function (x) { return x.id === id; })[0], sst = sd ? SYS_STYLE[sd.key] : null;
-    return '<section class="system" id="' + id + '"' + (sst ? ' style="--sc:' + sst[1] + '" data-ic="' + sst[0] + '"' : '') + '><div class="sys-head"><div class="no">第' + NUMS[no] + '章</div><h2>' + title + '</h2>' +
+    return '<section class="system" id="' + id + '"' + (sst ? ' style="--sc:' + sst[1] + '" data-ic="' + sst[0] + '"' : '') + '><div class="sys-head">' + (sd && SYS_SKY[sd.key] ? '<span class="sh-sky" style="--pc:' + sst[1] + '">' + skyIcon(sd.key) + '</span>' : '') + '<div class="no">第' + NUMS[no] + '章' + (sd && SYS_SKY[sd.key] ? '・' + SYS_SKY[sd.key][0] : '') + '</div><h2>' + title + '</h2>' +
       '<p class="lead">' + lead + '</p></div>' + body + '<button type="button" class="sv-more no-print">看這一章的完整內容 ▾</button>' + fbBar(id, '這一章準嗎？') + deepLink(id) + blogLink(id) + sysCopyBtn(id) + '</section>';
   }
   function table(head, rows, nowFlags) {
@@ -3616,6 +3756,16 @@
   var HD_CENTER_COLOR = { head: '#E8C35A', ajna: '#7FA37A', throat: '#B08A57', g: '#E2B04A', heart: '#C8574D', sacral: '#D67A45', spleen: '#9C7650', solar: '#C9884E', root: '#8E6E52' };
   var ZH_PLANET = { '太陽': 'sun', '月亮': 'moon', '水星': 'mercury', '金星': 'venus', '火星': 'mars', '木星': 'jupiter', '土星': 'saturn', '天王星': 'uranus', '海王星': 'neptune', '冥王星': 'pluto', '北交點': 'node', '羅睺': 'node', '計都': 'ketu' };
   var SYS_STYLE = { '生命靈數': ['∞', '#90719C'], '八字': ['☯', '#A0763D'], '紫微斗數': ['★', '#7A5A9C'], '西洋占星': ['☉', '#C9963A'], '印度占星': ['ॐ', '#C3824F'], '人類圖': ['◇', '#5B6FA8'] };
+  // 星空主題：每個系統對應一種星體
+  var SYS_SKY = {
+    '生命靈數': ['昴宿星團', '<circle class="f" cx="16" cy="18" r="2.4"/><circle class="f" cx="25" cy="13" r="2"/><circle class="f" cx="30" cy="22" r="2.6"/><circle class="f" cx="20" cy="28" r="1.8"/><circle class="f" cx="33" cy="31" r="1.6"/><circle class="f" cx="12" cy="33" r="1.4"/><circle class="f" cx="25" cy="36" r="1.5"/>'],
+    '八字': ['五大行星', '<circle cx="23" cy="23" r="5"/><circle cx="23" cy="23" r="12" stroke-dasharray="1 2"/><circle cx="23" cy="23" r="19" stroke-dasharray="1 2"/><circle class="f" cx="35" cy="23" r="2.2"/><circle class="f" cx="10" cy="15" r="2.8"/>'],
+    '紫微斗數': ['北極星', '<path class="f" d="M23 6 L25.5 20.5 L40 23 L25.5 25.5 L23 40 L20.5 25.5 L6 23 L20.5 20.5Z"/><circle cx="23" cy="23" r="17" stroke-dasharray="1 2.5"/>'],
+    '西洋占星': ['土星與黃道', '<circle cx="23" cy="23" r="8"/><ellipse cx="23" cy="23" rx="20" ry="6" transform="rotate(-15 23 23)"/>'],
+    '印度占星': ['月亮與星宿', '<path class="f" d="M28 8 A15 15 0 1 0 28 38 A12 12 0 1 1 28 8Z"/><circle class="f" cx="36" cy="12" r="1.4"/><circle class="f" cx="39" cy="30" r="1.2"/>'],
+    '人類圖': ['獵戶座星雲', '<path d="M10 30 Q16 12 26 18 T38 14"/><path d="M8 22 Q20 30 30 24 T40 28" stroke-dasharray="1 2"/><circle class="f" cx="24" cy="22" r="3"/>']
+  };
+  function skyIcon(key) { var x = SYS_SKY[key]; return x ? '<svg class="sky-ic" viewBox="0 0 46 46" aria-hidden="true">' + x[1] + '</svg>' : ''; }
   var GOD_STYLE = { '比肩': ['比', '#6C8F74'], '劫財': ['劫', '#6C8F74'], '食神': ['食', '#C3824F'], '傷官': ['傷', '#C3824F'], '正財': ['財', '#BF9A45'], '偏財': ['才', '#BF9A45'],
     '正官': ['官', '#5D7FA6'], '七殺': ['殺', '#5D7FA6'], '正印': ['印', '#90719C'], '偏印': ['梟', '#90719C'] };
   var HUA_STYLE = { '化祿': ['祿', '#5E9A6A'], '化權': ['權', '#B0594C'], '化科': ['科', '#5B7FA8'], '化忌': ['忌', '#6D6658'] };
@@ -4519,19 +4669,19 @@
   function gName(n) { return String(n).split('/').map(function (x) { return '<span class="nb">' + esc(x) + '</span>'; }).join(''); }
   function gWrap(t) {   // 只在標點後斷行（「」裡面不斷）
     var out = [], cur = '', d = 0;
-    String(t).split('').forEach(function (c) { if (c === '「' && !d && cur) { out.push(cur); cur = ''; } cur += c; if (c === '「') d++; else if (c === '」') d--; else if (!d && '，、；。'.indexOf(c) >= 0) { out.push(cur); cur = ''; } });
+    String(t).split('').forEach(function (c) { if (c === '「' && !d && cur) { out.push(cur); cur = ''; } cur += c; if (c === '「') d++; else if (c === '」') d--; else if (!d && '，；。'.indexOf(c) >= 0) { out.push(cur); cur = ''; } });
     if (cur) out.push(cur);
     return out.map(function (x) { return '<span class="nb">' + esc(x) + '</span>'; }).join('');
   }
   function gPlain(n) { return String(n).replace(/\//g, ''); }
   function giftBody(a) {
     var NUM = ['壹', '貳', '參'];
-    return '<div class="gf-hero"><span class="gf-y">' + String(GIFT_Y).split('').join(' ') + '</span><b>' + (LAST.name ? esc(LAST.name) + '的' : '你的') + '三份禮物</b><span class="gf-rule"><i></i></span><span class="gf-hint">憑直覺選一張牌，翻開命盤為你準備的禮物</span></div>' +
+    return '<div class="gf-space"><div class="gf-hero"><span class="gf-y">' + String(GIFT_Y).split('').join(' ') + '</span><b>' + (LAST.name ? esc(LAST.name) + '的' : '你的') + '三份禮物</b><span class="gf-rule"><i></i></span><span class="gf-hint">憑直覺選一張牌，翻開命盤為你準備的禮物</span></div>' +
       '<div class="gf-cards">' + a.gifts.map(function (g, i) {
         return '<button type="button" class="gcard" data-gi="' + i + '" style="--d:' + (i * 0.12) + 's" aria-label="翻開第 ' + (i + 1) + ' 張牌：' + g.tag + '"><span class="gc-in">' +
           '<span class="gc-face gc-front"><span class="gc-rn">' + ROMAN[i] + '</span>' + TAROT_BACK + '<span class="gc-tap">翻 牌</span></span>' +
           '<span class="gc-face gc-back"><span class="gc-rn">' + ROMAN[i] + '</span>' + TAROT_SYM[g.k] + '<span class="gc-name">' + gName(g.name) + '</span><span class="gc-tag">' + g.tag + '</span></span></span></button>';
-      }).join('') + '</div>' +
+      }).join('') + '</div></div>' +
       '<div class="gf-open">' + a.gifts.map(function (g, i) {
         var why = g.why.slice(); if (g.bad) why.unshift(g.bad);
         return '<div class="gf" data-gi="' + i + '" hidden><span class="gf-tag">禮物' + NUM[i] + '　' + g.tag + (g.ugly ? '<em>帶點挑戰</em>' : '') + '</span>' +
