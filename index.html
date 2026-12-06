@@ -182,6 +182,17 @@
   .qpk-k { font-size: 12px; letter-spacing: .3em; color: var(--gold); }
   .qa-pick h2 { font-family: var(--serif); font-size: 21px; margin: 4px 0 4px; letter-spacing: .04em; }
   .qa-pick .qpk-head p { margin: 0; font-size: 13.5px; color: var(--muted); }
+  .pth { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .pth-c { font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 16px 10px 14px; border-radius: 16px; border: 1px solid rgba(201,168,106,.45); color: var(--star-cream);
+    background: radial-gradient(ellipse 70% 60% at 15% 10%, rgba(214,72,160,.28), transparent 70%), radial-gradient(ellipse 70% 60% at 90% 95%, rgba(40,170,200,.24), transparent 72%), linear-gradient(180deg, #141B33, #0B1020); transition: transform .15s, box-shadow .15s; }
+  .pth-c:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(14,20,38,.25); }
+  .pth-c.on { box-shadow: 0 0 0 2px var(--star-gold), 0 10px 24px rgba(14,20,38,.25); }
+  .pth-art { width: 58px; height: 58px; fill: none; stroke: var(--star-gold); stroke-width: 1; margin-bottom: 2px; }
+  .pth-art .f { fill: var(--star-gold); fill-opacity: .3; }
+  .pth-c b { font-family: var(--serif); font-size: 16px; letter-spacing: .06em; color: var(--star-cream); }
+  .pth-c span { font-size: 12px; line-height: 1.6; color: #CDBF9F; }
+  .qpk-qs { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--gold-soft); }
+  .qpk-sub { margin: 0 0 10px; font-size: 13.5px; color: var(--muted); text-align: center; }
   .qpk-skip { display: block; margin: 14px auto 0; font: inherit; font-size: 13.5px; color: var(--accent); background: none; border: 0; cursor: pointer; }
   .qp-more { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; }
   .qp-more > span { font-size: 12.5px; color: var(--muted); }
@@ -656,7 +667,13 @@
   .viewmode button.on { background: var(--accent-grad); border-color: var(--accent); color: #FFFBF2; }
   .viewmode button.on small { color: rgba(247,243,236,.7); }
   .sv-more { display: none; }
-  #out.simple section.system:not(.expanded):not(#summary) > *:not(.sys-head):not(.focus):not(.fb):not(.deep-row):not(.blog-link):not(.sys-copy):not(.sv-more):not(.notice) { display: none; }
+  #out.simple section.system:not(.expanded):not(#summary) > *:not(.sys-head):not(.focus):not(.fb):not(.deep-row):not(.blog-link):not(.sys-copy):not(.sv-more):not(.notice):not(.sv-peek) { display: none; }
+  .sv-peek { display: none; }
+  #out.simple section.system:not(.expanded) > .sv-peek { display: block; position: relative; max-height: 240px; overflow: hidden; margin-top: 18px; cursor: pointer; pointer-events: auto;
+    -webkit-mask-image: linear-gradient(#000 45%, rgba(0,0,0,.35) 78%, transparent); mask-image: linear-gradient(#000 45%, rgba(0,0,0,.35) 78%, transparent); }
+  .sv-peek * { pointer-events: none; }
+  #out.simple section.system > .sv-peek + .sv-more { margin-top: -18px; position: relative; }
+  #out.simple section.system > .sv-peek + .sv-more::before { display: none; }
   #out.simple section.system .sv-more { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 100%; margin: 14px 0 0; font: inherit; padding: 13px 16px; border: 1.5px solid var(--accent); border-radius: 12px; background: linear-gradient(180deg, #FFF8EA, #FFFDF8); color: var(--ink); cursor: pointer; box-shadow: 0 3px 10px rgba(140,106,47,.12); position: relative; }
   #out.simple section.system .sv-more::before { content: ''; position: absolute; left: 0; right: 0; top: -46px; height: 44px; background: linear-gradient(rgba(247,243,236,0), rgba(247,243,236,.9)); pointer-events: none; }
   #out.simple section.system .sv-more.open::before { display: none; }
@@ -742,7 +759,20 @@
   .hub-orbit .hub-t.orb { position: absolute; left: calc(50% + var(--x) * 35%); top: calc(50% + var(--y) * 35%); transform: translate(-50%, -50%); width: 28%; min-height: 0; padding: 0; gap: 2px; border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--star-cream); }
   .hub-orbit .hub-t.orb:hover { transform: translate(-50%, -53%); box-shadow: none; }
   .orb-ic { width: 46px; height: 46px; padding: 8px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 35% 30%, #2B3563, #0E1426 75%); box-shadow: 0 0 0 1px rgba(201,168,106,.6), 0 0 18px rgba(201,168,106,.22); transition: box-shadow .2s; }
+  .orb-ic { position: relative; }
   .orb-ic .sky-ic { stroke: var(--star-gold); }
+  /* 讓人知道星星可以點：還沒看過的會一圈一圈發光，第一顆標「從這裡開始」 */
+  .hub-orbit .orb:not(.seen):not(.off) .orb-ic::after { content: ''; position: absolute; inset: -1px; border-radius: 50%; border: 1.5px solid var(--star-gold); animation: orbPulse 2.6s ease-out infinite; animation-delay: calc(var(--i, 0) * .35s); pointer-events: none; }
+  @keyframes orbPulse { 0% { transform: scale(1); opacity: .9; } 70% { transform: scale(1.6); opacity: 0; } 100% { transform: scale(1.6); opacity: 0; } }
+  .hub-orbit .orb.first::before { content: '從這裡開始'; position: absolute; top: auto; bottom: -22px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 10.5px; letter-spacing: .12em; color: #0E1426; background: var(--star-gold); border-radius: 999px; padding: 1px 8px; animation: orbTag 1.6s ease-in-out infinite alternate; }
+  @keyframes orbTag { from { transform: translate(-50%, 0); } to { transform: translate(-50%, -3px); } }
+  .hub-orbit .orb:active .orb-ic { transform: scale(.9); }
+  .hub-orbit .orb:not(.off) .orb-ic { box-shadow: 0 0 0 1px rgba(201,168,106,.75), 0 0 20px rgba(201,168,106,.35); }
+  .orb-ai.orb-in { animation: gfFade .6s ease-out; }
+  .orb-ai[hidden] { display: none; }
+  .orb-ai small { flex: none; white-space: nowrap; }
+  .orb-ai span { flex: 1; }
+  @media (prefers-reduced-motion: reduce) { .hub-orbit .orb .orb-ic::after, .hub-orbit .orb.first::before { animation: none; } }
   .orb-ic .sky-ic .f { fill: var(--star-gold); }
   .hub-orbit .hub-t.orb b { font-family: var(--serif); font-size: 13.5px; font-weight: 600; letter-spacing: .06em; color: var(--star-cream); margin-top: 3px; }
   .hub-orbit .hub-t.orb span { font-size: 10.5px; color: #CDBF9F; line-height: 1.35; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; -webkit-line-clamp: unset; }
@@ -1788,6 +1818,7 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('.viewmode button');
     if (b) { var v = b.getAttribute('data-view'); try { localStorage.setItem('chart-view', v); } catch (err) {} applyView(v); return; }
+    var pk = e.target.closest && e.target.closest('.sv-peek'); if (pk) { var pb = pk.parentNode.querySelector(':scope > .sv-more'); if (pb) pb.click(); return; }
     var m = e.target.closest && e.target.closest('.sv-more');
     if (m) { var sct = m.closest('section.system'), on = sct.classList.toggle('expanded'); if (!m.getAttribute('data-html')) m.setAttribute('data-html', m.innerHTML); m.innerHTML = on ? '<b>收起，只看重點 ▴</b>' : m.getAttribute('data-html'); m.classList.toggle('open', on); if (!on) sct.scrollIntoView({ block: 'start' }); }
   });
@@ -1866,7 +1897,10 @@
     document.querySelectorAll('.hub-t[data-go], .secnav a[data-sec]').forEach(function (el) {
       var id = el.getAttribute('data-go') || el.getAttribute('data-sec'); el.classList.toggle('seen', !!TAB.seen[id]);
     });
-    var c = $('hubCount'); if (c) c.textContent = n ? '已看 ' + n + '／' + sysIds.length + ' 個系統' : '點一顆星，看它怎麼說你';
+    var c = $('hubCount'); if (c) c.textContent = n ? '已看 ' + n + '／' + sysIds.length + ' 個系統' : '輕觸任一顆星，看它怎麼說你';
+    document.querySelectorAll('.orb-ai').forEach(function (b) { var was = b.hidden; b.hidden = n < 2; if (was && !b.hidden) b.classList.add('orb-in'); });   // 先玩一下，再提方案
+    var orbs = Array.prototype.slice.call(document.querySelectorAll('.hub-orbit .orb[data-go]')), firstNew = orbs.filter(function (o) { return !TAB.seen[o.getAttribute('data-go')]; })[0];
+    orbs.forEach(function (o) { o.classList.toggle('first', o === firstNew); });
     var need = Math.min(3, sysIds.length);   // 至少看過 3 個系統，才問「哪一個最懂你」
     document.querySelectorAll('.best').forEach(function (b) { b.classList.toggle('ready', n >= need); });
     document.querySelectorAll('.pn-dots i[data-d]').forEach(function (d) { d.classList.toggle('seen', !!TAB.seen[d.getAttribute('data-d')]); });
@@ -1914,15 +1948,15 @@
     var nodes = ids.map(function (id, k) {
       var a = (-90 + k * (360 / ids.length)) * Math.PI / 180, el = document.getElementById(id), sd = SYSTEMS.filter(function (x) { return x.id === id; })[0];
       var sub = el ? (res(id) || (el.querySelector('.notice') && !el.querySelector('.focus') ? '需要出生時間' : '點進去看')) : '＋ 也看看';
-      return '<button type="button" class="hub-t orb' + (el ? '' : ' off') + '"' + (el ? ' data-go="' + id + '"' : ' data-add="' + id + '"') + ' style="--x:' + Math.cos(a).toFixed(3) + ';--y:' + Math.sin(a).toFixed(3) + '">' +
+      return '<button type="button" class="hub-t orb' + (el ? '' : ' off') + '"' + (el ? ' data-go="' + id + '"' : ' data-add="' + id + '"') + ' style="--x:' + Math.cos(a).toFixed(3) + ';--y:' + Math.sin(a).toFixed(3) + ';--i:' + k + '">' +
         '<i class="orb-ic">' + skyIcon(sd.key) + '</i><b>' + sd.key + '</b><span>' + esc(String(sub).split('・')[0]) + '</span></button>';
     }).join('');
     var lines = '<svg class="orb-lines" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47"/><circle cx="50" cy="50" r="35" stroke-dasharray=".6 1.6"/><circle cx="50" cy="50" r="22" stroke-dasharray=".4 1.4" opacity=".6"/>' +
       '<polygon points="' + ids.map(function (id, k) { var a = (-90 + k * (360 / ids.length)) * Math.PI / 180; return (50 + 35 * Math.cos(a)).toFixed(2) + ',' + (50 + 35 * Math.sin(a)).toFixed(2); }).join(' ') + '" opacity=".45"/></svg>';
     var me = '<button type="button" class="hub-me" data-qswitch="self"><small>' + (L.name ? esc(L.name) + ' 是' : '你是') + '</small><b>' + esc((c.title || '').split('，')[0] || '—') + '</b><em>我是誰 →</em></button>';
-    return '<section class="hub" id="hub"><div class="hub-head"><div class="eyebrow">你 的 六 顆 星</div><p id="hubCount">點一顆星，看它怎麼說你</p></div>' +
+    return '<section class="hub" id="hub"><div class="hub-head"><div class="eyebrow">你 的 六 顆 星</div><p id="hubCount">輕觸任一顆星，看它怎麼說你</p></div>' +
       '<div class="hub-orbit">' + lines + me + nodes + '</div>' +
-      '<button type="button" class="orb-ai" data-go="aipack"><span>✦ 方案與指令</span><small>免費 AI 解讀・單題 199 起</small><em>→</em></button></section>';
+      '<button type="button" class="orb-ai" data-go="aipack" hidden><span>✦ 想讓 AI 一次讀完六張命盤？</span><small>先免費試試看</small><em>→</em></button></section>';
   }
   // 分析完把輸入表單收起來，只留一行摘要＋「修改資料」
   function collapseInput(on) {
@@ -2027,6 +2061,20 @@
       var nm = SYS_NAME[sec.id] || '這一章';
       b.innerHTML = '<b>看完整的' + esc(nm) + '解讀 ▾</b>' + (hs.length ? '<small>還有：' + hs.slice(0, 4).map(esc).join('・') + (hs.length > 4 ? '…' : '') + '</small>' : '');
       b.setAttribute('data-html', b.innerHTML);
+      // 預覽：複製被收起來的前幾段，放在按鈕上方，漸層淡出
+      if (!sec.querySelector(':scope > .sv-peek')) {
+        var SKIP = /(^| )(sys-head|focus|fb|deep-row|blog-link|sys-copy|sv-more|notice|lens-card|pane-nav|sv-peek|howto|note|af)( |$)/, peek = document.createElement('div'), len = 0;
+        var fc = sec.querySelector(':scope > .focus'), after = !fc;   // 從「最能看出你的地方」之後開始，挑他自己的內容，不挑名詞說明
+        peek.className = 'sv-peek no-print'; peek.setAttribute('aria-hidden', 'true');
+        Array.prototype.some.call(sec.children, function (c) {
+          if (c === fc) { after = true; return false; }
+          if (!after || SKIP.test(c.className || '') || c.tagName === 'BUTTON' || c.tagName === 'DETAILS' || !c.textContent.trim()) return false;
+          var k = c.cloneNode(true); k.removeAttribute('id'); Array.prototype.forEach.call(k.querySelectorAll('[id]'), function (x) { x.removeAttribute('id'); });
+          if (k.tagName === 'DETAILS') k.open = true;
+          peek.appendChild(k); len += c.textContent.length; return len > 260 || peek.children.length >= 3;
+        });
+        if (peek.children.length) sec.insertBefore(peek, b);
+      }
     });
   }
   function heroIcons() {
@@ -4762,12 +4810,21 @@
     if (!LAST) return '';
     var main = ['year', 'self', 'pattern', 'wbelief', 'mbelief', 'custom'].filter(qAvail), more = ['love', 'couple', 'job', 'startup', 'money', 'grow', 'earn'].filter(function (k) { return qAvail(k) && main.indexOf(k) < 0; });
     var btn = function (k) { var Q = QUESTIONS[k]; return '<button type="button" data-qswitch="' + k + '"' + (k === 'year' ? ' class="qp-gift"' : '') + '><i>' + Q.icon + '</i><span>' + Q.q + '</span>' + (k === 'year' ? '<em>年度限定</em>' : '') + '</button>'; };
-    return '<section class="qa qa-pick no-print" id="qa" data-pane="summary"><div class="qpk-head"><span class="qpk-k">✧ 命盤排好了</span><h2>' + (LAST.name ? esc(LAST.name) + '，' : '') + '你現在最想知道什麼？</h2><p>選一題，六種命盤一起回答你；你的命盤就在下面</p></div>' +
-      '<div class="qp-list">' + main.map(btn).join('') + '</div>' +
-      (more.length ? '<div class="qp-more"><span>或是直接問：</span>' + more.map(function (k) { return '<button type="button" data-qswitch="' + k + '">' + QUESTIONS[k].q + '</button>'; }).join('') + '</div>' : '') +
-      '<button type="button" class="qpk-skip" data-lensgo="hub">先看我的六顆星 →</button></section>';
+    var orbit = '<svg class="pth-art" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="30" stroke-dasharray="1 3"/><circle cx="40" cy="40" r="7" class="f"/>' + [0, 1, 2, 3, 4, 5].map(function (k) { var a = (-90 + k * 60) * Math.PI / 180; return '<circle cx="' + (40 + 30 * Math.cos(a)).toFixed(1) + '" cy="' + (40 + 30 * Math.sin(a)).toFixed(1) + '" r="3.4"/>'; }).join('') + '</svg>';
+    var ask = '<svg class="pth-art" viewBox="0 0 80 80" aria-hidden="true"><path d="M40 12 L44 34 L66 38 L44 42 L40 64 L36 42 L14 38 L36 34Z" class="f"/><circle cx="40" cy="38" r="24" stroke-dasharray="1 3"/><circle cx="62" cy="16" r="1.6" class="f"/><circle cx="16" cy="62" r="1.3" class="f"/></svg>';
+    return '<section class="qa qa-pick no-print" id="qa" data-pane="summary"><div class="qpk-head"><span class="qpk-k">✧ 命盤排好了</span><h2>' + (LAST.name ? esc(LAST.name) + '，' : '') + '想從哪裡開始？</h2></div>' +
+      '<div class="pth"><button type="button" class="pth-c" data-path="chart">' + orbit + '<b>看我的六種命盤</b><span>六個系統各自怎麼說你，自己慢慢逛</span></button>' +
+      '<button type="button" class="pth-c" data-path="ask">' + ask + '<b>問命盤一個問題</b><span>感情、工作、金錢、明年…六種命盤一起回答</span></button></div>' +
+      '<div class="qpk-qs" id="qpkQs" hidden><p class="qpk-sub">選一題，六種命盤一起回答你：</p><div class="qp-list">' + main.map(btn).join('') + '</div>' +
+      (more.length ? '<div class="qp-more"><span>或是直接問：</span>' + more.map(function (k) { return '<button type="button" data-qswitch="' + k + '">' + QUESTIONS[k].q + '</button>'; }).join('') + '</div>' : '') + '</div></section>';
   }
-  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-lensgo]'); if (!b) return; NAV_VIA = 'picker'; showPane(b.getAttribute('data-lensgo')); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-path]'); if (!b) return;
+    var k = b.getAttribute('data-path'); track('path_pick', { path: k });
+    document.querySelectorAll('.pth-c').forEach(function (x) { x.classList.toggle('on', x === b); });
+    if (k === 'chart') { NAV_VIA = 'picker'; showPane('hub'); return; }
+    var qs = $('qpkQs'); if (qs) { qs.hidden = false; setTimeout(function () { window.scrollTo({ top: Math.max(0, qs.getBoundingClientRect().top + window.scrollY - navOffset() - 16), behavior: 'smooth' }); }, 30); }
+  });
   function selfBody() {
     var P = (LAST.syn && LAST.syn.portrait) || null; if (!P || !P.title) return '';
     var total = (LAST.syn.systemsUsed || []).length || 6;
