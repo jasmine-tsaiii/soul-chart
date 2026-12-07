@@ -672,7 +672,15 @@
   #out.simple section.system:not(.expanded) > .sv-peek { display: block; position: relative; max-height: 240px; overflow: hidden; margin-top: 18px; cursor: pointer; pointer-events: auto;
     -webkit-mask-image: linear-gradient(#000 45%, rgba(0,0,0,.35) 78%, transparent); mask-image: linear-gradient(#000 45%, rgba(0,0,0,.35) 78%, transparent); }
   .sv-peek * { pointer-events: none; }
-  #out.simple section.system > .sv-peek + .sv-more { margin-top: -18px; position: relative; }
+  #out.simple section.system > .sv-peek + .sv-more { margin-top: -6px; position: relative; }
+  /* 溫和版「繼續讀下去」：沒有框、沒有底色，像書頁下方的一行字 */
+  #out.simple section.system .sv-more { border: 0 !important; background: none !important; box-shadow: none !important; padding: 6px 12px 4px !important; gap: 1px !important; }
+  #out.simple section.system .sv-more b { font-family: var(--serif); font-weight: 600; font-size: 15px !important; letter-spacing: .12em; color: var(--accent) !important; }
+  #out.simple section.system .sv-more small { font-size: 12px !important; color: var(--muted); letter-spacing: .04em; }
+  .svm-ch { display: block; width: 9px; height: 9px; margin: 4px auto 0; border-right: 1.5px solid var(--gold); border-bottom: 1.5px solid var(--gold); transform: rotate(45deg); animation: svmBob 1.8s ease-in-out infinite; }
+  .svm-ch.up { transform: rotate(-135deg); margin-top: 8px; animation: none; }
+  @keyframes svmBob { 0%, 100% { translate: 0 0; } 50% { translate: 0 3px; } }
+  @media (prefers-reduced-motion: reduce) { .svm-ch { animation: none; } }
   #out.simple section.system > .sv-peek + .sv-more::before { display: none; }
   #out.simple section.system .sv-more { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 100%; margin: 14px 0 0; font: inherit; padding: 13px 16px; border: 1.5px solid var(--accent); border-radius: 12px; background: linear-gradient(180deg, #FFF8EA, #FFFDF8); color: var(--ink); cursor: pointer; box-shadow: 0 3px 10px rgba(140,106,47,.12); position: relative; }
   #out.simple section.system .sv-more::before { content: ''; position: absolute; left: 0; right: 0; top: -46px; height: 44px; background: linear-gradient(rgba(247,243,236,0), rgba(247,243,236,.9)); pointer-events: none; }
@@ -969,6 +977,11 @@
   .qa-sub2 button { font: inherit; font-size: 13px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--gold-soft); background: #fff; color: #7A5A22; cursor: pointer; }
   .qa-sub2 button.on { background: #7A5A22; color: #fff; border-color: #7A5A22; }
   .lens > span { margin-right: 2px; letter-spacing: .08em; }
+  .viewmode.vm-row { justify-content: flex-end; gap: 4px; margin: -6px 0 10px; }
+  .viewmode.vm-row > span { font-size: 12px; margin-right: 2px; }
+  .viewmode.vm-row button { padding: 3px 10px; font-size: 12.5px; border: 0; background: none; color: var(--muted); border-radius: 999px; }
+  .viewmode.vm-row button small { display: none; }
+  .viewmode.vm-row button.on { background: none; color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--gold); border-radius: 0; }
   .viewmode.vm-mini { margin: 0 0 0 auto; gap: 0; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
   .viewmode.vm-mini > span { display: none; }
   .viewmode.vm-mini button { border: 0; border-radius: 0; padding: 4px 10px; font-size: 12px; background: transparent; }
@@ -1392,6 +1405,8 @@
   @media (max-width: 520px) { .deep-row .deep-link em { display: none; } .deep-row { flex-direction: column; gap: 8px; } .cart-add.dl-add { padding: 9px 14px; } }
   .sys-copy { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; width: 100%; margin: 10px 0 0; padding: 10px 14px; border-radius: 8px; border: 1px solid var(--gold-soft); background: #FFFDF8; font: inherit; font-size: 14px; color: var(--ink); cursor: pointer; text-align: left; }
   .sys-copy small { color: var(--muted); font-size: 12.5px; }
+  .cart-add, .cs, .cart-tip, .one-q, .pk-qlabel { display: none !important; }
+  .pk-grid.pk-solo { grid-template-columns: 1fr !important; max-width: 380px; margin: 0 auto; }
   .sys-copy.sc-locked { border-style: dashed; color: var(--ink-2); }
   .scm-lock { margin: 4px 0 12px; font-size: 14px; line-height: 1.8; color: var(--ink-2); }
   .sc-modal { position: fixed; inset: 0; z-index: 80; background: rgba(20,18,30,.45); display: none; align-items: flex-end; justify-content: center; padding: 12px; }
@@ -1820,7 +1835,7 @@
     if (b) { var v = b.getAttribute('data-view'); try { localStorage.setItem('chart-view', v); } catch (err) {} applyView(v); return; }
     var pk = e.target.closest && e.target.closest('.sv-peek'); if (pk) { var pb = pk.parentNode.querySelector(':scope > .sv-more'); if (pb) pb.click(); return; }
     var m = e.target.closest && e.target.closest('.sv-more');
-    if (m) { var sct = m.closest('section.system'), on = sct.classList.toggle('expanded'); if (!m.getAttribute('data-html')) m.setAttribute('data-html', m.innerHTML); m.innerHTML = on ? '<b>收起，只看重點 ▴</b>' : m.getAttribute('data-html'); m.classList.toggle('open', on); if (!on) sct.scrollIntoView({ block: 'start' }); }
+    if (m) { var sct = m.closest('section.system'), on = sct.classList.toggle('expanded'); if (!m.getAttribute('data-html')) m.setAttribute('data-html', m.innerHTML); m.innerHTML = on ? '<b>收起</b><i class="svm-ch up" aria-hidden="true"></i>' : m.getAttribute('data-html'); m.classList.toggle('open', on); if (!on) sct.scrollIntoView({ block: 'start' }); }
   });
   // ===== GA4 事件（不送生日、稱呼；只記按了什麼）=====
   function track(name, params) { try { if (window.gtag) gtag('event', name, params || {}); } catch (e) {} }
@@ -2012,12 +2027,12 @@
   }
   // 總覽：依你的盤推薦的 3 份（把銷售資訊分散到大家會看的地方）
   function recOffer() {
-    var H = LAST && LAST.hints; if (!H) return '';
-    var tid = topicId(), T0 = topicDef(tid), ti = topicItems(tid);
-    return '<div class="offer offer-rec no-print" data-pane="summary"><div class="of-k">✦ ' + (QID ? '依你的問題推薦' : '依你的盤推薦') + '</div><div class="of-t">' + T0.name + '</div><p style="margin:0 0 6px;font-size:14px">' + T0.why + '</p>' +
-      '<ul class="of-list">' + ti.map(function (x) { return '<li><b>' + x.name.replace('常見問題：', '') + '</b></li>'; }).join('') + '</ul>' +
-      '<div class="of-foot"><div class="of-price"><b>NT$' + SHOP.topicPrice + '</b><small>' + ti.length + ' 份主題包</small></div>' +
-      '<div class="of-btns"><button type="button" class="btn pk-add" data-pack="topic" data-topic="' + esc(topicDef(topicId()).name) + '" data-label="選這個方案">選這個方案</button><button type="button" class="btn line" data-go="aipack">看 3 個方案</button></div></div>' +
+    var H = LAST && LAST.hints; if (!H || isMinor()) return '';
+    var Y = LAST.nowYear + 1;
+    return '<div class="offer offer-rec no-print" data-pane="summary"><div class="of-k">✦ 想看得更深</div><div class="of-t">完整版・全選</div><p style="margin:0 0 6px;font-size:14px">六個系統的完整解讀、' + Y + ' 流年和所有主題，一次拿到。</p>' +
+      '<ul class="of-list">' + ['6 份主題：性格、' + Y + ' 流年、事業、' + (isMinor() ? '' : '金錢、') + '感情、能量', '6 份單一系統深度解讀', FAQ.length + ' 個常見問題，每題都能問'].map(function (x) { return '<li><b>' + x + '</b></li>'; }).join('') + '</ul>' +
+      '<div class="of-foot"><div class="of-price"><b>NT$' + SHOP.allPrice + '</b><small>12 份＋' + FAQ.length + ' 題</small></div>' +
+      '<div class="of-btns"><button type="button" class="btn pk-add" data-pack="all" data-label="選這個方案">選這個方案</button></div></div>' +
       '<p class="of-free">還在猶豫？<a href="#aipack">先免費試試看 AI 怎麼讀你的盤 →</a></p></div>';
   }
   // 每個系統頁：一份最相關的懶人包＋「你的盤」預告
@@ -2028,8 +2043,7 @@
     return '<div class="offer offer-sys no-print" data-pane="' + id + '" style="--pc:' + x.color + '"><div class="of-k">想看更多・完整版懶人包</div>' +
       '<div class="of-t"><span class="pc-ic">' + x.icon + '︎</span>' + nm + '</div><p class="of-hook">' + x.hook + '</p>' +
       (H.teasers[i] ? '<div class="pc-tease"><span>你的盤</span>' + H.teasers[i] + '<b>這代表什麼？完整版告訴你</b></div>' : '') +
-      '<div class="of-foot"><div class="of-price"><b>NT$' + ((SHOP.qPrice || {}).one || 199) + ' 起</b><small>單題 199・主題包 ' + SHOP.topicPrice + '</small></div>' +
-      '<div class="of-btns"><button type="button" class="btn line" data-go="aipack">看 3 個方案</button></div></div></div>';
+      '<div class="of-foot"><div class="of-btns"><button type="button" class="btn line" data-go="aipack">看完整版怎麼寫 →</button></div></div></div>';
   }
   // 「哪個系統最懂你？」一鍵選一個，後台就知道大家覺得哪個最準
   function bestPick() {
@@ -2059,7 +2073,7 @@
       var hs = Array.prototype.map.call(sec.children, function (c) { return c.tagName === 'H3' ? c : (c.tagName === 'DETAILS' ? (function (sm) { return sm && (sm.querySelector('.ft, b, strong') || sm.firstElementChild || sm); })(c.querySelector('summary')) : null); }).filter(function (c) { return c && c.textContent.trim(); })
         .map(function (h) { var c = h.cloneNode(true); Array.prototype.forEach.call(c.querySelectorAll('button, .q, .tip, sup, small'), function (x) { x.remove(); }); return c.textContent.trim().replace(/[?？]+\s*$/, '').replace(/[：:（(].*$/, '').replace(/^看/, '').trim().slice(0, 10); }).filter(function (t, i, a) { return t && a.indexOf(t) === i && t.indexOf('名詞') < 0; });
       var nm = SYS_NAME[sec.id] || '這一章';
-      b.innerHTML = '<b>看完整的' + esc(nm) + '解讀 ▾</b>' + (hs.length ? '<small>還有：' + hs.slice(0, 4).map(esc).join('・') + (hs.length > 4 ? '…' : '') + '</small>' : '');
+      b.innerHTML = '<b>繼續讀下去</b><small>' + (hs.length ? hs.slice(0, 3).map(esc).join('・') + (hs.length > 3 ? '…' : '') : '') + '</small><i class="svm-ch" aria-hidden="true"></i>';
       b.setAttribute('data-html', b.innerHTML);
       // 預覽：複製被收起來的前幾段，放在按鈕上方，漸層淡出
       if (!sec.querySelector(':scope > .sv-peek')) {
@@ -2205,7 +2219,7 @@
       var only = SYSTEMS.filter(function (x) { return document.getElementById(x.id); })[0], cover = out.querySelector('.cover');
       if (only) {   // 只看一個系統：詳細內容預設展開
         var osec = document.getElementById(only.id); osec.classList.add('expanded');
-        var om = osec.querySelector('.sv-more'); if (om) om.textContent = '收起，只看重點 ▴';
+        var om = osec.querySelector('.sv-more'); if (om) om.innerHTML = '<b>收起</b><i class="svm-ch up" aria-hidden="true"></i>';
       }
       if (only && cover && !out.querySelector('.solo-more')) {
         var rest = SYSTEMS.filter(function (x) { return x.id !== only.id; });
@@ -2260,7 +2274,7 @@
     TAB.on = true;
     if (LAST && LAST.syn) { $('secnav').insertAdjacentHTML('afterend', lensBar()); $('secnav').classList.add('q-nav'); markLens(); }
     var vm = out.querySelector('.viewmode'), lb = $('lensBar');
-    if (vm && lb) { vm.removeAttribute('data-pane'); vm.classList.add('vm-mini'); vm.querySelector('span').textContent = ''; lb.appendChild(vm); }
+    if (vm && lb) { vm.removeAttribute('data-pane'); vm.classList.add('vm-row'); vm.querySelector('span').textContent = '閱讀方式'; lb.insertAdjacentElement('afterend', vm); }
     reorderAipack();
     loadSeen();
     buildSecNav();
@@ -2437,7 +2451,7 @@
       '<h1>' + (name ? esc(name) + ' 的' : '') + (picked.length === 6 ? '綜合命盤' : SYSTEMS.filter(function (x) { return has(x.id); }).map(function (x) { return x.key; }).join('・')) + '</h1>' +
       '<div class="meta">' + birth.y + '.' + pad(birth.m) + '.' + pad(birth.d) + (birth.timeKnown ? '　' + pad(birth.hour) + ':' + pad(birth.minute) : '　時間不確定') +
       '　' + birth.place.name + '<br>農曆 ' + (bz.lunar ? bz.lunar.text : '') + '　生肖' + bz.zodiac + '</div></header>';
-    html += '<div class="viewmode no-print" role="group" aria-label="閱讀模式"><span>閱讀模式</span><button type="button" data-view="simple">簡易版<small>只看重點</small></button><button type="button" data-view="full">完整版<small>全部細節</small></button></div>';
+    html += '<div class="viewmode no-print" role="group" aria-label="閱讀模式"><span>閱讀模式</span><button type="button" data-view="simple">先看重點<small>只看重點</small></button><button type="button" data-view="full">全部展開<small>全部細節</small></button></div>';
     html += '<nav class="secnav no-print" id="secnav" aria-label="章節導覽"></nav>';
     if (LAST.age < 18) html += '<div class="minor-note no-print"><b>給還在念書的你</b>你還未滿 18 歲，命盤裡講到「工作、事業」的地方，可以當成選科系、找興趣和未來方向的參考；講到財運的地方先看看就好。命盤不是在替你決定未來，它只是幫你多認識自己一點，有煩惱的時候，記得找信任的大人聊聊。</div>';
 
@@ -2890,7 +2904,7 @@
   function couponRow() {
     var cur = couponInfo(couponGet()), ok = cur && !cur.expired;
     return '<div class="coupon-row"><span>折扣碼</span><input type="text" id="couponInput" placeholder="有折扣碼嗎？" value="' + (ok ? cur.code : '') + '" autocomplete="off" spellcheck="false"><button type="button" id="couponBtn">套用</button>' +
-      '<div class="coupon-msg' + (ok ? ' ok' : '') + '" id="couponMsg">' + (ok ? '✓ 已套用 ' + cur.code + '：主題包、全選折 NT$' + cur.off : '') + '</div></div>';
+      '<div class="coupon-msg' + (ok ? ' ok' : '') + '" id="couponMsg">' + (ok ? '✓ 已套用 ' + cur.code + '：全選折 NT$' + cur.off : '') + '</div></div>';
   }
   document.addEventListener('click', function (e) {
     if (!(e.target.closest && e.target.closest('#couponBtn'))) return;
@@ -2905,7 +2919,7 @@
   document.addEventListener('keydown', function (e) { if (e.target.id === 'couponInput' && e.key === 'Enter') { var b = $('couponBtn'); if (b) b.click(); } });
   function couponBanner() {
     var ci = couponInfo(couponGet()); if (!ci || ci.expired) return '';
-    return '<div class="coupon-banner" id="couponBanner">🎁 已套用' + (ci.label ? '「' + ci.label + '」' : '') + '折扣碼 <b>' + ci.code + '</b>：主題包、全選結帳自動折 NT$' + ci.off + '</div>';
+    return '<div class="coupon-banner" id="couponBanner">🎁 已套用' + (ci.label ? '「' + ci.label + '」' : '') + '折扣碼 <b>' + ci.code + '</b>：全選結帳自動折 NT$' + ci.off + '</div>';
   }
   function cartPrice() {
     var L = ladder(), unit = L[1];
@@ -2928,7 +2942,7 @@
     var ci = couponInfo(couponGet()), cp = null;
     if (ci && !ci.expired) {
       if (n >= ci.min) { total -= ci.off; cp = ci; parts.push('折扣碼 ' + ci.code + ' −NT$' + ci.off); }
-      else if (n > 0) tip = '折扣碼 ' + ci.code + ' 可以用在主題包和全選，折 NT$' + ci.off + (tip ? '；' + tip : '');
+      else if (n > 0) tip = '折扣碼 ' + ci.code + ' 可以用在全選，折 NT$' + ci.off + (tip ? '；' + tip : '');
     }
     var fullv = (pk0 === 'one' || pk0 === 'topic' || pk0 === 'all') ? total + (cp ? cp.off : 0) : (others + (hasFaq ? 1 : 0)) * unit;   // 單題、主題包不顯示「原價」
     return { total: total, parts: parts, full: fullv, tip: tip, n: n, gift: gift, coupon: cp };
@@ -3008,7 +3022,7 @@
       '<div class="cart-sum"><div class="cart-parts">' + pr.parts.join('<br>') + '</div><div class="cart-total">' +
         (pr.full > pr.total ? '<s>NT$' + pr.full + '</s>' : '') + '<b>NT$' + pr.total + '</b>' + (pr.full > pr.total && !pr.coupon ? '<small>已幫你套用最划算的組合，省 NT$' + (pr.full - pr.total) + '</small>' : '') + '</div></div>' +
       packUpsell() +
-      '<p class="cart-swap"><button type="button" class="cart-clear">換一個方案</button></p>' +
+      '<p class="cart-swap"><button type="button" class="cart-clear">清空清單</button></p>' +
       couponRow() +
       '<div class="cart-pay"><div><b>怎麼付款</b>傳出清單後，我會在 LINE 回覆你付款方式</div><div><b>多久收到</b>付款確認後，通常當天在 LINE 收到指令和解鎖碼</div><div><b>可以退款嗎</b>還沒傳送內容前可全額退款；數位內容傳送後不適用 7 天鑑賞期</div></div>' +
       '<p class="cart-terms">送出訂單即表示同意<a href="buy/#refund" target="_blank" rel="noopener">購買說明與退款政策</a>（數位內容傳送後不適用 7 天鑑賞期）。</p>' +
@@ -3113,7 +3127,7 @@
     var cell = function (v, paid) { return v === null ? '<span class="cmp-no" aria-label="沒有">—</span>' : (paid ? '<span class="cmp-yes">✓</span>' : '<span class="cmp-part">◐</span>') + '<span class="cmp-v">' + v + '</span>'; };
     return '<div class="compare"><div class="cmp-row cmp-head"><span></span><span>免費</span><span>完整版</span></div>' + rows.map(function (r) {
       return '<div class="cmp-row"><span class="cmp-k">' + r[0] + '</span><span class="cmp-free">' + cell(r[1]) + '</span><span class="cmp-paid">' + cell(r[2], true) + '</span></div>';
-    }).join('') + '<div class="cmp-row cmp-price"><span class="cmp-k">價格</span><span class="cmp-free"><b>免費</b></span><span class="cmp-paid"><b>NT$' + ((SHOP.qPrice || {}).one || 199) + ' 起</b><small>單題・主題包 ' + SHOP.topicPrice + '</small></span></div></div>';
+    }).join('') + '<div class="cmp-row cmp-price"><span class="cmp-k">價格</span><span class="cmp-free"><b>免費</b></span><span class="cmp-paid"><b>NT$' + SHOP.allPrice + '</b><small>全選 12 份</small></span></div></div>';
   }
   // ===== 依使用者自己的命盤：每份懶人包的「你的盤」預告＋推薦組合 =====
   function chartHints(Y) {
@@ -3231,27 +3245,11 @@
       var card = b.closest('.pack'); if (card) card.classList.toggle('picked', !!on);
     });
   }
-  function packsBlock(H, Y) {
-    var tid = topicId(), T0 = topicDef(tid), ti = topicItems(tid), one = (SHOP.qPrice || {}).one || 199;
-    var qsel = '<select class="one-q" aria-label="選一題">' + FAQ.map(function (q, i) { return (isMinor() && FAQ_MINOR_NO.indexOf(i) !== -1) ? '' : '<option value="' + i + '"' + (Q_FAQ[QID] === i ? ' selected' : '') + '>' + q + '</option>'; }).join('') + '</select>';
-    var card = function (cls, badge, name, desc, body, key, price, sub, btn) {
-      return '<div class="pack' + cls + '">' + (badge ? '<i class="pk-badge">' + badge + '</i>' : '') + '<div class="pk-name">' + name + '</div><p class="pk-desc">' + desc + '</p>' +
-        '<div class="pk-body">' + body + '</div><p class="pk-key">' + key + '</p><div class="pk-price"><b>NT$' + price + '</b><small>' + sub + '</small></div>' + btn + '</div>';
-    };
+  function packsBlock(H, Y) {   // 只賣一種：全選
     var li = function (arr) { return '<ul class="pk-list">' + arr.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; };
-    return '<div class="packs" id="packs"><div class="pk-grid">' +
-      (isMinor() ? '' : card('', '', '只問一題', '最想知道的那一題，問清楚',
-        '<label class="pk-qlabel">選一題</label>' + qsel + li(['六個系統各自怎麼回答', '共同點、不同點', '時機和三個具體建議']),
-        '🔑 單題解鎖碼：解鎖這一題要用的資料', one, '1 題', '<button type="button" class="btn line pk-add" data-pack="one" data-label="選這一題">選這一題</button>')) +
-      card(' pack-rec', QID ? '依你的問題推薦' : '依你的盤推薦', T0.name, '同一件事，從各個角度一次看清楚',
-        li(ti.map(function (x) { return x.name.replace('常見問題：', ''); })),
-        '🔑 完整解鎖碼：可以問任何自己的問題', SHOP.topicPrice, ti.length + ' 份・平均每份 NT$' + Math.round(SHOP.topicPrice / ti.length),
-        '<button type="button" class="btn pk-add" data-pack="topic" data-topic="' + esc(T0.name) + '" data-label="選這個方案">選這個方案</button>') +
-      card(' pack-all', '最完整', '全選', '所有主題和系統，一次全部拿到',
-        li(['6 份主題：性格、' + Y + ' 流年、事業、' + (isMinor() ? '' : '金錢、') + '感情、能量', '6 份單一系統深度解讀', FAQ.length + ' 個常見問題，每題都能問']),
-        '🔑 完整解鎖碼：可以問任何自己的問題', SHOP.allPrice, '12 份＋' + FAQ.length + ' 題',
-        '<button type="button" class="btn line pk-add" data-pack="all" data-label="選這個方案">選這個方案</button>') +
-      '</div></div>';
+    return '<div class="packs" id="packs"><div class="pk-grid pk-solo"><div class="pack pack-all"><div class="pk-name">完整版・全選</div><p class="pk-desc">所有主題和六個系統，一次全部拿到</p>' +
+      '<div class="pk-body">' + li(['6 份主題：性格、' + Y + ' 流年、事業、' + (isMinor() ? '' : '金錢、') + '感情、能量', '6 份單一系統深度解讀', FAQ.length + ' 個常見問題，每題都能問']) + '</div><p class="pk-key">🔑 送完整解鎖碼：之後可以帶著完整命盤資料問任何自己的問題</p>' +
+      '<div class="pk-price"><b>NT$' + SHOP.allPrice + '</b><small>12 份＋' + FAQ.length + ' 題</small></div><button type="button" class="btn pk-add" data-pack="all" data-label="選這個方案">選這個方案</button></div></div></div>';
   }
   function packsBlockOld(H, Y) {
     var L = ladder();
@@ -3382,7 +3380,7 @@
       (function () { var tid = topicId(), T0 = topicDef(tid), ti = topicItems(tid);
         return '<p style="margin:0 0 6px;font-size:14px">免費版只寫「你是怎樣的人」。依' + (QID ? '你的問題' : '你的盤') + '，最值得再深入看的是「' + T0.name + '」：</p><ul>' +
           ti.map(function (x) { return '<li><b>' + x.name.replace('常見問題：', '') + '</b></li>'; }).join('') + '</ul>' +
-          '<div class="ac-foot"><span class="ac-price">主題包<b>NT$' + SHOP.topicPrice + '</b></span><button type="button" class="btn pk-add" data-pack="topic" data-topic="' + esc(topicDef(topicId()).name) + '" data-label="選這個方案">選這個方案</button></div>'; })() +
+          '<div class="ac-foot"><span class="ac-price">全選<b>NT$' + SHOP.allPrice + '</b></span><button type="button" class="btn pk-add" data-pack="all" data-label="選這個方案">選這個方案</button></div>'; })() +
       (SHOP.lineUrl ? '<p class="ac-ask">不確定要買哪一份？<a class="line-link" href="' + SHOP.lineUrl + '" target="_blank" rel="noopener">加官方 LINE 直接問我</a>，把 AI 寫的結果貼給我也可以。</p>' : '') + '</div>';
   }
   function aiPackSection() {
@@ -3426,7 +3424,7 @@
       '<div class="cart" id="cart"><div class="cart-title">🛒 我的購買清單</div><div class="cart-body"></div></div>' +
       '<div class="flow"><div class="flow-title">購買流程<a class="flow-more" href="buy/" target="_blank" rel="noopener">完整購買說明・退款政策 ↗</a></div><ol>' +
         '<li>' + (SHOP.lineUrl ? '<a class="line-link" href="' + SHOP.lineUrl + '" target="_blank" rel="noopener">' : '') + '<b>加官方 LINE</b>' + (SHOP.lineId ? '（' + SHOP.lineId + '）' : '') + (SHOP.lineUrl ? '</a>' : '') + '，把選好的方案傳給我</li>' +
-        '<li><b>完成付款</b>：單題 NT$' + ((SHOP.qPrice || {}).one || 199) + '、主題包 NT$' + SHOP.topicPrice + '、全選 NT$' + SHOP.allPrice + '</li>' +
+        '<li><b>完成付款</b>：全選 NT$' + SHOP.allPrice + '</li>' +
         '<li><b>收到完整版指令</b>，我會透過 LINE 傳給你</li>' +
         '<li><b>輸入解鎖碼</b>，選好年份，按「複製完整命盤資料」，和完整版指令一起貼給 AI</li></ol>' +
         '<div class="unlock" id="unlockBox"><div class="unlock-row"><input type="text" id="unlockCode" placeholder="輸入解鎖碼" autocomplete="off" spellcheck="false"><button type="button" class="btn line" id="unlockBtn">解鎖</button></div><p class="unlock-msg" id="unlockMsg"></p></div>' +
@@ -4767,8 +4765,8 @@
     if (leadOk() || isMinor()) return '';
     var seen = qSeen(), n = qList().filter(function (k) { return qDone(k, seen); }).length;
     if (n < 2) return '';
-    return '<form class="lc-form" novalidate><b>📩 留下 Email，送你 NT$100 折扣碼</b><span>主題包、全選都能用；還會收到 5 句「讓 AI 越聊越懂你」的追問句</span>' +
-      '<input type="email" class="lc-email" placeholder="你的 Email" autocomplete="email"><label class="scm-ok"><input type="checkbox" class="lc-agree" checked> 我同意收到 Jasmine 寄來的命盤相關 Email，隨時可以取消</label><div class="scm-err lc-err"></div><button type="submit" class="btn">送我折扣碼</button></form>';
+    return '<form class="lc-form" novalidate><b>📩 留下 Email，送你 5 句追問句</b><span>把命盤貼給 AI 之後，用這 5 句繼續問，它會越聊越懂你</span>' +
+      '<input type="email" class="lc-email" placeholder="你的 Email" autocomplete="email"><label class="scm-ok"><input type="checkbox" class="lc-agree" checked> 我同意收到 Jasmine 寄來的命盤相關 Email，隨時可以取消</label><div class="scm-err lc-err"></div><button type="submit" class="btn">寄給我</button></form>';
   }
   document.addEventListener('submit', function (e) {
     if (!e.target.classList || !e.target.classList.contains('lc-form')) return;
@@ -4779,9 +4777,9 @@
     err.textContent = ''; btn.disabled = true; btn.textContent = '處理中…';
     kitSubscribe(em, LAST && LAST.name, function () {
       try { localStorage.setItem('chart-lead', '1'); } catch (x) {}
-      unlockLead(); couponSet('MAIL100', 'lead_card'); renderCart();
+      unlockLead();
       track('generate_lead', { method: SHOP.kitFormId ? 'kit' : 'local', source: 'answer_card', q: QID });
-      f.outerHTML = '<div class="lc-done">✓ 已寄出！折扣碼 <b>MAIL100</b> 也已經幫你套用好了，選主題包或全選會自動折 NT$100。</div>';
+      f.outerHTML = '<div class="lc-done">✓ 已寄出！去信箱收 5 句追問句；每一章的命盤資料現在也都可以複製了。</div>';
     });
   });
   function qNextBlock() {
@@ -4795,9 +4793,7 @@
     if (n >= Math.min(4, list.length) && !isMinor()) {
       var used = {}; Object.keys(Q_FAQ).forEach(function (k) { used[Q_FAQ[k]] = 1; });
       var extra = FAQ.map(function (q, i) { return { q: q.replace('今年', (LAST ? LAST.nowYear + 1 : '') + ' 年'), i: i }; }).filter(function (x) { return !used[x.i] && !(isMinor() && FAQ_MINOR_NO.indexOf(x.i) !== -1); });
-      var one = (SHOP.qPrice || {}).one || 199;
-      html += '<div class="qx"><div class="qx-h">' + (nx ? '' : '免費的問題都看完了！') + '還有這些問題，六個系統也能回答你</div><p class="qx-s">每題 NT$' + one + '：專屬 AI 指令＋解鎖碼，LINE 傳給你，貼給 AI 就有完整答案</p>' +
-        extra.map(function (x) { return '<div class="qx-item"><span>🔒 ' + x.q + '</span><button type="button" class="pk-add qx-buy" data-pack="one" data-qi="' + x.i + '" data-label="NT$' + one + ' 拿指令">NT$' + one + ' 拿指令</button></div>'; }).join('') +
+      html += '<div class="qx"><div class="qx-h">' + (nx ? '' : '免費的問題都看完了！') + '還有 ' + extra.length + ' 個常見問題，六個系統也能回答你</div>' +
         '<div class="qx-all"><span>想一次看完全部 ' + FAQ.length + ' 題＋所有主題？</span><button type="button" class="btn pk-add" data-pack="all" data-label="全選 NT$' + SHOP.allPrice + '">全選 NT$' + SHOP.allPrice + '</button></div></div>';
     }
     return html + '</div>';
@@ -4870,8 +4866,8 @@
           '<div class="scm-actions"><button type="button" class="btn cq-copy">複製指令與資料</button><button type="button" class="btn line cq-save">存到我的信箱／LINE Keep</button></div>') + '</div>';
       if (!full) h += '<div class="cq-up' + (timeQ ? ' hot' : '') + '">' + (timeQ ? '⏳ <b>這題跟「時間」有關</b>，免費版沒有流年、流月、行運，AI 只能說個大概。' : '想讓答案更準？') +
         (isMinor() ? '<br>（未滿 18 歲請先和爸媽或監護人討論再購買）' : '') +
-        '<br>買「' + T0.name + '」主題包（NT$' + SHOP.topicPrice + '）或全選（NT$' + SHOP.allPrice + '），會送你<b>解鎖碼</b>：完整命盤資料可以帶著問任何自己的問題，不限次數。' +
-        '<div class="cq-up-btns"><button type="button" class="btn pk-add" data-pack="topic" data-topic="' + esc(topicDef(topicId()).name) + '" data-label="選主題包 NT$' + SHOP.topicPrice + '">選主題包 NT$' + SHOP.topicPrice + '</button>' + (isMinor() ? '' : '<button type="button" class="btn line pk-add" data-pack="all" data-label="全選 NT$' + SHOP.allPrice + '">全選 NT$' + SHOP.allPrice + '</button>') + '</div></div>';
+        (isMinor() ? '' : '<br>買「全選」（NT$' + SHOP.allPrice + '），會送你<b>解鎖碼</b>：完整命盤資料可以帶著問任何自己的問題，不限次數。' +
+        '<div class="cq-up-btns"><button type="button" class="btn pk-add" data-pack="all" data-label="全選 NT$' + SHOP.allPrice + '">全選 NT$' + SHOP.allPrice + '</button>') + '</div></div>';
     }
     return h + qNextBlock() + '</section>';
   }
@@ -4917,11 +4913,7 @@
       (Q_FAQ[QID] != null && (oneUnlocked().indexOf(Q_FAQ[QID]) >= 0 || isUnlocked()) ? oneBox(Q_FAQ[QID]) :
         '<div class="qa-btns"><button type="button" class="btn qa-more">怎麼拿到完整答案 →</button></div><p class="qa-have"><a href="#" class="go-unlock">已經買了？輸入解鎖碼 →</a></p>') +
       (function () { var tid = topicId(), T0 = topicDef(tid), ti = topicItems(tid);
-        return '<div class="qa-buy" id="qaBuy" hidden><details class="qb-sample"><summary>👀 看範例：完整答案長什麼樣子</summary><div class="qbs-body"><p class="qbs-note">以「我的正緣是什麼樣子？」為例，用虛構的示範人物跑出來的格式。你的答案會依你自己的命盤寫。</p><h4>一句話結論</h4><p>你的正緣是一個「穩穩的、懂得照顧細節」的人，接下來兩年是緣分比較活躍的時候。</p><h4>六個系統各自怎麼說</h4><ul><li><b>紫微斗數</b>：夫妻宮太陰，適合溫柔細心、很顧家的人</li><li><b>西洋占星</b>：金星金牛座，你愛人的方式是穩定、慢慢來</li><li><b>八字</b>：流年見官星，認真的對象比較容易出現</li><li><b>生命靈數</b>：流年 6，是關係和承諾的一年</li><li><b>印度占星</b>、<b>人類圖</b>：各自一段（略）</li></ul><h4>共同點（最可信）</h4><p>三個系統都說：你要的不是轟轟烈烈，而是「被細心接住」的安全感。</p><h4>不同點（你身上的兩面）</h4><p>八字說你需要空間，紫微說你很需要陪伴，兩個都是真的你……</p><h4>時機・三個建議</h4><p>（依你的流年、流月列出最值得留意的月份，和這週就能做的三件事）</p></div></details><div class="qb-what"><b>你會收到什麼？</b><span>' + (isMinor() ? '專屬的' : '專屬這一題的') + ' <b>AI 指令＋解鎖碼</b>，在官方 LINE 傳給你（通常當天）。回到網站輸入解鎖碼、複製完整命盤資料，和指令一起貼到 ChatGPT、Claude 或 Gemini，就會得到「六個系統一起回答」的完整答案。</span></div>' + (isMinor() ? '<p class="qa-minor">未滿 18 歲想購買，請先和爸爸媽媽或監護人討論，由他們陪你一起購買。</p>' : '') + (Q_FAQ[QID] != null && !isMinor() ? '<div class="qb-opt"><div class="qb-h"><b>只買這一題</b><span>NT$' + price.one + '</span></div><p>「' + Q.q + '」的 AI 指令＋這一題專用的解鎖碼，回答上面鎖住的 3 件事</p><button type="button" class="btn line pk-add" data-pack="one" data-qi="' + Q_FAQ[QID] + '" data-label="選這一題">選這一題</button></div>' : '') +
-          '<div class="qb-opt qb-best"><i class="pk-badge">推薦</i><div class="qb-h"><b>' + T0.name + '</b><span>NT$' + SHOP.topicPrice + '</span></div><p>' + T0.why + '。' + (Q_FAQ[QID] != null && !isMinor() ? '包含這一題，再加：' : '包含：') + '</p><ul>' +
-            ti.filter(function (x) { return isMinor() || x.qi == null || x.qi !== Q_FAQ[QID]; }).map(function (x) { return '<li>' + x.name.replace('常見問題：', '') + '</li>'; }).join('') + '</ul>' +
-            '<p class="pk-key">🔑 再送<b>解鎖碼</b>：完整命盤資料可以問任何自己的問題，不限次數（單買一題沒有）</p><p class="qb-avg">' + ti.length + ' 份平均每份 NT$' + Math.round(SHOP.topicPrice / ti.length) + '' + (isMinor() ? '' : '（單題一題 NT$' + price.one + '）') + '</p><button type="button" class="btn pk-add" data-pack="topic" data-topic="' + esc(topicDef(topicId()).name) + '" data-label="選這個方案">選這個方案</button></div>' +
-          (isMinor() ? '' : '<div class="qb-opt"><div class="qb-h"><b>全選 12 份</b><span>NT$' + SHOP.allPrice + '</span></div><p>所有主題＋6 個系統的深度解讀＋' + FAQ.length + ' 個常見問題</p><button type="button" class="btn line pk-add" data-pack="all" data-label="選這個方案">選這個方案</button></div>') +
+        return '<div class="qa-buy" id="qaBuy" hidden><details class="qb-sample"><summary>👀 看範例：完整答案長什麼樣子</summary><div class="qbs-body"><p class="qbs-note">以「我的正緣是什麼樣子？」為例，用虛構的示範人物跑出來的格式。你的答案會依你自己的命盤寫。</p><h4>一句話結論</h4><p>你的正緣是一個「穩穩的、懂得照顧細節」的人，接下來兩年是緣分比較活躍的時候。</p><h4>六個系統各自怎麼說</h4><ul><li><b>紫微斗數</b>：夫妻宮太陰，適合溫柔細心、很顧家的人</li><li><b>西洋占星</b>：金星金牛座，你愛人的方式是穩定、慢慢來</li><li><b>八字</b>：流年見官星，認真的對象比較容易出現</li><li><b>生命靈數</b>：流年 6，是關係和承諾的一年</li><li><b>印度占星</b>、<b>人類圖</b>：各自一段（略）</li></ul><h4>共同點（最可信）</h4><p>三個系統都說：你要的不是轟轟烈烈，而是「被細心接住」的安全感。</p><h4>不同點（你身上的兩面）</h4><p>八字說你需要空間，紫微說你很需要陪伴，兩個都是真的你……</p><h4>時機・三個建議</h4><p>（依你的流年、流月列出最值得留意的月份，和這週就能做的三件事）</p></div></details><div class="qb-what"><b>你會收到什麼？</b><span>' + (isMinor() ? '專屬的' : '專屬這一題的') + ' <b>AI 指令＋解鎖碼</b>，在官方 LINE 傳給你（通常當天）。回到網站輸入解鎖碼、複製完整命盤資料，和指令一起貼到 ChatGPT、Claude 或 Gemini，就會得到「六個系統一起回答」的完整答案。</span></div>' + (isMinor() ? '<p class="qa-minor">未滿 18 歲想購買，請先和爸爸媽媽或監護人討論，由他們陪你一起購買。</p>' : '') + (isMinor() ? '' : '<div class="qb-opt qb-best"><div class="qb-h"><b>完整版・全選 12 份</b><span>NT$' + SHOP.allPrice + '</span></div><p>所有主題＋6 個系統的深度解讀＋' + FAQ.length + ' 個常見問題</p><button type="button" class="btn line pk-add" data-pack="all" data-label="選這個方案">選這個方案</button></div>') +
           '<p style="font-size:12px;color:var(--muted);margin:4px 0 0">選好會帶你到購買清單，一鍵傳到官方 LINE。送出訂單即表示同意<a href="buy/#refund" target="_blank" rel="noopener">購買說明與退款政策</a>。</p></div>'; })() + leadCard() + qNextBlock() + '</section>';
   }
   document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('.qs-two'); if (t) t.classList.toggle('open'); });
